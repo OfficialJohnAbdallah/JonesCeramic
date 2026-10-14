@@ -1,3 +1,4 @@
+import Header from "../../components/Header/Header";
 import SideBar from "../../components/SideBar/SideBar";
 import ItemsHolder from "../../components/ItemHolder/ItemHolderCom";
 import Item from "../../components/Item/ItemComp";
@@ -16,19 +17,16 @@ function HomePage() {
     return (
         <div className="home-page">
             {/* Medium logo centered on top — glowing primary container */}
-            <div className="home-page-logo-wrap">
-                <img
-                    className="home-page-logo"
-                    src={Logo}
-                    alt="Jones Ceramic logo"
-                />
-            </div>
+         
+
+            {/* Full-width site header with glowing logo */}
+            <Header />
 
             {/* Horizontal page routing nav */}
             <SideBar />
 
             {/* Item showcase: 1 row collapsed, expands on arrow press */}
-            <ItemsHolder>
+            <ItemsHolder title = "What's new">
                 <Item
                     src={caraf}
                     name="Artistic Shirt"
@@ -70,7 +68,7 @@ function HomePage() {
                     desc="A handcrafted ceramic frame"
                 />
             </ItemsHolder>
-             <ItemsHolder>
+             <ItemsHolder  title = "Sales">
                 <Item
                     src={caraf}
                     name="Artistic Shirt"

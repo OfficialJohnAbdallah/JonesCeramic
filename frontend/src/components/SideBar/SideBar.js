@@ -8,7 +8,7 @@ function SideBar() {
                 Home
             </NavLink>
             <NavLink to="/ItemsPage" className="nav-link">
-                Items
+                Categories  
             </NavLink>
         </nav>
     );

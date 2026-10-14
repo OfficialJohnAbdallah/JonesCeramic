@@ -1,0 +1,53 @@
+/* Header: full-width bar in the secondary theme color */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem 0 1.1rem;
+  box-sizing: border-box;
+  background-color: var(--color-secondary);
+}
+
+/* Circular logo container glowing the third (accent) theme color */
+.site-header-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 150px;
+  margin: 0.25rem 0;
+  box-sizing: border-box;
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  animation: header-glow 3s ease-in-out infinite alternate;
+}
+
+.site-header-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Pulsing accent glow around the circular logo */
+@keyframes header-glow {
+  from {
+    box-shadow: 0 0 14px rgba(212, 55, 196, 0.45),
+      0 0 32px rgba(212, 55, 196, 0.25);
+  }
+  to {
+    box-shadow: 0 0 22px rgba(212, 55, 196, 0.7),
+      0 0 50px rgba(137, 5, 144, 0.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-logo-wrap {
+    animation: none;
+    box-shadow: 0 0 22px rgba(212, 55, 196, 0.7),
+      0 0 50px rgba(137, 5, 144, 0.45);
+  }
+}
+

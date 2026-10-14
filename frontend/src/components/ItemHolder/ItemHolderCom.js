@@ -1,11 +1,14 @@
 import { useState } from "react";
 import "./ItemHolderCom.css";
 
-function ItemsHolder({ children }) {
+function ItemsHolder({ children, title }) {
     const [expanded, setExpanded] = useState(false);
 
     return (
         <div className="items-holder-wrapper">
+            {title && (
+                <h2 className="items-holder-title">{title}</h2>
+            )}
             <div
                 className={
                     expanded
