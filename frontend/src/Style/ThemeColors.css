@@ -1,0 +1,26 @@
+/* src/styles/colors.css */
+
+:root {
+  /* Main colors */
+  --color-primary: #51007d;
+  --color-secondary: #890590;
+  --color-accent: #d437c4;
+
+  /* Backgrounds */
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+
+  /* Text */
+  --color-text: #680091;
+  --color-text-secondary: #64748b;
+  --color-text-light: #ffffff;
+
+  /* Borders */
+  --color-border: #b300ff;
+
+  /* Status */
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+  --color-warning: #f59e0b;
+  --color-info: #0ea5e9;
+}
