@@ -1,0 +1,14 @@
+/* PageHolder: page sheet sitting on top of the sticky header.
+   Rounded top edges + overlap let a small strip of the header show;
+   on scroll the page slides over the header and hides it. */
+.page-holder {
+  position: relative;
+  z-index: 2;
+  /* Header is ~192px tall; overlap leaves ~20px of it visible */
+  margin-top: -172px;
+  border-top-left-radius: 150px;
+  border-top-right-radius: 150px;
+  overflow: hidden;
+  box-shadow: 0 -10px 24px rgba(81, 0, 125, 0.28);
+}
+

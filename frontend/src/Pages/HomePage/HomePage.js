@@ -1,8 +1,8 @@
 import Header from "../../components/Header/Header";
+import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/SideBar";
 import ItemsHolder from "../../components/ItemHolder/ItemHolderCom";
 import Item from "../../components/Item/ItemComp";
-import Logo from "../../Images/Logo.png";
 import caraf from "../../Images/caraf_fnejin.jpeg"
 import square from "../../Images/square_plate.jpeg"
 import fnejin from "../../Images/fnjin6.jpeg"
@@ -15,102 +15,41 @@ import "./HomePage.css";
 
 function HomePage() {
     return (
-        <div className="home-page">
-            {/* Medium logo centered on top — glowing primary container */}
-         
-
-            {/* Full-width site header with glowing logo */}
+        <>
+            {/* Full-width site header sits behind the page */}
             <Header />
 
-            {/* Horizontal page routing nav */}
-            <SideBar />
+            {/* Page container: rounded top edges overlap the header */}
+            <PageHolder>
+                <div className="home-page">
+                    {/* Horizontal page routing nav */}
+                    <SideBar />
 
-            {/* Item showcase: 1 row collapsed, expands on arrow press */}
-            <ItemsHolder title = "What's new">
-                <Item
-                    src={caraf}
-                    name="Artistic Shirt"
-                    desc="A handmade artistic shirt"
-                />
-                <Item
-                    src={square}
-                    name="Ceramic Vase"
-                    desc="A hand-painted decorative vase"
-                />
-                <Item
-                    src={fnejin}
-                    name="Dinner Plate"
-                    desc="An elegant glazed dinner plate"
-                />
-                <Item
-                    src={mug}
-                    name="Tea Cup"
-                    desc="A delicate porcelain tea cup"
-                />
-                <Item
-                    src={square4}
-                    name="Wall Decor"
-                    desc="A unique decorative wall piece"
-                />
-                <Item
-                    src={tecila}
-                    name="Serving Bowl"
-                    desc="A large family serving bowl"
-                />
-                <Item
-                    src={arac}
-                    name="Candle Holder"
-                    desc="A sculpted ceramic candle holder"
-                />
-                <Item
-                    src={wisk}
-                    name="Picture Frame"
-                    desc="A handcrafted ceramic frame"
-                />
-            </ItemsHolder>
-             <ItemsHolder  title = "Sales">
-                <Item
-                    src={caraf}
-                    name="Artistic Shirt"
-                    desc="A handmade artistic shirt"
-                />
-                <Item
-                    src={square}
-                    name="Ceramic Vase"
-                    desc="A hand-painted decorative vase"
-                />
-                <Item
-                    src={fnejin}
-                    name="Dinner Plate"
-                    desc="An elegant glazed dinner plate"
-                />
-                <Item
-                    src={mug}
-                    name="Tea Cup"
-                    desc="A delicate porcelain tea cup"
-                />
-                <Item
-                    src={square4}
-                    name="Wall Decor"
-                    desc="A unique decorative wall piece"
-                />
-                <Item
-                    src={tecila}
-                    name="Serving Bowl"
-                    desc="A large family serving bowl"
-                />
-                <Item
-                    src={arac}
-                    name="Candle Holder"
-                    desc="A sculpted ceramic candle holder"
-                />
-                <Item
-                    src={wisk}
-                    name="Picture Frame"
-                    desc="A handcrafted ceramic frame"
-                />
-            </ItemsHolder>
-        </div>
+                    {/* Item showcase: 1 row collapsed, expands on arrow press */}
+                    <ItemsHolder title="What's new">
+                        <Item src={caraf} name="Artistic Shirt" desc="A handmade artistic shirt" />
+                        <Item src={square} name="Ceramic Vase" desc="A hand-painted decorative vase" />
+                        <Item src={fnejin} name="Dinner Plate" desc="An elegant glazed dinner plate" />
+                        <Item src={mug} name="Tea Cup" desc="A delicate porcelain tea cup" />
+                        <Item src={square4} name="Wall Decor" desc="A unique decorative wall piece" />
+                        <Item src={tecila} name="Serving Bowl" desc="A large family serving bowl" />
+                        <Item src={arac} name="Candle Holder" desc="A sculpted ceramic candle holder" />
+                        <Item src={wisk} name="Picture Frame" desc="A handcrafted ceramic frame" />
+                    </ItemsHolder>
+
+                    <ItemsHolder title="Sales">
+                        <Item src={caraf} name="Artistic Shirt" desc="A handmade artistic shirt" />
+                        <Item src={square} name="Ceramic Vase" desc="A hand-painted decorative vase" />
+                        <Item src={fnejin} name="Dinner Plate" desc="An elegant glazed dinner plate" />
+                        <Item src={mug} name="Tea Cup" desc="A delicate porcelain tea cup" />
+                        <Item src={square4} name="Wall Decor" desc="A unique decorative wall piece" />
+                        <Item src={tecila} name="Serving Bowl" desc="A large family serving bowl" />
+                        <Item src={arac} name="Candle Holder" desc="A sculpted ceramic candle holder" />
+                        <Item src={wisk} name="Picture Frame" desc="A handcrafted ceramic frame" />
+                    </ItemsHolder>
+                </div>
+            </PageHolder>
+        </>
     );
 }
 

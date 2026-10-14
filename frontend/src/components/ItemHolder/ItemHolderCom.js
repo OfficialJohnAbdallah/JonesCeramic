@@ -10,7 +10,7 @@ function ItemsHolder({ children, title }) {
                 <h2 className="items-holder-title">{title}</h2>
             )}
             <div
-                className={
+                className={ 
                     expanded
                         ? "items-holder items-holder-expanded"
                         : "items-holder"
