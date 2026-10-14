@@ -11,21 +11,20 @@ import square4 from "../../Images/sqaure4.jpeg"
 import tecila from "../../Images/tekila.jpeg"
 import arac from "../../Images/arac.jpeg"
 import wisk from "../../Images/wsikey.jpeg"
+
 import "./HomePage.css";
 
 function HomePage() {
     return (
         <>
-            {/* Full-width site header sits behind the page */}
             <Header />
-
-            {/* Page container: rounded top edges overlap the header */}
             <PageHolder>
                 <div className="home-page">
-                    {/* Horizontal page routing nav */}
+
+                    <div style={{marginTop :-60 }}></div> 
+
                     <SideBar />
 
-                    {/* Item showcase: 1 row collapsed, expands on arrow press */}
                     <ItemsHolder title="What's new">
                         <Item src={caraf} name="Artistic Shirt" desc="A handmade artistic shirt" />
                         <Item src={square} name="Ceramic Vase" desc="A hand-painted decorative vase" />

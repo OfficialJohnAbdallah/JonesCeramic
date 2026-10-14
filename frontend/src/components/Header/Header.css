@@ -12,8 +12,12 @@
   height: 400px;
   padding: 1rem 0 1.1rem;
   box-sizing: border-box;
-  background-color: var(--color-secondary);
+  background-image: url("../../Images/HeaderBackground.png");
+    background-size:cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
+
 
 /* Circular logo container glowing the third (accent) theme color */
 .site-header-logo-wrap {
@@ -26,7 +30,7 @@
     box-sizing: border-box;
     background-color: var(--color-surface);
     border-radius: 50%;
-    animation: header-glow 2s ease-in-out infinite alternate;
+    animation: header-glow 3s ease-in-out infinite alternate;
 }
 
 .site-header-logo {
@@ -46,13 +50,77 @@
 @keyframes header-glow {
     from {
         box-shadow:
-            0 0 10px rgb(255, 255, 255),
-            0 0 20px rgba(255, 255, 255);
+            0 0 5px rgba(255, 255, 255, 0.2),
+            0 0 15px rgba(255, 255, 255, 0.1);
     }
 
     to {
         box-shadow:
-            0 0 20px rgba(255, 255, 255),
-            0 0 30px rgba(255, 255, 255);
+            0 0 20px rgba(255, 255, 255, 0.9),
+            0 0 45px rgba(255, 255, 255, 0.7),
+            0 0 70px rgba(255, 255, 255, 0.4);
     }
+}
+
+/* Small header: slides down from the top of the screen once the big
+   header is hidden behind the page; slides back up when returning. */
+/* Mini header: slides in from the top */
+
+/* Mini header: hidden above the viewport */
+.site-header-mini {
+    position: fixed;
+    top: 0;
+    left: 20%;
+    margin-top: -10px;
+    z-index: 1000;
+    display: flex;
+    width: 60%;
+    align-items: center;
+    justify-content: center;
+    border: solid 2px white;
+    height: 120px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    padding: 0.4rem 0;
+    box-sizing: border-box;
+    background-color: var(--color-secondary);
+    box-shadow: 0 4px 14px rgba(81, 0, 125, 0.35);
+    /* Start above the screen */
+    transform: translateY(-100%);
+    /* Animate both directions */
+    transition: transform 0.8s ease-in-out;
+     background-image: url("../../Images/backgroundTiny.png");
+    background-size:cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+.site-header-mini-logo-wrap {
+    position: fixed;
+    left: 3%;
+    width: 100px;
+    height: 100px;
+    background-color: var(--color-surface);
+    margin-top: 5px;
+    border-radius: 50%;
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+}
+
+.site-header-mini-logo {
+    width: 100%;
+    height: 100%;
+    padding: 8%;
+    box-sizing: border-box;
+    object-fit: contain;
+    border-radius: 50%;
+
+}
+
+.site-header-mini-visible {
+    /* Slide down into view */
+    transform: translateY(0);
+}
+
+.search-bar-tiny{
+    position: fixed;
+    left: 2%;
 }

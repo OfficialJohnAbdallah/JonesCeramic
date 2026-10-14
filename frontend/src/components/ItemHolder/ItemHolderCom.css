@@ -67,13 +67,12 @@
 /* Title: squared white container that hugs the text, third (accent) color edge */
 .items-holder-title {
   width: fit-content;
-  
+
   margin: 0.25rem 0;
   padding: 0.5rem 1.75rem;
   box-sizing: border-box;
   background-color: var(--color-surface);
   border: 3px solid var(--color-secondary);
-  border-radius: 10%;
   color: var(--color-text);
   font-size: 1.4rem;
   font-weight: 700;

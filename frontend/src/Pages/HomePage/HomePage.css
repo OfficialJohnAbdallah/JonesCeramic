@@ -6,7 +6,7 @@
   align-items: center;
   gap: 2rem;
   min-height: 100vh;
-  padding: 1.5rem 0 3rem;
+  padding: 3rem 1.5rem;
   box-sizing: border-box;
   background-color: var(--color-background);
   /* Hexagon line grid tiled all over the page background */
@@ -18,7 +18,7 @@
 .home-page-logo-wrap {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: center;  
   width: 250px;
   height: 250px;
   padding: 1rem;
