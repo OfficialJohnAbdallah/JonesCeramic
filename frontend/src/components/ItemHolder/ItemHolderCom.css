@@ -1,0 +1,65 @@
+/* ItemHolder: 1 horizontal row when collapsed, many rows when expanded */
+.items-holder-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.items-holder {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.25rem;
+  overflow-x: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(81, 0, 125, 0.1);
+  transition: box-shadow 0.25s ease;
+}
+
+/* Expanded: wraps into many rows */
+.items-holder-expanded {
+  flex-wrap: wrap;
+  justify-content: center;
+  overflow-x: visible;
+}
+
+/* Round arrow-down toggle button */
+.items-holder-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(81, 0, 125, 0.35);
+  transition: background-color 0.2s ease, transform 0.25s ease,
+    box-shadow 0.2s ease;
+}
+
+.items-holder-toggle:hover {
+  background-color: var(--color-secondary);
+  box-shadow: 0 6px 16px rgba(137, 5, 144, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Expanded state: flip arrow up */
+.toggle-open {
+  transform: rotate(180deg);
+}
+
+.toggle-open:hover {
+  transform: rotate(180deg) translateY(2px);
+}
