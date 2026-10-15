@@ -7,6 +7,7 @@ function ItemComp(props) {
                 className="item-image"
                 src={props.src}
                 alt={props.name || "Item"}
+                loading="lazy"
             />
             <p className="item-name">{props.name}</p>
             <p className="item-desc">{props.desc}</p>

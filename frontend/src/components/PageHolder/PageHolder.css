@@ -10,5 +10,6 @@
   border-top-right-radius: 150px;
   overflow: hidden;
   box-shadow: 0 -10px 24px rgba(81, 0, 125, 0.28);
+  border: 2px solid var(--color-border);
 }
 

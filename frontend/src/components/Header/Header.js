@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logo from "../../Images/Logo.png";
+import logo from "../../Images/Logo.webp";
 import "./Header.css";
 import Searchbar from "../SearchBar/Searchbar";
 
@@ -11,7 +11,6 @@ function Header() {
 
     useEffect(() => {
         const handleScroll = () => {
-             console.log("Scroll position:", window.scrollY);
             setMiniVisible(window.scrollY > MINI_HEADER_THRESHOLD);
         };
         handleScroll();
