@@ -1,15 +1,34 @@
 /* PageHolder: page sheet sitting on top of the sticky header.
-   Rounded top edges + overlap let a small strip of the header show;
+   Rounded top edges + overlap let a strip of the header show through;
    on scroll the page slides over the header and hides it. */
 .page-holder {
   position: relative;
   z-index: 2;
-  /* Header is ~192px tall; overlap leaves ~20px of it visible */
-  margin-top: -172px;
-  border-top-left-radius: 150px;
-  border-top-right-radius: 150px;
-  overflow: hidden;
-  box-shadow: 0 -10px 24px rgba(81, 0, 125, 0.28);
-  border: 2px solid var(--color-border);
+  /* Header band: overlap leaves the top of the banner visible */
+  margin-top: 20px;
+  background-color: var(--color-background);
+  box-shadow: 0 -18px 44px rgba(20, 6, 26, 0.28);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-top-left-radius: 50px;
+  border-top-right-radius: 50px;
+}
+
+/* The page inside (.home-page / .items-page) paints its own opaque
+   background (ivory + honeycomb watermark) flush to the top edge. A
+   parent's border-radius does NOT clip its children, so that square
+   background covered the rounded cut-outs and the corners looked flat.
+   Mirror the radii onto the first child so its background is clipped by
+   its own border-radius. (overflow: hidden on .page-holder would also
+   clip, but it breaks the sticky SideBar nested inside.)
+   `inherit` keeps this in sync with the media query below. */
+.page-holder > :first-child {
+  border-radius: inherit;
+}
+
+@media (max-width: 720px) {
+  .page-holder {
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px; 
+  }
 }
 

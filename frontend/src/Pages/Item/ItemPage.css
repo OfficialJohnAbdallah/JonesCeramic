@@ -1,0 +1,766 @@
+/* Item piece page: honeycomb theme, gallery rail + vertical countdown,
+   big display stage, name column on the right, description on the bottom. */
+.item-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.25rem;
+  min-height: 100vh;
+  padding: 1.75rem 1.5rem 3rem;
+  box-sizing: border-box;
+  background-color: var(--color-background);
+  /* Same faint honeycomb watermark as the HomePage */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* ---------------------------------------------------------------- top bar */
+
+.item-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Back pill: slides left and lights up on hover */
+.item-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.15rem 0.6rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 999px;
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-hover) var(--ease-out-soft),
+    box-shadow var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    background-color var(--duration-hover) ease;
+}
+
+.item-back svg {
+  transition: transform 0.3s var(--ease-out-soft);
+}
+
+.item-back:hover {
+  transform: translateX(-3px);
+  background-color: var(--color-surface);
+  border-color: var(--color-secondary);
+  box-shadow: var(--shadow-plum);
+}
+
+.item-back:hover svg {
+  transform: translateX(-3px);
+}
+
+.item-back:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Enchanted logo: breathing halo, slowly rotating dashed ring, a shine
+   that sweeps across every few seconds, and three twinkling sparks. */
+.item-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  text-decoration: none;
+}
+
+.item-logo-halo {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(107, 45, 126, 0) 0deg,
+    rgba(107, 45, 126, 0.35) 90deg,
+    rgba(176, 104, 90, 0.4) 180deg,
+    rgba(107, 45, 126, 0) 300deg,
+    rgba(107, 45, 126, 0) 360deg
+  );
+  filter: blur(10px);
+  animation: item-halo-spin 9s linear infinite,
+    item-halo-breathe 4s ease-in-out infinite;
+}
+
+.item-logo-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  border: 2px dashed rgba(176, 104, 90, 0.7);
+  animation: item-ring-spin 16s linear infinite;
+}
+
+.item-logo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 10%;
+  box-sizing: border-box;
+  object-fit: contain;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 26px rgba(20, 6, 26, 0.35);
+  animation: item-logo-float 5s ease-in-out infinite;
+}
+
+/* Shine sweep clipped to the logo plate */
+.item-logo-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  animation: item-logo-shine 4.5s ease-in-out infinite;
+}
+
+/* Little twinkling sparks around the logo */
+.item-spark {
+  position: absolute;
+  z-index: 3;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--color-accent);
+  pointer-events: none;
+  text-shadow: 0 0 8px rgba(176, 104, 90, 0.8);
+  animation: item-spark-twinkle 2.6s ease-in-out infinite;
+}
+
+.item-spark-1 {
+  top: -4px;
+  right: 6px;
+}
+
+.item-spark-2 {
+  bottom: 2px;
+  left: -6px;
+  font-size: 10px;
+  animation-delay: 0.9s;
+}
+
+.item-spark-3 {
+  top: 14px;
+  left: -10px;
+  font-size: 8px;
+  animation-delay: 1.7s;
+}
+
+@keyframes item-halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes item-halo-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes item-ring-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes item-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes item-logo-shine {
+  0%,
+  55% {
+    background-position: 160% 0;
+  }
+  85%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+@keyframes item-spark-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15) rotate(20deg);
+  }
+}
+
+/* ------------------------------------------------------------------ stage */
+/* [ gallery rail ] [ vertical progress ] [ big display ] [ name column ] */
+
+.item-stage {
+  display: grid;
+  grid-template-columns: 132px 10px minmax(0, 1fr) clamp(200px, 22vw, 260px);
+  grid-template-areas: "gallery progress display name";
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  width: 100%;
+  max-width: 1100px;
+}
+
+/* Vertical gallery rail — scrolls when the views exceed the stage height */
+.item-gallery {
+  grid-area: gallery;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: clamp(360px, 56vh, 620px);
+  padding-right: 0.25rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.item-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  opacity: 0.68;
+  transition: opacity var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-out-soft),
+    border-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
+}
+
+.item-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-background);
+}
+
+.item-thumb:hover {
+  opacity: 1;
+  transform: translateX(5px);
+}
+
+.item-thumb:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Current view: full opacity, plum ring, lifted off the rail */
+.item-thumb-active {
+  opacity: 1;
+  border-color: var(--color-secondary);
+  transform: translateX(6px);
+  box-shadow: 0 0 0 3px rgba(107, 45, 126, 0.16), var(--shadow-plum);
+}
+
+.item-thumb-active:hover {
+  transform: translateX(6px);
+}
+
+/* Soft pulse washing over the active thumbnail */
+.item-thumb-pulse {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(107, 45, 126, 0.35) 0%,
+    rgba(176, 104, 90, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: item-thumb-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes item-thumb-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+/* Vertical countdown bar between the rail and the display */
+.item-progress {
+  grid-area: progress;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  min-height: clamp(360px, 56vh, 620px);
+  overflow: hidden;
+  background-color: var(--color-border);
+  border-radius: 999px;
+}
+
+.item-progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 55%,
+    var(--color-accent) 100%
+  );
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(107, 45, 126, 0.55);
+  animation-name: item-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+.item-progress-fill-paused {
+  animation-play-state: paused;
+}
+
+@keyframes item-progress-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---------------------------------------------------------- display stage */
+
+.item-display {
+  grid-area: display;
+  min-width: 0;
+}
+
+.item-display-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(360px, 56vh, 620px);
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-raised);
+  isolation: isolate;
+}
+
+/* The current view zooms + fades in on every switch (remounted via key) */
+.item-display-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background-color: var(--color-background);
+  animation: item-display-in 0.75s var(--ease-out-soft) both;
+}
+
+@keyframes item-display-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Slow magical sheen drifting over the frame */
+.item-display-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 68%
+  );
+  background-size: 280% 100%;
+  background-position: 170% 0;
+  animation: item-display-sheen 7s ease-in-out infinite;
+}
+
+@keyframes item-display-sheen {
+  0%,
+  60% {
+    background-position: 170% 0;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    background-position: -70% 0;
+    opacity: 0;
+  }
+}
+
+/* Prev / next controls — same white plate + plum border as the home show */
+.item-display-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease, color 0.2s ease;
+}
+
+.item-display-arrow:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+  box-shadow: 0 0 16px rgba(74, 26, 94, 0.4), 0 8px 24px rgba(74, 26, 94, 0.28);
+}
+
+.item-display-arrow:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+.item-display-arrow:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.item-display-arrow-left {
+  left: 14px;
+}
+
+.item-display-arrow-right {
+  right: 14px;
+}
+
+/* 01 / 05 counter pill */
+.item-display-counter {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 0.3rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.item-display-counter-sep {
+  color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------- name column */
+
+.item-info {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.9rem;
+  align-self: center;
+  min-width: 0;
+}
+
+.item-info-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Slowly flowing gradient keeps the serif name feeling alive */
+.item-info-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--color-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .item-info-name {
+    background-image: linear-gradient(
+      115deg,
+      var(--color-primary) 0%,
+      var(--color-secondary) 32%,
+      var(--color-accent) 58%,
+      var(--color-primary) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: item-name-flow 9s linear infinite;
+  }
+}
+
+@keyframes item-name-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 240% 50%;
+  }
+}
+
+.item-info-rule {
+  width: 64px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+}
+
+.item-info-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary);
+}
+
+.item-info-index {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------------------------- description */
+
+.item-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.item-about-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.item-about-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.item-about-text {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+/* Name column drops below the stage */
+@media (max-width: 1080px) {
+  .item-stage {
+    grid-template-columns: 124px 10px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery progress display"
+      "name name name";
+  }
+
+  .item-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .item-info-rule {
+    display: none;
+  }
+
+  .item-info-name {
+    flex: 1 1 100%;
+  }
+}
+
+/* Gallery becomes a horizontal strip above the stage */
+@media (max-width: 680px) {
+  .item-page {
+    gap: 1.75rem;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .item-stage {
+    grid-template-columns: 8px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery gallery"
+      "progress display"
+      "name name";
+    gap: 0.9rem;
+  }
+
+  .item-gallery {
+    flex-direction: row;
+    height: auto;
+    max-height: none;
+    padding-right: 0;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .item-thumb {
+    flex: 0 0 84px;
+    aspect-ratio: 1;
+  }
+
+  .item-thumb:hover,
+  .item-thumb-active,
+  .item-thumb-active:hover {
+    transform: translateY(-4px);
+  }
+
+  .item-progress {
+    min-height: 240px;
+  }
+
+  .item-display-frame {
+    height: clamp(300px, 52vh, 460px);
+    border-radius: 22px;
+  }
+
+  .item-display-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .item-display-arrow-left {
+    left: 8px;
+  }
+
+  .item-display-arrow-right {
+    right: 8px;
+  }
+
+  .item-logo {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* -------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .item-logo-halo,
+  .item-logo-ring,
+  .item-logo-img,
+  .item-logo-shine,
+  .item-spark,
+  .item-display-img,
+  .item-display-sheen,
+  .item-thumb-pulse,
+  .item-info-name {
+    animation: none;
+  }
+
+  .item-display-img {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Keep the countdown visible but static, like the home show's dots */
+  .item-progress-fill {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .item-back,
+  .item-thumb,
+  .item-display-arrow {
+    transition: none;
+  }
+}
+
+
+
+
+

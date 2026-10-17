@@ -1,26 +1,45 @@
-/* src/styles/colors.css */
+/* Design tokens: Jones Ceramic — refined aubergine brand on warm ivory */
 
 :root {
-  /* Main colors */
-  --color-primary: #51007d;
-  --color-secondary: #890590;
-  --color-accent: #d437c4;
+  /* Brand */
+  --color-primary: #4a1a5e;      /* deep aubergine — headers, active states */
+  --color-secondary: #6b2d7e;    /* mid plum — secondary surfaces */
+  --color-accent: #b0685a;       /* muted clay — warm counterpoint */
+  --color-accent-soft: #f1e4df;  /* clay tint for soft highlights */
 
   /* Backgrounds */
-  --color-background: #f8fafc;
+  --color-background: #faf8f5;   /* warm ivory page */
   --color-surface: #ffffff;
 
   /* Text */
-  --color-text: #680091;
-  --color-text-secondary: #64748b;
+  --color-text: #241b29;         /* near-black plum ink */
+  --color-text-secondary: #6f6677;
   --color-text-light: #ffffff;
 
-  /* Borders */
-  --color-border: #b300ff;
+  /* Borders & lines */
+  --color-border: #e9e3ec;
+  --color-border-strong: #d6cbdd;
 
   /* Status */
   --color-success: #16a34a;
   --color-danger: #dc2626;
   --color-warning: #f59e0b;
   --color-info: #0ea5e9;
+
+  /* Typography */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Elevation */
+  --shadow-soft: 0 1px 2px rgba(36, 27, 41, 0.05),
+    0 8px 24px rgba(36, 27, 41, 0.06);
+  --shadow-raised: 0 2px 6px rgba(36, 27, 41, 0.08),
+    0 18px 40px rgba(36, 27, 41, 0.12);
+  --shadow-plum: 0 10px 30px rgba(74, 26, 94, 0.16);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-hover: 0.25s;
+  --duration-enter: 0.7s;
 }

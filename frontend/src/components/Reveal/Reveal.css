@@ -1,0 +1,21 @@
+/* Scroll-reveal: hidden + slightly lowered until it enters the viewport */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity var(--duration-enter) var(--ease-out-soft),
+    transform var(--duration-enter) var(--ease-out-soft);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

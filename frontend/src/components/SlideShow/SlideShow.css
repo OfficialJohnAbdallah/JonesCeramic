@@ -11,67 +11,101 @@
   box-sizing: border-box;
 }
 
-
+/* Content card sitting on the page: photo background under an ivory wash */
 .items-holder {
-position: relative;
-isolation: isolate;
-display: flex;
-flex-direction: column;
-align-items: flex-start;
-gap: 1rem;
-width: 100%;
-max-width: 1100px;
-box-sizing: border-box;
-padding: 1.25rem;
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-border: 1px solid var(--color-border);
-border-radius: 16px;
-transition: box-shadow 0.25s ease;
-}
-
-/* Gray filter over the background */
-.items-holder-with-bg::before {
-content: "";
-position: absolute;
-inset: 0;
-z-index: 0;
-border-radius: inherit;
-background: rgba(255, 255, 255, 0.315);
-pointer-events: none;
-}
-
-.items-holder-title {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
   width: 100%;
-  margin: 0.25rem 0;
-  padding: 0.5rem 1.75rem;
+  max-width: 1100px;
   box-sizing: border-box;
-  background-color: var(--color-surface);
-  border: 3px solid var(--color-secondary);
-  border-radius: 10%;
-  color: rgb(0, 0, 0);
-  font-size: 1.4rem;
-  z-index: 1;
-  font-weight: 700;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(212, 55, 196, 0.22);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
 }
-.items-holder-title-bg{
-    width: 100%;
-  margin: 0.25rem 0;
-  padding: 0.5rem 1.75rem;
-  box-sizing: border-box;
+
+.items-holder:hover {
+  box-shadow: var(--shadow-raised);
+}
+
+/* Ivory wash over the background photo so products read cleanly */
+.items-holder-with-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(250, 248, 245, 0.8) 55%,
+    rgba(241, 228, 223, 0.72) 100%
+  );
+  pointer-events: none;
+}
+
+/* Editorial section header: animated badge, eyebrow, serif title */
+.slide-show-title-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: 100%;
+  padding: 0 0.25rem;
+}
+
+.slide-show-title-badge {
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
   background-color: var(--color-surface);
-  border: 3px solid var(--color-secondary);
-  border-radius: 10%;
-  color: rgb(255, 255, 255);
-  font-size: 1.4rem;
-  font-weight: 700;
-  text-align: center;
-  box-shadow: 0 4px 12px rgba(212, 55, 196, 0.22);
-   overflow: hidden; 
-   
+  background-size: cover;
+  background-position: center;
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  animation: badge-drift 6s ease-in-out infinite;
+}
+
+@keyframes badge-drift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.slide-show-title-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.slide-show-title-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.slide-show-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 500;
+  color: var(--color-text);
 }
 
 /* Stage: [ previous item ] [ big centered item ] [ next item ]
@@ -85,7 +119,7 @@ pointer-events: none;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   width: 100%;
   box-sizing: border-box;
-  /* Room around the big item: arrows on the sides, beams underneath */
+  /* Room around the big item: arrows on the sides, spotlight underneath */
   padding: 3.5rem 4.5rem 7rem;
   /* Big centered item vs smaller side items */
   --scale-center: 1.5;
@@ -160,79 +194,36 @@ pointer-events: none;
     opacity: 0;
   }
 }
-/* Short white beams shining from the bottom of the centered item.
-   The centered item is scaled around its middle, so its visual bottom
-   edge sits at 50% + 50% * scale of the slot's height. The beams live in
-   the slot (not the scaled content) so they stay short and un-scaled. */
-.items-holder-beams {
+/* Soft spotlight pool beneath the centered piece — a calm grounding glow
+   instead of theatrical light beams. Lives in the slot (not the scaled
+   content) so it stays the same size as the item moves. */
+.items-holder-spot {
   position: absolute;
   left: 50%;
   top: calc(50% + 50% * var(--scale-center));
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-
-/* Soft white pool where the beams start */
-.items-holder-beam-glow {
-  position: absolute;
-  left: 0;
-  top: -8px;
-  width: 130px;
-  height: 34px;
-  transform: translateX(-50%);
+  width: 220px;
+  height: 44px;
+  transform: translate(-50%, -45%);
   background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0.4) 45%,
-    rgba(255, 255, 255, 0) 72%
+    ellipse at 50% 50%,
+    rgba(74, 26, 94, 0.3) 0%,
+    rgba(74, 26, 94, 0.12) 45%,
+    rgba(74, 26, 94, 0) 72%
   );
-  filter: blur(1.5px);
-  animation: beam-glow-pulse 2.6s ease-in-out infinite;
+  filter: blur(6px);
+  pointer-events: none;
+  animation: spot-breathe 4.5s ease-in-out infinite;
 }
 
-/* One short beam (about 48px) fanned out from the bottom center */
-.items-holder-beam {
-  position: absolute;
-  left: -4px;
-  top: 0;
-  width: 8px;
-  height: 48px;
-  transform-origin: top center;
-  transform: rotate(var(--angle, 0deg)) scaleY(0.8);
-  background: linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 255, 255, 0.5) 50%,
-    rgba(255, 255, 255, 0)
-  );
-  border-radius: 0 0 8px 8px;
-  filter: blur(1px) drop-shadow(0 0 5px rgba(255, 255, 255, 0.85));
-  animation: beam-flicker 2.1s ease-in-out infinite;
-}
-
-/* Not a static light: each beam breathes in length and brightness */
-@keyframes beam-flicker {
+@keyframes spot-breathe {
   0%,
   100% {
-    opacity: 0.35;
-    transform: rotate(var(--angle, 0deg)) scaleY(0.62);
+    opacity: 0.7;
+    transform: translate(-50%, -45%) scale(0.94);
   }
   50% {
     opacity: 1;
-    transform: rotate(var(--angle, 0deg)) scaleY(1);
-  }
-}
-
-@keyframes beam-glow-pulse {
-  0%,
-  100% {
-    opacity: 0.5;
-    transform: translateX(-50%) scaleX(0.85);
-  }
-  50% {
-    opacity: 0.95;
-    transform: translateX(-50%) scaleX(1.05);
+    transform: translate(-50%, -45%) scale(1.06);
   }
 }
 
@@ -262,7 +253,7 @@ pointer-events: none;
 .items-holder-arrow:hover {
   background-color: var(--color-primary);
   color: var(--color-text-light);
-  box-shadow: 0 0 14px rgba(81, 0, 125, 0.5), 0 0 26px rgba(212, 55, 196, 0.35);
+  box-shadow: 0 0 16px rgba(74, 26, 94, 0.4), 0 8px 24px rgba(74, 26, 94, 0.28);
 }
 
 .items-holder-arrow:active {
@@ -280,6 +271,78 @@ pointer-events: none;
 
 .items-holder-arrow-right {
   right: 4px;
+}
+
+/* Progress dots: the active dot stretches into a capsule that fills with
+   plum over one auto-advance cycle; click any dot to jump there. */
+.items-holder-dots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.items-holder-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-border-strong);
+  cursor: pointer;
+  overflow: hidden;
+  transition: width 0.35s var(--ease-out-soft),
+    transform var(--duration-hover) var(--ease-out-soft),
+    background-color var(--duration-hover) ease;
+}
+
+.items-holder-dot:hover {
+  transform: scale(1.2);
+  background-color: var(--color-secondary);
+}
+
+.items-holder-dot:focus-visible {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+.items-holder-dot-active {
+  width: 34px;
+  background-color: var(--color-border-strong);
+  cursor: default;
+}
+
+.items-holder-dot-active:hover {
+  transform: none;
+  background-color: var(--color-border-strong);
+}
+
+.items-holder-dot-progress {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
+  animation-name: dot-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Narrow screens: shrink the big item and the gaps so all three fit */
@@ -307,17 +370,14 @@ pointer-events: none;
 
 @media (prefers-reduced-motion: reduce) {
   .items-holder-slot-content,
-  .items-holder-beam,
-  .items-holder-beam-glow {
+  .items-holder-spot,
+  .slide-show-title-badge,
+  .items-holder-dot-progress {
     animation: none;
   }
 
-  .items-holder-beam {
-    opacity: 0.7;
-  }
-
-  .items-holder-beam-glow {
-    opacity: 0.8;
+  .items-holder-dot-progress {
+    transform: scaleX(1);
   }
 }
 

@@ -4,18 +4,15 @@ import "./SlideShow.css";
 /* The slide show advances on its own every 4 seconds. */
 const AUTO_ADVANCE_MS = 4000;
 
-/* Short white light beams shining from the bottom of the centered item.
-   Only the angle changes per beam; length/speed live in the CSS. */
-const BEAM_ANGLES = ["-34deg", "-17deg", "0deg", "17deg", "34deg"];
-const BEAM_DELAYS = ["0s", "-0.9s", "-0.4s", "-1.3s", "-0.7s"];
-
 /* Box that holds the slide show: a big centered item with the previous
    item on its left and the next item on its right. Every 4 seconds the
    items shift one position to the left (looping at the end of the list),
-   and arrows let the user step through the items manually. */
+   arrows let the user step through the items manually, and hovering or
+   focusing the show pauses the automatic advance. */
 function ItemsHolder({
   children,
   title,
+  eyebrow,
   backgroundImage,
   titleBackgroundImage,
 }) {
@@ -31,7 +28,8 @@ function ItemsHolder({
 
   /* Auto-advance every 4 seconds. Because `index` is a dependency, the
        timer also restarts after a manual arrow click, so the user always
-       gets the full 4 seconds before the next automatic switch. */
+       gets the full 4 seconds before the next automatic switch. Hovering
+       or focusing the show clears the timer entirely. */
   useEffect(() => {
     if (count <= 1) return undefined;
 
@@ -82,27 +80,27 @@ function ItemsHolder({
     };
   }, [count]);
 
+  /* Editorial section header: optional animated badge, eyebrow, serif title */
+  const titleRow = title ? (
+    <div className="slide-show-title-row">
+      {titleBackgroundImage && (
+        <span
+          className="slide-show-title-badge"
+          style={{ backgroundImage: `url("${titleBackgroundImage}")` }}
+          aria-hidden="true"
+        />
+      )}
+      <div className="slide-show-title-text">
+        {eyebrow && <span className="slide-show-title-eyebrow">{eyebrow}</span>}
+        <h2 className="slide-show-title">{title}</h2>
+      </div>
+    </div>
+  ) : null;
+
   if (count === 0) {
     return (
       <div className="slide-show">
-        {title && (
-          <div className="slide-show-title-row">
-            <h2
-              className={
-                titleBackgroundImage
-                  ? "items-holder-title-bg"
-                  : "items-holder-title"
-              }
-              style={
-                titleBackgroundImage
-                  ? { backgroundImage: `url("${titleBackgroundImage}")` }
-                  : undefined
-              }
-            >
-              {title}
-            </h2>
-          </div>
-        )}
+        {titleRow}
 
         <div className="items-holder" />
       </div>
@@ -113,25 +111,8 @@ function ItemsHolder({
   const nextItem = items[(current + 1) % count];
 
   return (
-    <div className="slide-show">
-      {title && (
-        <div className="slide-show-title-row">
-          <h2
-            className={
-              titleBackgroundImage
-                ? "items-holder-title-bg"
-                : "items-holder-title"
-            }
-            style={
-              titleBackgroundImage
-                ? { backgroundImage: `url("${titleBackgroundImage}")` }
-                : undefined
-            }
-          >
-            {title}
-          </h2>
-        </div>
-      )}
+    <div>
+      {titleRow}
 
       <div
         className={
@@ -186,7 +167,7 @@ function ItemsHolder({
             </div>
           )}
 
-          {/* Center item — the big one, with the light beams. */}
+          {/* Center item — the big one, grounded by the spotlight. */}
           <div className="items-holder-slot items-holder-slot-center">
             <div
               className="items-holder-slot-content"
@@ -195,19 +176,8 @@ function ItemsHolder({
               {items[current]}
             </div>
 
-            <div className="items-holder-beams" aria-hidden="true">
-              <span className="items-holder-beam-glow" />
-              {BEAM_ANGLES.map((angle, beamIndex) => (
-                <span
-                  key={angle}
-                  className="items-holder-beam"
-                  style={{
-                    "--angle": angle,
-                    animationDelay: BEAM_DELAYS[beamIndex],
-                  }}
-                />
-              ))}
-            </div>
+            {/* Soft spotlight pool beneath the centered piece */}
+            <div className="items-holder-spot" aria-hidden="true" />
           </div>
 
           {/* Next item — spawns tiny, grows to its side size. */}
@@ -248,9 +218,41 @@ function ItemsHolder({
             </button>
           )}
         </div>
+
+        {/* Progress dots: the active dot fills over one auto-advance cycle */}
+        {count > 1 && (
+          <div className="items-holder-dots" aria-label="Slide navigation">
+            {items.map((_, dotIndex) => {
+              const active = dotIndex === current;
+              return (
+                <button
+                  key={dotIndex}
+                  type="button"
+                  className={
+                    active
+                      ? "items-holder-dot items-holder-dot-active"
+                      : "items-holder-dot"
+                  }
+                  aria-label={`Show item ${dotIndex + 1}`}
+                  aria-current={active ? "true" : undefined}
+                  onClick={() => setIndex(dotIndex)}
+                >
+                  {active && (
+                    <span
+                      className="items-holder-dot-progress"
+                      style={{
+                        animationDuration: `${AUTO_ADVANCE_MS}ms`,
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
-}
+} 
 
 export default ItemsHolder;

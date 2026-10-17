@@ -1,21 +1,30 @@
-/* Searchbar: fully transparent rounded container, everything white */
+/* Searchbar: crisp white pill that works on photo and light surfaces */
 .searchbar {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   width: 320px;
   max-width: 100%;
-  padding: 0.55rem 1rem;
+  padding: 0.55rem 0.55rem 0.55rem 1rem;
   box-sizing: border-box;
-  background: transparent;
-  border: 2px solid white;
+  background-color: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 999px;
-  color: white;
+  color: var(--color-text);
+  box-shadow: 0 6px 20px rgba(20, 6, 26, 0.22);
+  transition: box-shadow var(--duration-hover) ease,
+    border-color var(--duration-hover) ease;
+}
+
+.searchbar:focus-within {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(107, 45, 126, 0.18),
+    0 6px 20px rgba(20, 6, 26, 0.22);
 }
 
 .searchbar-icon {
   flex-shrink: 0;
-  color: white;
+  color: var(--color-text-secondary);
 }
 
 .searchbar-input {
@@ -24,29 +33,48 @@
   border: none;
   outline: none;
   background: transparent;
-  color: white;
-  caret-color: white;
-  font-size: 1rem;
-  text-align: center;
+  color: var(--color-text);
+  caret-color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-align: left;
 }
 
 .searchbar-input::placeholder {
-  color: white;
+  color: var(--color-text-secondary);
   opacity: 1;
 }
 
-/* Triangular arrow pointing right — only rendered after user input */
+/* Circular arrow submit — only rendered after user input */
 .searchbar-arrow {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
-  background: transparent;
-  color: white;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
   cursor: pointer;
-  animation: searchbar-arrow-in 0.2s ease;
+  transition: background-color var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-out-soft);
+}
+
+.searchbar-arrow:hover {
+  background-color: var(--color-secondary);
+  transform: scale(1.06);
+}
+
+.searchbar-arrow:active {
+  transform: scale(0.94);
+}
+
+/* Triangular arrow pointing right — only rendered after user input */
+.searchbar-arrow svg {
+  animation: searchbar-arrow-in 0.25s var(--ease-out-soft);
 }
 
 @keyframes searchbar-arrow-in {
@@ -61,7 +89,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .searchbar-arrow {
+  .searchbar-arrow svg {
     animation: none;
   }
 }

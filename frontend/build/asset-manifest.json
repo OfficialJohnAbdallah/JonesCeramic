@@ -1,8 +1,10 @@
 {
   "files": {
-    "main.css": "/static/css/main.a212faad.css",
-    "main.js": "/static/js/main.3bd5caef.js",
+    "main.css": "/static/css/main.d701705d.css",
+    "main.js": "/static/js/main.22d52f48.js",
     "static/js/453.3852239a.chunk.js": "/static/js/453.3852239a.chunk.js",
+    "static/media/automngif.webp": "/static/media/automngif.8b601459022f4b18da91.webp",
+    "static/media/TSB.webp": "/static/media/TSB.c210a0678849d2b85487.webp",
     "static/media/HeaderBackground.webp": "/static/media/HeaderBackground.5eeea9ee35c09ba2b3be.webp",
     "static/media/backgroundTiny.webp": "/static/media/backgroundTiny.30096993213d41a6ce55.webp",
     "static/media/sqaure4.webp": "/static/media/sqaure4.6a6e76229b9e78a35a4a.webp",
@@ -14,14 +16,13 @@
     "static/media/tekila.webp": "/static/media/tekila.87704e7b6e69ecd966d8.webp",
     "static/media/mug.webp": "/static/media/mug.d21c3abf40c7a94352f2.webp",
     "static/media/Logo.webp": "/static/media/Logo.7a0bdb7544fd8bf7554e.webp",
-    "static/media/logo.svg": "/static/media/logo.6ce24c58023cc2f8fd88fe9d219db6c6.svg",
     "index.html": "/index.html",
-    "main.a212faad.css.map": "/static/css/main.a212faad.css.map",
-    "main.3bd5caef.js.map": "/static/js/main.3bd5caef.js.map",
+    "main.d701705d.css.map": "/static/css/main.d701705d.css.map",
+    "main.22d52f48.js.map": "/static/js/main.22d52f48.js.map",
     "453.3852239a.chunk.js.map": "/static/js/453.3852239a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.a212faad.css",
-    "static/js/main.3bd5caef.js"
+    "static/css/main.d701705d.css",
+    "static/js/main.22d52f48.js"
   ]
 }

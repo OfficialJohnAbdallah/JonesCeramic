@@ -1,9 +1,9 @@
-import logo from "./logo.svg";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import HomePage from "./Pages/HomePage/HomePage";
-import ItemPage from "./Pages/ItemsPage/ItemPage";
+import CollectionsPage from "./Pages/Categorie/CategoriePage";
+import ItemPage from "./Pages/Item/ItemPage";
 
 function App() {
   return (
@@ -11,7 +11,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/ItemsPage" element={<ItemPage />} />
+          <Route path="/ItemsPage" element={<CollectionsPage />} />
+          <Route path="/item/:pieceIndex" element={<ItemPage />} />
         </Routes>
       </BrowserRouter>
     </div>

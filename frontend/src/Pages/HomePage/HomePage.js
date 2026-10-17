@@ -3,132 +3,77 @@ import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/SideBar";
 import SlideShow from "../../components/SlideShow/SlideShow";
 import Item from "../../components/Item/ItemComp";
+import Reveal from "../../components/Reveal/Reveal";
+import Footer from "../../components/Footer/Footer";
+import PIECES from "../../data/pieces";
 
-import caraf from "../../Images/caraf_fnejin.webp";
-import square from "../../Images/square_plate.webp";
-import fnejin from "../../Images/fnjin6.webp";
-import mug from "../../Images/mug.webp";
-import square4 from "../../Images/sqaure4.webp";
-import tecila from "../../Images/tekila.webp";
-import arac from "../../Images/arac.webp";
-import wisk from "../../Images/wsikey.webp";
 import itemsBackground from "../../Images/backgroundTiny.webp";
 import twinkle from "../../Images/TSB.webp";
 import automne from "../../Images/automngif.webp";
 import "./HomePage.css";
 
 function HomePage() {
+  /* Render the shared catalog as slide-show children (keys stay unique) */
+  const renderPieces = (prefix) =>
+    PIECES.map((piece, index) => (
+      <Item
+        key={`${prefix}-${index}`}
+        src={piece.src}
+        name={piece.name}
+        desc={piece.desc}
+        index={index}
+      />
+    ));
+
   return (
-  <>
+    <>
       <Header />
+    
       <PageHolder>
         <div className="home-page">
-          <div style={{ marginTop: -60 }}></div>
           <SideBar />
-          <SlideShow title="Automne Sale" backgroundImage={itemsBackground} titleBackgroundImage= {automne}>
-            <Item
-              src={caraf}
-              name="Artistic Shirt"
-              desc="A handmade artistic shirt"/>
-            <Item
-              src={square}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-            <Item
-              src={fnejin}
-              name="Dinner Plate"
-              desc="An elegant glazed dinner plate"
-            />
-            <Item
-              src={mug}
-              name="Tea Cup"
-              desc="A delicate porcelain tea cup"
-            />
-            <Item
-              src={arac}
-              name="Candle Holder"
-              desc="A sculpted ceramic candle holder"
-            />
-            <Item
-              src={tecila}
-              name="Serving Bowl"
-              desc="A large family serving bowl"
-            />
-             <Item
-              src={square4}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-             <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-               <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-               <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-            
-          </SlideShow>
-          <SlideShow title="Most Popular" backgroundImage={itemsBackground} titleBackgroundImage={twinkle}>
-             <Item
-              src={caraf}
-              name="Artistic Shirt"
-              desc="A handmade artistic shirt"/>
-            <Item
-              src={square}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-            <Item
-              src={fnejin}
-              name="Dinner Plate"
-              desc="An elegant glazed dinner plate"
-            />
-            <Item
-              src={mug}
-              name="Tea Cup"
-              desc="A delicate porcelain tea cup"
-            />
-            <Item
-              src={arac}
-              name="Candle Holder"
-              desc="A sculpted ceramic candle holder"
-            />
-            <Item
-              src={tecila}
-              name="Serving Bowl"
-              desc="A large family serving bowl"
-            />
-             <Item
-              src={square4}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-             <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-               <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-               <Item
-              src={wisk}
-              name="Ceramic Vase"
-              desc="A hand-painted decorative vase"
-            />
-          </SlideShow>
+
+          {/* Hero: headline, supporting copy, actions, studio facts */}
+          <Reveal className="home-hero">
+            <p className="home-hero-eyebrow">
+              We Deliver all over Lebanon
+            </p>
+            <h1 className="home-hero-title">
+              {" "}
+              Where beauty meets skilled craftsmanship, creating small
+              masterpieces for everyday use and occasions.
+            </h1>
+            <p className="home-hero-sub"></p>
+          </Reveal>
+
+          {/* Seasonal edit */}
+          <div id="seasonal-edit" className="home-section-anchor">
+            <Reveal className="home-section">
+              <SlideShow
+                title="Automne Sale"
+                eyebrow="Seasonal offer"
+                backgroundImage={itemsBackground}
+                titleBackgroundImage={automne}
+              >
+                {renderPieces("seasonal")}
+              </SlideShow>
+            </Reveal>
+          </div>
+
+          {/* Best sellers */}
+          <Reveal className="home-section">
+            <SlideShow
+              title="Most Popular"
+              eyebrow="Loved by customers"
+              backgroundImage={itemsBackground}
+              titleBackgroundImage={twinkle}
+            >
+              {renderPieces("popular")}
+            </SlideShow>
+          </Reveal>
         </div>
+
+        <Footer />
       </PageHolder>
     </>
   );

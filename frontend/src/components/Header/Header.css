@@ -1,126 +1,253 @@
-/* Header: full-width bar in the secondary theme color.
+/* Header: full-width photographic banner with a deep plum scrim.
    Sticky: stays in place while the page scrolls over and hides it. */
 .site-header {
-    margin-bottom: -220px;
   position: sticky;
   top: 0;
   z-index: 1;
+  width: 100%;
+  height: 400px;
+  margin-bottom: -220px;
+  box-sizing: border-box;
+  background-image: url("../../Images/HeaderBackground.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Plum scrim so the white wordmark reads on any photo */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(44, 16, 51, 0.72) 0%,
+    rgba(44, 16, 51, 0.5) 45%,
+    rgba(44, 16, 51, 0.78) 100%
+  );
+}
+
+/* Top row: brand lockup on the left, search on the right */
+.site-header-inner {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0 clamp(1.25rem, 5vw, 4rem);
+}
+
+.site-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+/* Circular logo plate — soft halo instead of a neon pulse */
+.site-header-logo-wrap {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 400px;
-  padding: 1rem 0 1.1rem;
+  width: 96px;
+  height: 96px;
   box-sizing: border-box;
-  background-image: url("../../Images/HeaderBackground.webp");
-    background-size:cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-
-/* Circular logo container glowing the third (accent) theme color */
-.site-header-logo-wrap {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 150px;
-    height: 150px;
-    margin-top: -220px;
-    box-sizing: border-box;
-    background-color: var(--color-surface);
-    border-radius: 50%;
-    animation: header-glow 3s ease-in-out infinite alternate;
+  background-color: var(--color-surface);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.14),
+    0 10px 30px rgba(20, 6, 26, 0.45);
+  animation: header-halo 4.5s ease-in-out infinite;
 }
 
 .site-header-logo {
   width: 100%;
   height: 100%;
-  padding: 8%;
+  padding: 9%;
   box-sizing: border-box;
-  /* contain: whole logo scaled to fit inside the circle (cover zoomed/cropped it) */
+  /* contain: whole logo scaled to fit inside the circle */
   object-fit: contain;
   border-radius: 50%;
 }
 
-/* Pulsing accent glow around the circular logo */
-
-
-
-@keyframes header-glow {
-    from {
-        box-shadow:
-            0 0 5px rgba(255, 255, 255, 0.2),
-            0 0 15px rgba(255, 255, 255, 0.1);
-    }
-
-    to {
-        box-shadow:
-            0 0 20px rgba(255, 255, 255, 0.9),
-            0 0 45px rgba(255, 255, 255, 0.7),
-            0 0 70px rgba(255, 255, 255, 0.4);
-    }
+/* Barely-there breathing halo — "alive" without being a glow toy */
+@keyframes header-halo {
+  0%,
+  100% {
+    box-shadow: 0 0 0 15px rgba(255, 255, 255, 0.577),
+      0 10px 30px rgba(20, 6, 26, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2),
+      0 14px 38px rgba(20, 6, 26, 0.55);
+  }
 }
 
-/* Small header: slides down from the top of the screen once the big
-   header is hidden behind the page; slides back up when returning. */
-/* Mini header: slides in from the top */
+.site-header-wordmark {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
 
-/* Mini header: hidden above the viewport */
+.site-header-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(20, 6, 26, 0.5);
+}
+
+.site-header-tagline {
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-header-search {
+  flex-shrink: 0;
+}
+
+/* Mini header: frosted pill that slides down once the big header is hidden.
+   Fixed + portaled to <body> so it stays pinned above the page sheet and is
+   never trapped by .App's route-in transform (which would make it scroll away). */
 .site-header-mini {
-    position: fixed;
-    top: 0;
-    left: 20%;
-    margin-top: -10px;
-    z-index: 1000;
-    display: flex;
-    width: 60%;
-    align-items: center;
-    justify-content: center;
-    border: solid 2px white;
-    height: 85px;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    padding: 0.4rem 0;
-    box-sizing: border-box;
-    background-color: var(--color-secondary);
-    box-shadow: 0 4px 14px rgba(81, 0, 125, 0.35);
-    /* Start above the screen */
-    transform: translateY(-100%);
-    /* Animate both directions */
-    transition: transform 0.8s ease-in-out;
-     background-image: url("../../Images/backgroundTiny.webp");
-    background-size:cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-.site-header-mini-logo-wrap {
-    position: fixed;
-    left: 3%;
-    width: 100px;
-    height: 70px;
-    background-color: var(--color-surface);
-    margin-top: 5px;
-    border-radius: 10px;
-    box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
-}
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  z-index: 1000;
 
-.site-header-mini-logo {
-    width: 100%;
-    height: 100%;
-    padding: 8%;
-    box-sizing: border-box;
-    object-fit: contain;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  width: min(720px, calc(100% - 2rem));
+  padding: 0.5rem 0.6rem 0.5rem 0.85rem;
+  box-sizing: border-box;
 
+  /* Frosted glass pill */
+  background-color: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  box-shadow: 0 12px 34px rgba(20, 6, 26, 0.22);
 
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+
+  /* Hidden above the viewport; slides down into place when visible */
+  transform: translate(-50%, calc(-100% - 24px));
+  transition:
+    transform 0.55s var(--ease-out-soft),
+    opacity 0.4s ease,
+    visibility 0s linear 0.55s;
 }
 
 .site-header-mini-visible {
-    /* Slide down into view */
-    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+    opacity: 1;
+    transition:
+        transform 0.55s var(--ease-out-soft),
+        opacity 0.4s ease,
+        visibility 0s;
 }
 
-.search-bar-tiny{
-    position: fixed;
-    left: 2%;
+
+.site-header-mini-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.site-header-mini-logo-wrap {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.site-header-mini-logo {
+  width: 100%;
+  height: 100%;
+  padding: 8%;
+  box-sizing: border-box;
+  object-fit: contain;
+}
+
+.site-header-mini-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.site-header-mini-search {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .site-header-inner {
+    top: 56px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .site-header-search {
+    width: 100%;
+  }
+
+  .site-header-search .searchbar {
+    width: 100%;
+  }
+
+  .site-header-tagline {
+    display: none;
+  }
+
+  .site-header-mini-title {
+    display: none;
+  }
+
+  .site-header-mini-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .site-header-mini-search .searchbar {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header-logo-wrap {
+    animation: none;
+  }
+
+  .site-header-mini {
+    transition: none;
+  }
 }
