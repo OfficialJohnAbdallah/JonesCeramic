@@ -1,11 +1,12 @@
 {
   "files": {
-    "main.css": "/static/css/main.d701705d.css",
-    "main.js": "/static/js/main.22d52f48.js",
+    "main.css": "/static/css/main.42cf32d6.css",
+    "main.js": "/static/js/main.e3b4ebf1.js",
     "static/js/453.3852239a.chunk.js": "/static/js/453.3852239a.chunk.js",
-    "static/media/automngif.webp": "/static/media/automngif.8b601459022f4b18da91.webp",
+    "static/media/rain.webp": "/static/media/rain.4fde335cc6e9596ed4d9.webp",
     "static/media/TSB.webp": "/static/media/TSB.c210a0678849d2b85487.webp",
     "static/media/HeaderBackground.webp": "/static/media/HeaderBackground.5eeea9ee35c09ba2b3be.webp",
+    "static/media/whatsnewcat.gif": "/static/media/whatsnewcat.004581408b20f434e212.gif",
     "static/media/backgroundTiny.webp": "/static/media/backgroundTiny.30096993213d41a6ce55.webp",
     "static/media/sqaure4.webp": "/static/media/sqaure4.6a6e76229b9e78a35a4a.webp",
     "static/media/fnjin6.webp": "/static/media/fnjin6.fbb9b9fde03fd5ae28ef.webp",
@@ -17,12 +18,12 @@
     "static/media/mug.webp": "/static/media/mug.d21c3abf40c7a94352f2.webp",
     "static/media/Logo.webp": "/static/media/Logo.7a0bdb7544fd8bf7554e.webp",
     "index.html": "/index.html",
-    "main.d701705d.css.map": "/static/css/main.d701705d.css.map",
-    "main.22d52f48.js.map": "/static/js/main.22d52f48.js.map",
+    "main.42cf32d6.css.map": "/static/css/main.42cf32d6.css.map",
+    "main.e3b4ebf1.js.map": "/static/js/main.e3b4ebf1.js.map",
     "453.3852239a.chunk.js.map": "/static/js/453.3852239a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.d701705d.css",
-    "static/js/main.22d52f48.js"
+    "static/css/main.42cf32d6.css",
+    "static/js/main.e3b4ebf1.js"
   ]
 }

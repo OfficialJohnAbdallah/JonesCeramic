@@ -85,43 +85,42 @@ exports.getNewItems = async (req,res)=>{
     } 
 }
 /*########################################### GET ITEMS BY PAGINATION AND CATEGORY ID #################################*/
+
 exports.getItemsByPagAndCatId = async (req, res) => {
     try {
         const page = Number(req.params.page);
         const limit = Number(req.params.limit);
         const categoryId = Number(req.params.categoryId);
 
-        // Validate query parameters
         if (
             !Number.isInteger(page) || page < 1 ||
             !Number.isInteger(limit) || limit < 1 ||
             !Number.isInteger(categoryId) || categoryId < 1
         ) {
             return res.status(400).json({
-                message: "something wrong from the ItemController:page, limit, and categoryId must be positive integers."
+                message: "page, limit, and categoryId must be positive integers."
             });
         }
 
-        const items = await itemServices.getItemsByPagAndCatId(
-            page,
-            limit,
-            categoryId
-        );
-
-        return res.status(200).json( items.map(item => ({
-        ...item,
-        logo_url: item.logo_path
-            ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
-            : null
-    })));
+        const result = await itemServices.getItemsByPagAndCatId(page, limit, categoryId);
+        const items = result.items.map(item => ({
+            ...item,
+            logo_url: item.logo_path
+                ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                : null
+        }));
+        return res.status(200).json({
+            ...result,
+            items
+        });
     } catch (error) {
         console.error("Error getting paginated items:", error);
-
         return res.status(500).json({
             message: "Server error while retrieving items."
         });
     }
 };
+
 /*########################################### CREATE ITEM #################################*/4
 exports.createItem = async (req, res) => {
     try {

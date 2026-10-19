@@ -1,8 +1,5 @@
 import { Link } from "react-router-dom";
 import "./ItemComp.css";
-
-/* Product card. When `index` is provided the whole card links to that
-   piece's page (/item/:pieceIndex); otherwise it renders as a plain card. */
 function ItemComp(props) {
     const card = (
         <div className="item-media">
@@ -12,7 +9,6 @@ function ItemComp(props) {
                     alt={props.name || "Item"}
                     loading="lazy"
                 />
-                {/* Hover veil with a soft "view" affordance */}
                 <span className="item-veil" aria-hidden="true">
                     <span className="item-veil-label">View piece</span>
                 </span>

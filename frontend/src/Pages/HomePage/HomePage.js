@@ -79,7 +79,7 @@ function HomePage() {
                     src={piece.logo_url}
                     name={piece.name}
                     desc={piece.desc}
-                    index={index}
+                    index={piece.id}
                   />
                 ))}
               </SlideShow>
@@ -99,7 +99,7 @@ function HomePage() {
                   src={piece.src}
                   name={piece.name}
                   desc={piece.desc}
-                  index={index}
+                  index={piece.id}
                 />
               ))}
             </SlideShow>
@@ -118,7 +118,7 @@ function HomePage() {
                   src={piece.src}
                   name={piece.name}
                   desc={piece.desc}
-                  index={index}
+                  index={piece.id}
                 />
               ))}
             </SlideShow>

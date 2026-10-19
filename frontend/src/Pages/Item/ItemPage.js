@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";  
+import { useEffect, useState } from "react";
+import API from "../../apiConfig";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
-import PIECES from "../../data/pieces";
 import logo from "../../Images/Logo.webp";
 import "./ItemPage.css";
 
@@ -10,57 +10,132 @@ import "./ItemPage.css";
    vertical progress bar on the side gallery fills over the same span. */
 const SLIDE_MS = 5000;
 
-/* The catalog stores a single photo per piece for now, so the gallery is
-   padded with this many placeholder views (real multi-shot photography
-   can replace them later). */
-const DUMMY_VIEWS = 4;
-
 const pad = (number) => String(number).padStart(2, "0");
 
-/* The piece's real photo first, then the placeholder views for this piece. */
-function buildGallery(piece, pieceIndex) {
-  const dummies = Array.from(
-    { length: DUMMY_VIEWS },
-    (_, i) =>
-      `https://picsum.photos/seed/jones-ceramic-${pieceIndex}-${i + 1}/900/1100`,
-  );
-  return [piece.src, ...dummies];
-}
+/* Loading / error panels are styled inline so only this file changes. */
+const STATUS_PANEL = {
+  width: "100%",
+  maxWidth: "1100px",
+  padding: "clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.4rem)",
+  boxSizing: "border-box",
+  textAlign: "center",
+  backgroundColor: "rgba(255, 255, 255, 0.88)",
+  border: "1px solid var(--color-border)",
+  borderRadius: "24px",
+  boxShadow: "var(--shadow-soft)",
+};
 
-/* Piece page: back arrow + enchanted logo up top, a vertical gallery rail
-   with a vertical countdown bar beside it, the big auto-advancing image
-   stage, the piece name on the right and the description along the bottom. */
+const STATUS_TITLE = {
+  margin: "0 0 0.5rem",
+  fontFamily: "var(--font-display)",
+  fontSize: "clamp(1.3rem, 2.4vw, 1.7rem)",
+  fontWeight: 500,
+  color: "var(--color-text)",
+};
+
+const STATUS_TEXT = {
+  margin: 0,
+  fontFamily: "var(--font-body)",
+  fontSize: "1.02rem",
+  lineHeight: 1.7,
+  color: "var(--color-text-secondary)",
+};
+
+const EMPTY_FRAME = {
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+  height: "100%",
+  padding: "1.5rem",
+  boxSizing: "border-box",
+  fontFamily: "var(--font-body)",
+  fontSize: "0.95rem",
+  color: "var(--color-text-secondary)",
+  textAlign: "center",
+};
+
 function ItemPage() {
   const { pieceIndex } = useParams();
   const navigate = useNavigate();
 
   const index = Number(pieceIndex);
-  const valid = Number.isInteger(index) && index >= 0 && index < PIECES.length;
-  const piece = valid ? PIECES[index] : null;
 
-  const gallery = useMemo(
-    () => (valid ? buildGallery(PIECES[index], index) : []),
-    [index, valid],
-  );
-  const count = gallery.length;
+  /* Info comes from GET /item/:itemId and the pictures from
+     GET /itemGallery/getGallery/:itemId — the route param doubles as the
+     item id the backend expects. */
+  const [item, setItem] = useState(null);
+  const [pictures, setPictures] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   const [current, setCurrent] = useState(0);
   /* Bumped whenever a fresh countdown should start (advance, manual pick,
      resume after a hover pause) — also keys the progress-bar animation. */
   const [cycle, setCycle] = useState(0);
-  
 
-  /* Reset when a different piece is opened on an already-mounted route. */
+  /* Fetch both endpoints together whenever the piece route changes, and
+     reset the slideshow for the new piece. */
   useEffect(() => {
+    let cancelled = false;
+
+    setLoading(true);
+    setError(null);
+    setItem(null);
+    setPictures([]);
     setCurrent(0);
     setCycle((c) => c + 1);
     window.scrollTo(0, 0);
+
+    Promise.all([
+      API.get(`/item/${pieceIndex}`),
+      API.get(`/itemGallery/getGallery/${pieceIndex}`),
+    ])
+      .then(([itemResponse, galleryResponse]) => {
+        if (cancelled) return;
+
+        const loadedItem = itemResponse.data;
+        if (!loadedItem || !loadedItem.id) {
+          setError("This piece could not be found.");
+          return;
+        }
+
+        const galleryPictures = (galleryResponse.data.images || [])
+          .map((image) => image.image_url)
+          .filter(Boolean);
+
+        setItem(loadedItem);
+        /* An empty gallery still deserves a picture — the item logo stands in. */
+        setPictures(
+          galleryPictures.length > 0
+            ? galleryPictures
+            : loadedItem.logo_url
+              ? [loadedItem.logo_url]
+              : [],
+        );
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+        console.error("Error fetching item details:", requestError);
+        setError("We could not load this piece right now. Please try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [pieceIndex]);
 
-  /* Auto-advance. The timer only runs while the stage is not hovered, so
+  const count = pictures.length;
+  /* Kept inside [0, count) even if the picture list shrinks between loads. */
+  const activeIndex = count > 0 ? ((current % count) + count) % count : 0;
+  const picture = count > 0 ? pictures[activeIndex] : null;
+
+  /* Auto-advance. The timer only runs while there is more than one view, so
      the frozen progress bar and the countdown always agree. */
   useEffect(() => {
-    if (count < 2 ) return undefined;
+    if (count < 2) return undefined;
 
     const timerId = window.setTimeout(() => {
       setCurrent((prev) => (prev + 1) % count);
@@ -88,11 +163,8 @@ function ItemPage() {
     return () => window.removeEventListener("keydown", handleKey);
   }, [count]);
 
-  if (!valid) {
-    return <Navigate to="/" replace />;
-  }
-
   const goTo = (target) => {
+    if (count < 1) return;
     setCurrent(((target % count) + count) % count);
     setCycle((c) => c + 1);
   };
@@ -105,8 +177,8 @@ function ItemPage() {
     }
   };
 
-  /* A placeholder that fails to load falls back to the piece's real photo
-     instead of leaving a broken frame. */
+  /* A picture that fails to load falls back to the item logo instead of
+     leaving a broken frame. */
   const handleImageError = (event, fallbackSrc) => {
     const img = event.currentTarget;
     if (img.dataset.fallback === "1" || !fallbackSrc) return;
@@ -116,176 +188,224 @@ function ItemPage() {
 
   return (
     <>
-        <div className="item-page">
-          {/* Top row: back arrow on the left, enchanted logo on the right */}
-          <div className="item-topbar">
-            <button type="button" className="item-back" onClick={handleBack}>
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-              <span className="item-back-label">Back</span>
-            </button>
-
-            <Link to="/" className="item-logo" aria-label="Jones Ceramic home">
-              <span className="item-logo-halo" aria-hidden="true" />
-              <span className="item-logo-ring" aria-hidden="true" />
-              <img className="item-logo-img" src={logo} alt="Jones Ceramic logo" />
-              <span className="item-logo-shine" aria-hidden="true" />
-              <span className="item-spark item-spark-1" aria-hidden="true">✦</span>
-              <span className="item-spark item-spark-2" aria-hidden="true">✦</span>
-              <span className="item-spark item-spark-3" aria-hidden="true">✦</span>
-            </Link>
-          </div>
-
-          <Reveal className="item-stage">
-            {/* Vertical gallery rail: click a view to jump to it */}
-            <div className="item-gallery" aria-label="Item gallery">
-              {gallery.map((src, viewIndex) => {
-                const active = viewIndex === current;
-                return (
-                  <button
-                    key={src}
-                    type="button"
-                    className={
-                      active ? "item-thumb item-thumb-active" : "item-thumb"
-                    }
-                    onClick={() => goTo(viewIndex)}
-                    aria-label={`Show view ${viewIndex + 1} of ${count}`}
-                    aria-current={active ? "true" : undefined}
-                  >
-                    <img
-                      src={src}
-                      alt=""
-                      loading={viewIndex === 0 ? "eager" : "lazy"}
-                      onError={(event) => handleImageError(event, piece.src)}
-                    />
-                    {active && (
-                      <span className="item-thumb-pulse" aria-hidden="true" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Vertical countdown bar: fills top → bottom until the next view */}
-            <div className="item-progress" aria-hidden="true">
-              <span
-                key={cycle}
-
-                style={{ animationDuration: `${SLIDE_MS}ms` }}
-              />
-            </div>
-
-            {/* Big stage: the current view, zooming in on every switch */}
-            <div
-              className="item-display"
-              
+      <div className="item-page">
+        {/* Top row: back arrow on the left, enchanted logo on the right */}
+        <div className="item-topbar">
+          <button type="button" className="item-back" onClick={handleBack}>
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
             >
-              <div className="item-display-frame">
-                <img
-                  key={current}
-                  className="item-display-img"
-                  src={gallery[current]}
-                  alt={`${piece.name} — view ${current + 1} of ${count}`}
-                  onError={(event) => handleImageError(event, piece.src)}
-                />
-                <span className="item-display-sheen" aria-hidden="true" />
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+            <span className="item-back-label">Back</span>
+          </button>
 
-                {count > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="item-display-arrow item-display-arrow-left"
-                      onClick={() => goTo(current - 1)}
-                      aria-label="Previous view"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M15 18l-6-6 6-6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      className="item-display-arrow item-display-arrow-right"
-                      onClick={() => goTo(current + 1)}
-                      aria-label="Next view"
-                    >
-                      <svg
-                        viewBox="0 0 24 24"
-                        width="20"
-                        height="20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <path d="M9 6l6 6-6 6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
-
-                <span className="item-display-counter" aria-hidden="true">
-                  {pad(current + 1)}{" "}
-                  <span className="item-display-counter-sep">/</span>{" "}
-                  {pad(count)}
-                </span>
-              </div>
-            </div>
-
-            {/* Piece name — sits to the right of the display image */}
-            <div className="item-info">
-              <p className="item-info-eyebrow">The piece</p>
-              <h1 className="item-info-name">{piece.name}</h1>
-              <span className="item-info-rule" aria-hidden="true" />
-              <p className="item-info-note">
-                Handmade by Georgette Kassih — photographed in the studio, one
-                view at a time.
-              </p>
-              <p className="item-info-index">
-                Piece {pad(index + 1)} of {pad(PIECES.length)}
-              </p>
-            </div>
-          </Reveal>
-
-          {/* Description along the bottom */}
-          <Reveal className="item-about">
-            <p className="item-about-eyebrow">Description</p>
-            <p className="item-about-lead">{piece.desc}</p>
-            <p className="item-about-text">
-              Part of the current studio rotation — each piece is thrown,
-              trimmed and glazed by hand, so small variations in tone and
-              texture are part of the character. Use the gallery on the left to
-              browse every view; the show advances on its own every few seconds.
-            </p>
-          </Reveal>
-
+          <Link to="/" className="item-logo" aria-label="Jones Ceramic home">
+            <span className="item-logo-halo" aria-hidden="true" />
+            <span className="item-logo-ring" aria-hidden="true" />
+            <img className="item-logo-img" src={logo} alt="Jones Ceramic logo" />
+            <span className="item-logo-shine" aria-hidden="true" />
+            <span className="item-spark item-spark-1" aria-hidden="true">✦</span>
+            <span className="item-spark item-spark-2" aria-hidden="true">✦</span>
+            <span className="item-spark item-spark-3" aria-hidden="true">✦</span>
+          </Link>
         </div>
 
-        <Footer />
+        {/* Both APIs are still in flight */}
+        {loading && (
+          <div style={STATUS_PANEL} role="status" aria-live="polite">
+            <p style={STATUS_TITLE}>Loading the piece…</p>
+            <p style={STATUS_TEXT}>
+              Fetching its details and gallery pictures.
+            </p>
+          </div>
+        )}
+
+        {/* Request failed or the id does not match any item */}
+        {!loading && (error || !item) && (
+          <div style={STATUS_PANEL} role="alert">
+            <p style={STATUS_TITLE}>Piece unavailable</p>
+            <p style={STATUS_TEXT}>
+              {error || "This piece could not be found."}
+            </p>
+          </div>
+        )}
+
+        {/* Item info + gallery pictures, once both APIs have answered */}
+        {!loading && !error && item && (
+          <>
+            <Reveal className="item-stage">
+              {/* Vertical gallery rail: click a view to jump to it */}
+              <div className="item-gallery" aria-label="Item gallery">
+                {pictures.map((src, viewIndex) => {
+                  const active = viewIndex === activeIndex;
+                  return (
+                    <button
+                      key={`${viewIndex}-${src}`}
+                      type="button"
+                      className={
+                        active ? "item-thumb item-thumb-active" : "item-thumb"
+                      }
+                      onClick={() => goTo(viewIndex)}
+                      aria-label={`Show view ${viewIndex + 1} of ${count}`}
+                      aria-current={active ? "true" : undefined}
+                    >
+                      <img
+                        src={src}
+                        alt=""
+                        loading={viewIndex === 0 ? "eager" : "lazy"}
+                        onError={(event) =>
+                          handleImageError(event, item.logo_url)
+                        }
+                      />
+                      {active && (
+                        <span className="item-thumb-pulse" aria-hidden="true" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Vertical countdown bar: fills top → bottom until the next view */}
+              <div className="item-progress" aria-hidden="true">
+                <span
+                  key={cycle}
+                  className="item-progress-fill"
+                  style={{ animationDuration: `${SLIDE_MS}ms` }}
+                />
+              </div>
+
+              {/* Big stage: the current view, zooming in on every switch */}
+              <div className="item-display">
+                <div className="item-display-frame">
+                  {picture ? (
+                    <img
+                      key={activeIndex}
+                      className="item-display-img"
+                      src={picture}
+                      alt={`${item.name} — view ${activeIndex + 1} of ${count}`}
+                      onError={(event) =>
+                        handleImageError(event, item.logo_url)
+                      }
+                    />
+                  ) : (
+                    <div style={EMPTY_FRAME}>
+                      No pictures are available for this piece yet.
+                    </div>
+                  )}
+                  <span className="item-display-sheen" aria-hidden="true" />
+
+                  {count > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="item-display-arrow item-display-arrow-left"
+                        onClick={() => goTo(activeIndex - 1)}
+                        aria-label="Previous view"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M15 18l-6-6 6-6" />
+                        </svg>
+                      </button>
+                      <button
+                        type="button"
+                        className="item-display-arrow item-display-arrow-right"
+                        onClick={() => goTo(activeIndex + 1)}
+                        aria-label="Next view"
+                      >
+                        <svg
+                          viewBox="0 0 24 24"
+                          width="20"
+                          height="20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M9 6l6 6-6 6" />
+                        </svg>
+                      </button>
+                    </>
+                  )}
+
+                  {count > 0 && (
+                    <span className="item-display-counter" aria-hidden="true">
+                      {pad(activeIndex + 1)}{" "}
+                      <span className="item-display-counter-sep">/</span>{" "}
+                      {pad(count)}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              {/* Piece name — sits to the right of the display image */}
+              <div className="item-info">
+                <p className="item-info-eyebrow">The piece</p>
+                <h1 className="item-info-name">{item.name}</h1>
+                <span className="item-info-rule" aria-hidden="true" />
+                <p className="item-info-note">
+                  Handmade by Georgette Kassih — photographed in the studio, one
+                  view at a time.
+                </p>
+                <p className="item-info-index">
+                  Piece No. {pad(item.id || index + 1)}
+                  {count > 0 && (
+                    <>
+                      {" "}
+                      · {pad(count)} {count === 1 ? "view" : "views"}
+                    </>
+                  )}
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Description along the bottom */}
+            <Reveal className="item-about">
+              <p className="item-about-eyebrow">Description</p>
+              <p className="item-about-lead">
+                {item.description ||
+                  "A handmade piece from the current studio rotation."}
+              </p>
+              <p className="item-about-text">
+                Part of the current studio rotation — each piece is thrown,
+                trimmed and glazed by hand, so small variations in tone and
+                texture are part of the character. Use the gallery on the left
+                to browse every view; the show advances on its own every few
+                seconds.
+              </p>
+            </Reveal>
+          </>
+        )}
+      </div>
+
+      <Footer />
     </>
   );
 }
 
 export default ItemPage;
+
+
+
+
+

@@ -10,15 +10,23 @@ app.use(cors());
 
 app.use(
     "/logos",
-    express.static(path.join(__dirname,"..", "server", "logos"))
+    express.static(path.join(__dirname, "..", "server", "logos"))
 );
+
+app.use(
+    "/gallery",
+    express.static(path.join(__dirname, "..", "server", "gallery"))
+);
+
 app.use(express.json());
 
-
 //imports
-const ItemRouter = require("./routes/itemRoute");
+const itemRouter = require("./routes/itemRoute");
+const galleryRouter = require("./routes/galleryRoute");
 
-app.use("/jonesCeramic/item", ItemRouter);
+//routes
+app.use("/jonesCeramic/item", itemRouter);
+app.use("/jonesCeramic/itemGallery",galleryRouter);
 
 app.use((req, res) => {
   res.status(404).json({ error: "The route you are using is not real, YOU ARE NOT REAL! WAKE UP AAAAAAAAAAAAAAAAA" });
