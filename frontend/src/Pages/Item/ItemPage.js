@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useNavigate, useParams } from "react-router-dom";  
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
 import PIECES from "../../data/pieces";

@@ -1,7 +1,7 @@
 /* Site footer: quiet plum band closing the page */
 .site-footer {
   
-  background: linear-gradient(
+   background: linear-gradient(
     160deg,
     var(--color-primary) 0%,
     #2c1033 100%

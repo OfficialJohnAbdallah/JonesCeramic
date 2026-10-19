@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+import API from "../../apiConfig.js";
+
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/SideBar";
@@ -5,39 +8,55 @@ import SlideShow from "../../components/SlideShow/SlideShow";
 import Item from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
-import PIECES from "../../data/pieces";
 
 import itemsBackground from "../../Images/backgroundTiny.webp";
 import twinkle from "../../Images/TSB.webp";
-import automne from "../../Images/automngif.webp";
+import automne from "../../Images/rain.webp";
+import whatsnew from "../../Images/whatsnewcat.gif"
+
 import "./HomePage.css";
 
 function HomePage() {
-  /* Render the shared catalog as slide-show children (keys stay unique) */
-  const renderPieces = (prefix) =>
-    PIECES.map((piece, index) => (
-      <Item
-        key={`${prefix}-${index}`}
-        src={piece.src}
-        name={piece.name}
-        desc={piece.desc}
-        index={index}
-      />
-    ));
+  const [onSale, setOnSale] = useState([]);
+  const [popular, setPop] = useState([]);
+  const [newItems, setNewItems] = useState([]);
+  useEffect(() => {
+    API
+      .get("/item/getByState/2")
+      .then((response) => {
+        setOnSale(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching items:", error);
+      });
+    API
+      .get("/item/getByState/3")
+      .then((response) => {
+        setPop(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching items:", error);
+      });
+    API
+      .get("/item/newItems")
+      .then((response) => {
+        setNewItems(response.data);
+      })
+      .catch((error) => {
+        console.error("Error fetching items:", error);
+      });
+  }, []);
 
   return (
     <>
       <Header />
-    
+
       <PageHolder>
         <div className="home-page">
           <SideBar />
 
-          {/* Hero: headline, supporting copy, actions, studio facts */}
           <Reveal className="home-hero">
-            <p className="home-hero-eyebrow">
-              We Deliver all over Lebanon
-            </p>
+            <p className="home-hero-eyebrow">We Deliver all over Lebanon</p>
             <h1 className="home-hero-title">
               {" "}
               Where beauty meets skilled craftsmanship, creating small
@@ -46,21 +65,27 @@ function HomePage() {
             <p className="home-hero-sub"></p>
           </Reveal>
 
-          {/* Seasonal edit */}
           <div id="seasonal-edit" className="home-section-anchor">
             <Reveal className="home-section">
               <SlideShow
-                title="Automne Sale"
+                title="Winter Sale"
                 eyebrow="Seasonal offer"
                 backgroundImage={itemsBackground}
                 titleBackgroundImage={automne}
               >
-                {renderPieces("seasonal")}
+                {onSale.map((piece, index) => (
+                  <Item
+                    key={piece.id}
+                    src={piece.logo_url}
+                    name={piece.name}
+                    desc={piece.desc}
+                    index={index}
+                  />
+                ))}
               </SlideShow>
             </Reveal>
           </div>
 
-          {/* Best sellers */}
           <Reveal className="home-section">
             <SlideShow
               title="Most Popular"
@@ -68,7 +93,34 @@ function HomePage() {
               backgroundImage={itemsBackground}
               titleBackgroundImage={twinkle}
             >
-              {renderPieces("popular")}
+              {popular.map((piece, index) => (
+                <Item
+                  key={piece.id}
+                  src={piece.src}
+                  name={piece.name}
+                  desc={piece.desc}
+                  index={index}
+                />
+              ))}
+            </SlideShow>
+          </Reveal>
+
+          <Reveal className="home-section">
+            <SlideShow
+              title="What's New?"
+              eyebrow="Freshly Made"
+              backgroundImage={itemsBackground}
+              titleBackgroundImage={whatsnew}
+            >
+              {newItems.map((piece, index) => (
+                <Item
+                  key={piece.id}
+                  src={piece.src}
+                  name={piece.name}
+                  desc={piece.desc}
+                  index={index}
+                />
+              ))}
             </SlideShow>
           </Reveal>
         </div>

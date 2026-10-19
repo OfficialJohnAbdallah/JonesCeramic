@@ -20,7 +20,7 @@ function ItemPage() {
             <p className="items-page-eyebrow">The full catalog</p>
             <h1 className="items-page-title">Categories</h1>
             <p className="items-page-sub">
-              Tableware, vases and objects from the current studio rotation —
+              Tableware, vases and objects from the current studio rotation 
             </p>
           </Reveal>
 
