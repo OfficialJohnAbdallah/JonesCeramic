@@ -8,7 +8,7 @@ exports.getItems = async(req,res)=>{
         items.map(item => ({
             ...item,
             logo_url: item.logo_path
-                ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                 : null
          }))
         );
@@ -24,7 +24,7 @@ exports.getItemById = async(req,res)=>{
          res.json({
             ...item,
             logo_url: item.logo_path
-                ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                 : null
         });
     }catch(err){
@@ -39,7 +39,7 @@ exports.getSoftDI = async (req, res) => {
         items.map(item => ({
             ...item,
             logo_url: item.logo_path
-                ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                 : null
          }));
         return res.status(200).json(items);
@@ -58,7 +58,7 @@ exports.getItemByStateId = async (req,res)=>{
             items.map(item => ({
                 ...item,
                 logo_url: item.logo_path
-                    ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                    ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                     : null
             }))
         );
@@ -75,7 +75,7 @@ exports.getNewItems = async (req,res)=>{
                 items.map(item => ({
                     ...item,
                     logo_url: item.logo_path
-                        ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                        ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                         : null
                 }))
             );
@@ -106,7 +106,7 @@ exports.getItemsByPagAndCatId = async (req, res) => {
         const items = result.items.map(item => ({
             ...item,
             logo_url: item.logo_path
-                ? `${req.protocol}://${req.get("host")}/logos/${item.logo_path}`
+                ? `${req.protocol}://${req.get("host")}/itemLogos/${item.logo_path}`
                 : null
         }));
         return res.status(200).json({

@@ -9,7 +9,7 @@ exports.getImages = async (req, res) => {
         return res.status(200).json({
             images: images.pics.map(image => ({
                 image_url: image.item_photo_path
-                    ? `${req.protocol}://${req.get("host")}/gallery/${image.item_photo_path}`
+                    ? `${req.protocol}://${req.get("host")}/itemGallery/${image.item_photo_path}`
                     : null
             })),
             totalImages: images.totalImages

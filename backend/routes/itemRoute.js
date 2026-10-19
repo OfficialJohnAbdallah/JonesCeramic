@@ -14,9 +14,9 @@ router.delete("/HDASI",itemController.deleteAllSoftItems); //working
 router.delete("/HDSIBI/:itemId",itemController.deleteSDIById); //working
 
 /*#################################### CLIENT SIDE ROUTING ############################ */
-router.get("/getByState/:stateId",itemController.getItemByStateId); //working
-router.get("/newItems", itemController.getNewItems); // working
-router.get("/category/:categoryId/page/:page/limit/:limit",itemController.getItemsByPagAndCatId); // working
-router.get("/:itemId",itemController.getItemById); //working
+router.get("/getByState/:stateId",itemController.getItemByStateId); //working //in use 
+router.get("/newItems", itemController.getNewItems); // working //in use 
+router.get("/category/:categoryId/page/:page/limit/:limit",itemController.getItemsByPagAndCatId); // working //in use 
+router.get("/:itemId",itemController.getItemById); //working //in use 
 
 module.exports = router
