@@ -39,4 +39,33 @@ exports.createCategory = (newCategory) =>{
         });
     });
 }
+/*########################################### GET CATEGORY BY PAGENANTION #################################*/
+exports.getCategoryByPag =(page, limit) =>{
+    return new Promise((resolve,reject)=>{
+      const offset = (page - 1) * limit;
+      const query =`
+        SELECT * FROM category
+        WHERE
+        LIMIT ?
+        OFFSET ?
+      `;
+      const catNum =`
+         SELECT COUNT(*) AS total FROM category
+      `;
+      db.query(query,[limit, offset],(error, categories)=>{
+        if(error) return reject(error);
+        db.query(catNum,(error,results)=>{
+          if(error) return reject(error);
+          const totalcat = results[0].total;
+          resolve({
+            categories,
+            totalcat,
+            currentPage: page,
+            totalPages: Math.ceil(totalItems/limit)
+          });
+        });
+      });
+    });
+};
+
 /*########################################### DELETE CATEGORY #################################*/

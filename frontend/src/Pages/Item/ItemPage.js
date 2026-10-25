@@ -102,7 +102,7 @@ function ItemPage() {
         const galleryPictures = (galleryResponse.data.images || [])
           .map((image) => image.image_url)
           .filter(Boolean);
-
+          console.log(galleryPictures);
         setItem(loadedItem);
         /* An empty gallery still deserves a picture — the item logo stands in. */
         setPictures(

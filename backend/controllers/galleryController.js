@@ -5,7 +5,7 @@ exports.getImages = async (req, res) => {
     try {
         const itemId = req.params.itemId;
         const images = await galleryService.getItemImages(itemId);
-
+       
         return res.status(200).json({
             images: images.pics.map(image => ({
                 image_url: image.item_photo_path

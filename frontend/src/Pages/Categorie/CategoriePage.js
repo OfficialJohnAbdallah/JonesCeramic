@@ -1,30 +1,42 @@
 import API from "../../apiConfig.js";
-import { useEffect, useState } from "react"; 
+import { useEffect, useState } from "react";
 
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/SideBar";
-import Item from "../../components/Item/ItemComp";
+import CategorieHolder from "../../components/CategorieHolder/CategorieHolder";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
-import PIECES from "../../data/pieces";
 import "./CategoriePage.css";
 
-/* Collections page: the full catalog as a staggered-reveal grid */
-function ItemPage() {
-  
+/* The category endpoint returns raw rows (logo_path is only a file name);
+   the static mount that serves those files lives at /categoryLogos. Build
+   the absolute URL from the API origin so the card can show the picture. */
+const STATIC_ORIGIN = API.defaults.baseURL.replace(/\/jonesCeramic\/?$/, "");
+const categoryImage = (logoPath) =>
+  logoPath ? `${STATIC_ORIGIN}/categoryLogos/${logoPath}` : null;
+
+/* Categories page: fetch every category and show it as a grid of
+   CategorieHolder cards; clicking one goes to that category's ItemsPage. */
+function CategoriePage() {
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  useEffect(()=>{
-      API.get("/category")
-      .then((data)=>{
-        setCategories(data.data);        
+  useEffect(() => {
+    API.get("/category")
+      .then((res) => {
+        setCategories(res.data);
       })
-      .catch((error)=>{
-        console.log("Error fetch cat API :", error);
+      .catch((err) => {
+        console.log("Error fetch cat API :", err);
+        setError("We could not load the categories right now.");
       })
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
 
-  },[])
   return (
     <>
       <Header />
@@ -36,18 +48,29 @@ function ItemPage() {
             <p className="items-page-eyebrow">The full catalog</p>
             <h1 className="items-page-title">Categories</h1>
             <p className="items-page-sub">
-              Tableware, vases and objects from the current studio rotation 
+              Tableware, vases and objects from the current studio rotation
             </p>
           </Reveal>
 
+          {loading && <p className="cat-status">Loading categories…</p>}
+          {error && <p className="cat-status cat-status-error">{error}</p>}
+          {!loading && !error && categories.length === 0 && (
+            <p className="cat-status">No categories to show yet.</p>
+          )}
+
           <div className="items-page-grid">
-            {categories.map((piece, index) => (
+            {categories.map((category, index) => (
               <Reveal
-                key={`${piece.name}-${index}`}
+                key={category.id ?? `${category.name}-${index}`}
                 className="items-page-cell"
                 delay={(index % 4) * 90}
               >
-                <Item src={piece.src} name={piece.name} desc={piece.desc} index={index} />
+                <CategorieHolder
+                  src={categoryImage(category.logo_path)}
+                  name={category.name}
+                  desc={category.description}
+                  id={category.id}
+                />
               </Reveal>
             ))}
           </div>
@@ -59,4 +82,4 @@ function ItemPage() {
   );
 }
 
-export default ItemPage;
+export default CategoriePage;

@@ -96,7 +96,7 @@ function HomePage() {
               {popular.map((piece, index) => (
                 <Item
                   key={piece.id}
-                  src={piece.src}
+                  src={piece.logo_url}
                   name={piece.name}
                   desc={piece.desc}
                   index={piece.id}
@@ -115,7 +115,7 @@ function HomePage() {
               {newItems.map((piece, index) => (
                 <Item
                   key={piece.id}
-                  src={piece.src}
+                  src={piece.logo_url}
                   name={piece.name}
                   desc={piece.desc}
                   index={piece.id}

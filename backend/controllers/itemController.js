@@ -54,6 +54,7 @@ exports.getItemByStateId = async (req,res)=>{
     try{
         const stateId = Number(req.params.stateId);
         const items = await itemServices.getItemsByState(stateId);
+     
         res.json(
             items.map(item => ({
                 ...item,

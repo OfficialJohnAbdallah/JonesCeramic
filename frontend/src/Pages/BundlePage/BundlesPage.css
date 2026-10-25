@@ -1,0 +1,105 @@
+/* Bundles page: head block + responsive bundle grid. Same shape as the
+   category page so the bundle shop feels like one continuous catalog. */
+.items-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  min-height: 100vh;
+  padding: 2.75rem 1.5rem 3rem;
+  box-sizing: border-box;
+  background-color: var(--color-background);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E/g%3E/svg%3E");
+  background-repeat: repeat;
+}
+
+.items-page-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75rem;
+  max-width: 640px;
+}
+
+.items-page-eyebrow {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.items-page-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.items-page-sub {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+}
+
+/* Responsive grid of bundle cards */
+.items-page-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.items-page-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.items-page-cell .bundle-card {
+  width: 100%;
+  max-width: 280px;
+}
+
+.items-page-cell .bundle-image,
+.items-page-cell .bundle-image-fallback {
+  height: 220px;
+}
+
+@media (max-width: 720px) {
+  .items-page {
+    gap: 2rem;
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .items-page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .items-page-cell .bundle-image,
+  .items-page-cell .bundle-image-fallback {
+    height: 160px;
+  }
+}
+
+/* Loading / error / empty messages shared by the bundle views */
+.cat-status {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 12px;
+}
+
+.cat-status-error {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+

@@ -20,7 +20,8 @@ function Footer() {
                 </nav>
 
                 <p className="site-footer-copy">
-                    © {new Date().getFullYear()} Jones Ceramic. All rights reserved.
+                    © {new Date().getFullYear()} Jones Ceramic. All rights reserved.<br/>
+                    This Website is proudly handmaded by John Abdallah 
                 </p>
             </div>
         </footer>

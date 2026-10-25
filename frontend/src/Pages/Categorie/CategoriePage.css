@@ -83,3 +83,32 @@
     height: 160px;
   }
 }
+
+/* Loading / error / empty messages shared by the category views */
+.cat-status {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  background-color: rgba(255, 255, 255, 0.8);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: 12px;
+}
+
+.cat-status-error {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+}
+
+/* Size the category card inside a grid cell (mirrors the item card) */
+.items-page-cell .cat-card {
+  width: 100%;
+  max-width: 280px;
+}
+
+@media (max-width: 720px) {
+  .items-page-cell .cat-image,
+  .items-page-cell .cat-image-fallback {
+    height: 160px;
+  }
+}

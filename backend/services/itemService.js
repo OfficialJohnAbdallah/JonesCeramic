@@ -117,7 +117,7 @@ exports.getItemsByPagAndCatId =(page, limit, categoryId) =>{
 exports.createItem = (newItem) => {
   return new Promise((resolve, reject) => {
     const query = `
-            INSERT INTO item (name, description, logo_path, stateId, categoryId, bundleId )
+            INSERT INTO item (name, description, price, logo_path, stateId, categoryId, bundleId )
             VALUES (?,?,?,?,?,?)
             `;
     const values = [
