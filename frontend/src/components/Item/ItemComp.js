@@ -28,6 +28,9 @@ function ItemComp(props) {
     const copy = (
         <div className="item-copy">
                 <p className="item-name">{props.name}</p>
+                {props.price !== undefined && props.price !== null && (
+                    <p className="item-price">${Number(props.price).toFixed(2)}</p>
+                )}
                 <span className="item-ornament" aria-hidden="true">
                     <span className="item-ornament-line" />
                     <span className="item-ornament-diamond" />

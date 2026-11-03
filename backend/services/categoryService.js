@@ -67,5 +67,20 @@ exports.getCategoryByPag =(page, limit) =>{
       });
     });
 };
+exports.updateCategoryLogo = (id, logoPath) => {
+    return new Promise((resolve, reject) => {
+        db.query(
+            "UPDATE category SET logo_path = ? WHERE id = ?",
+            [logoPath, id],
+            (err, result) => {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve(result);
+                }
+            }
+        );
+    });
+};
 
 /*########################################### DELETE CATEGORY #################################*/

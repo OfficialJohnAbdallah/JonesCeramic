@@ -25,7 +25,7 @@ exports.createBundle = (newBundle) =>{
     });
 };
 
-/*################################### CREATE BUNDLE #####################################*/
+/*################################### GET BUNDLE #####################################*/
 exports.getBundles = () =>{
     return new Promise((resolve, reject)=>{
         const query =`

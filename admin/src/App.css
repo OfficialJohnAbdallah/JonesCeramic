@@ -1,0 +1,32 @@
+.admin-app {
+  display: flex;
+  min-height: 100vh;
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.admin-app__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  margin-left: 260px; /* width of the fixed sidebar */
+  min-height: 100vh;
+}
+
+.admin-app__main {
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.page__loader,
+.page__error {
+  padding: 60px 20px;
+  text-align: center;
+  font-size: 16px;
+  color: #64748b;
+}
+
+.page__error {
+  color: #dc2626;
+}

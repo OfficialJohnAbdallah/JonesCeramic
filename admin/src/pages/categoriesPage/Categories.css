@@ -1,0 +1,105 @@
+/* Admin base utilities */
+.page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.page__header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.page__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.page__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+.page__loader,
+.page__error {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+.page__error {
+  color: #dc2626;
+}
+.page__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #94a3b8;
+  font-size: 16px;
+}
+.page__empty-text {
+  margin: 0;
+}
+
+/* Categories */
+.ref__table-wrap {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+.ref__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ref__table th,
+.ref__table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+.ref__table th {
+  background: #f8fafc;
+  font-weight: 700;
+  color: #334155;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+}
+.ref__table tr:last-child td {
+  border-bottom: none;
+}
+.ref__table-id {
+  font-weight: 700;
+  color: #0f172a;
+}
+.ref__table-name {
+  font-weight: 600;
+  color: #0f172a;
+}
+.ref__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  object-fit: cover;
+  border: 1px solid #e2e8f0;
+  background: #f1f5f9;
+}
+.ref__logo--none {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #94a3b8;
+  font-size: 11px;
+}

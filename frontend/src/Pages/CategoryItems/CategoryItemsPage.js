@@ -102,6 +102,7 @@ function CategoryItemsPage() {
                   src={piece.logo_url}
                   name={piece.name}
                   desc={piece.description}
+                  price={piece.price}
                   index={piece.id}
                 />
               </Reveal>

@@ -6,6 +6,7 @@ import CollectionsPage from "./Pages/Categorie/CategoriePage";
 import CategoryItemsPage from "./Pages/CategoryItems/CategoryItemsPage";
 import ItemPage from "./Pages/Item/ItemPage";
 import Bundle from "./Pages/BundlePage/BundlesPage";
+import BundleDetail from "./Pages/Bundle/bundle";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="/ItemsPage/:categoryId" element={<CategoryItemsPage />} />
           <Route path="/item/:pieceIndex" element={<ItemPage />} />
           <Route path="/Bundles" element={<Bundle/>}/>
+          <Route path="/Bundles/:bundleId" element={<BundleDetail />}/>
         </Routes>
       </BrowserRouter>
     </div>

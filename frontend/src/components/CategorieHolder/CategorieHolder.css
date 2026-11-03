@@ -6,16 +6,16 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 1.1rem;
   width: 100%;
-  padding: 0.7rem 0.7rem 1rem;
+  padding: 1rem 1rem 1.3rem;
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(241, 228, 223, 0.55) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(241, 228, 223, 0.62) 100%
   );
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
+  border: none;
+  border-radius: 22px;
   box-shadow: var(--shadow-soft);
   text-decoration: none;
   color: inherit;
@@ -46,7 +46,7 @@
 .cat-halo {
   position: absolute;
   inset: -13px -13px 8px;
-  border-radius: 26px;
+  border-radius: 0;
   background: conic-gradient(
     from 0deg,
     rgba(107, 45, 126, 0) 0deg,
@@ -73,7 +73,7 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 0;
   background-color: var(--color-background);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45),
     0 10px 26px rgba(20, 6, 26, 0.18);
@@ -82,24 +82,26 @@
 .cat-image {
   display: block;
   width: 100%;
-  height: 220px;
+  height: 310px;
   object-fit: cover;
   border: none;
+  outline: none;
+  border-radius: 0;
   background-color: var(--color-background);
-  filter: saturate(0.92) brightness(0.98);
+  filter: saturate(1.25) brightness(1.06) contrast(1.06);
   transition: transform 0.6s var(--ease-out-soft), filter 0.6s ease;
 }
 
 .cat-card:hover .cat-image {
-  transform: scale(1.08);
-  filter: saturate(1.08) brightness(1.04);
+  transform: scale(1.12);
+  filter: saturate(1.35) brightness(1.12) contrast(1.1);
 }
 
 /* Deep plum portal placeholder when a category has no logo */
 .cat-image-fallback {
   display: block;
   width: 100%;
-  height: 220px;
+  height: 280px;
   background: radial-gradient(
     120% 120% at 50% 20%,
     var(--color-secondary) 0%,

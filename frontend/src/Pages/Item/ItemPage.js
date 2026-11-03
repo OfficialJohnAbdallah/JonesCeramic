@@ -88,7 +88,7 @@ function ItemPage() {
 
     Promise.all([
       API.get(`/item/${pieceIndex}`),
-      API.get(`/itemGallery/getGallery/${pieceIndex}`),
+      API.get(`/gallery/item/${pieceIndex}`),
     ])
       .then(([itemResponse, galleryResponse]) => {
         if (cancelled) return;
@@ -404,7 +404,6 @@ function ItemPage() {
 }
 
 export default ItemPage;
-
 
 
 

@@ -79,6 +79,7 @@ function HomePage() {
                     src={piece.logo_url}
                     name={piece.name}
                     desc={piece.desc}
+                    price={piece.price}
                     index={piece.id}
                   />
                 ))}
@@ -99,6 +100,7 @@ function HomePage() {
                   src={piece.logo_url}
                   name={piece.name}
                   desc={piece.desc}
+                  price={piece.price}
                   index={piece.id}
                 />
               ))}
@@ -118,6 +120,7 @@ function HomePage() {
                   src={piece.logo_url}
                   name={piece.name}
                   desc={piece.desc}
+                  price={piece.price}
                   index={piece.id}
                 />
               ))}

@@ -1,5 +1,22 @@
 const db = require("../config/db");
 
+/*################################### GET ITEMS USING BUNDLE ID #####################################*/
+exports.getItemsByBundleId = (bundleId)=>{
+    return new Promise((resolve,reject)=>{
+        const query = `
+        SELECT * FROM item 
+        WHERE bundleId = ?
+        AND
+        deletedAt IS NULL        
+        `
+        db.query(query, [bundleId], (error,results)=>{
+            if(error){
+                return reject(error);
+            }
+            resolve(results);
+        });
+    });
+};
 /*########################################### GET ALL ITEMS #################################*/ 
 exports.getAllItems = () => {
   return new Promise((resolve, reject) => {
@@ -117,7 +134,7 @@ exports.getItemsByPagAndCatId =(page, limit, categoryId) =>{
 exports.createItem = (newItem) => {
   return new Promise((resolve, reject) => {
     const query = `
-            INSERT INTO item (name, description, price, logo_path, stateId, categoryId, bundleId )
+            INSERT INTO item (name, description, logo_path, stateId, categoryId, bundleId )
             VALUES (?,?,?,?,?,?)
             `;
     const values = [
@@ -220,5 +237,20 @@ exports.changeItemStateById = (itemId, stateId) =>{
         if(results.affectedRows === 0) return resolve(false);
         return resolve(true);
       });
+    });
+};
+exports.updateItemLogo = (id, logoPath) => {
+    return new Promise((resolve, reject) => {
+        db.query(
+            "UPDATE item SET logo_path = ? WHERE id = ?",
+            [logoPath, id],
+            (err, result) => {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve(result);
+                }
+            }
+        );
     });
 };

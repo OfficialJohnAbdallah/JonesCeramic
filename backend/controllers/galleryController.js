@@ -1,17 +1,29 @@
 const galleryService = require("../services/galleryService");
 
-/*########################################### GET IMAGES OF ITEM BY ID #################################*/
+/*########################################### GET IMAGES BY ID #################################*/
 exports.getImages = async (req, res) => {
     try {
-        const itemId = req.params.itemId;
-        const images = await galleryService.getItemImages(itemId);
+        const component = req.params.component;
+        const componentId = req.params.componentId;
+        
+        const images = await galleryService.getItemImages(componentId, component);
+        var imagePath;
+        if(component === "item") imagePath = `itemGalleries/${componentId}`;
+        else if(component === "bundle") imagePath = "bundleGallery";
        
         return res.status(200).json({
-            images: images.pics.map(image => ({
-                image_url: image.item_photo_path
-                    ? `${req.protocol}://${req.get("host")}/itemGallery/${image.item_photo_path}`
-                    : null
-            })),
+            images: images.pics.map(image => {
+                let imageUrl = null;
+                if (image.item_photo_path) {
+                    // item_photo_path is stored as "itemId/imageName", extract just the image name
+                    const pathParts = image.item_photo_path.split('/');
+                    const imageName = pathParts[pathParts.length - 1];
+                    imageUrl = `${req.protocol}://${req.get("host")}/${imagePath}/${imageName}`;
+                }
+                return {
+                    image_url: imageUrl,
+                };
+            }),
             totalImages: images.totalImages
         });
 
@@ -22,27 +34,57 @@ exports.getImages = async (req, res) => {
         });
     }
 };
-/*########################################### CREATE GALLERY IMAGES FOR AN ITEM #################################*/
+/*########################################### CREATE GALLERY #################################*/
 exports.createGallery = async (req, res) => {
+
     try {
-        const { itemId, imagePaths } = req.body;
-        if (!itemId || !Array.isArray(imagePaths) || imagePaths.length === 0) {
+
+        const { componentId, component } = req.body;
+
+        let imagePaths = [];
+
+        if (req.files && req.files.length > 0) {
+
+            imagePaths = req.files.map((file) => file.filename);
+        } else if (req.body.imagePaths) {
+
+            if (Array.isArray(req.body.imagePaths)) {
+                imagePaths = req.body.imagePaths
+                    .map(p => String(p).trim())
+                    .filter(Boolean);
+            } else {
+                imagePaths = String(req.body.imagePaths)
+                    .split(",")
+                    .map(p => p.trim())
+                    .filter(Boolean);
+            }
+
+        }
+
+        if (!componentId || imagePaths.length === 0) {
             return res.status(400).json({
-                message: "itemId and imagePaths are required"
+                message: "Id and imagePaths are required"
             });
         }
+
         const result = await galleryService.createGallery(
-            itemId,
+            componentId,
+            component,
             imagePaths
         );
-        res.status(201).json({
+
+        return res.status(201).json({
             message: "Gallery images added successfully",
             ...result
         });
+
     } catch (error) {
+
         console.error(error);
-        res.status(500).json({
+
+        return res.status(500).json({
             message: "Failed to create gallery"
         });
+
     }
 };

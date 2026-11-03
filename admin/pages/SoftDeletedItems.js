@@ -1,0 +1,155 @@
+import { useState, useEffect } from "react";
+import {
+  getSoftDeletedItems,
+  restoreItem,
+  hardDeleteSoftItemById,
+  hardDeleteAllSoftItems,
+} from "../api";
+import "./SoftDeletedItems.css";
+
+export default function SoftDeletedItems() {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [saving, setSaving] = useState({});
+
+  useEffect(() => {
+    setLoading(true);
+    getSoftDeletedItems()
+      .then((res) => setItems(res.data || []))
+      .catch((err) => {
+        setError("Failed to load soft-deleted items.");
+        console.error(err);
+      })
+      .finally(() => setLoading(false));
+  }, []);
+
+  const handleRestore = async (item) => {
+    setSaving((prev) => ({ ...prev, [item.id]: true }));
+    try {
+      await restoreItem(item.id);
+      setItems((prev) => prev.filter((i) => i.id !== item.id));
+    } catch (err) {
+      alert("Failed to restore item.");
+      console.error(err);
+    } finally {
+      setSaving((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+    }
+  };
+
+  const handleHardDelete = async (item) => {
+    if (!window.confirm(`Permanently delete item "${item.name}"?`)) return;
+    setSaving((prev) => ({ ...prev, [item.id]: true }));
+    try {
+      await hardDeleteSoftItemById(item.id);
+      setItems((prev) => prev.filter((i) => i.id !== item.id));
+    } catch (err) {
+      alert("Failed to permanently delete item.");
+      console.error(err);
+    } finally {
+      setSaving((prev) => {
+        const next = { ...prev };
+        delete next[item.id];
+        return next;
+      });
+    }
+  };
+
+  const handleHardDeleteAll = async () => {
+    if (!window.confirm("Permanently delete ALL soft-deleted items? This cannot be undone.")) return;
+    setSaving({ all: true });
+    try {
+      await hardDeleteAllSoftItems();
+      setItems([]);
+    } catch (err) {
+      alert("Failed to delete all soft-deleted items.");
+      console.error(err);
+    } finally {
+      setSaving({});
+    }
+  };
+
+  if (loading) return <div className="page__loader">Loading soft-deleted items...</div>;
+  if (error) return <div className="page__error">{error}</div>;
+
+  return (
+    <div className="page">
+      <div className="page__header">
+        <div>
+          <h1 className="page__title">Soft-Deleted Items</h1>
+          <p className="page__subtitle">
+            Items marked as deleted (<code>deletedAt IS NOT NULL</code>).
+          </p>
+        </div>
+        <button
+          className="btn btn--danger"
+          disabled={saving.all || items.length === 0}
+          onClick={handleHardDeleteAll}
+        >
+          {saving.all ? "Deleting all…" : "Hard-Delete All Soft-Deleted"}
+        </button>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="page__empty">
+          <p className="page__empty-text">No soft-deleted items.</p>
+        </div>
+      ) : (
+        <div className="sdi__table-wrap">
+          <table className="sdi__table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>State ID</th>
+                <th>Category</th>
+                <th>Bundle</th>
+                <th className="sdi__table-actions">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item.id}>
+                  <td className="sdi__table-id">#{item.id}</td>
+                  <td className="sdi__table-name">{item.name}</td>
+                  <td><span className="badge">{item.stateId}</span></td>
+                  <td>{item.categoryId ?? "-"}</td>
+                  <td>{item.bundleId ?? "-"}</td>
+                  <td className="sdi__table-actions">
+                    <button
+                      className="btn btn--outline btn--sm"
+                      onClick={() => handleRestore(item)}
+                      disabled={saving[item.id]}
+                    >
+                      ↩️ Restore
+                    </button>
+                    <button
+                      className="btn btn--danger btn--sm"
+                      onClick={() => handleHardDelete(item)}
+                      disabled={saving[item.id]}
+                    >
+                      ❌ Hard-Delete
+                    </button>
+                    {saving[item.id] && <span className="items__saving">…</span>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <div className="page__hint">
+        <p>
+          Restore: <code>PUT /item/RSDI/:itemId</code> • Hard-delete one:
+          <code>DELETE /item/HDSIBI/:itemId</code> • Hard-delete all:
+          <code>DELETE /item/HDASI</code>.
+        </p>
+      </div>
+    </div>
+  );
+}
