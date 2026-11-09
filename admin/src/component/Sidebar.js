@@ -7,7 +7,9 @@ const MENU = [
   { to: "/items/create", label: "Add Item", icon: "\u2795" },
   { to: "/items/soft-deleted", label: "Soft-Deleted Items", icon: "\ud83d\uddd1\ufe0f" },
   { to: "/categories", label: "Categories", icon: "\ud83d\udcc2" },
+  { to: "/categories/create", label: "Create Category", icon: "\u2795" },
   { to: "/bundles", label: "Bundles", icon: "\ud83d\udcc6" },
+  { to: "/bundles/create", label: "Create Bundle", icon: "\u2795" },
 ];
 
 export default function Sidebar() {

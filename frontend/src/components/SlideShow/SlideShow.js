@@ -21,6 +21,7 @@ function ItemsHolder({
 
   const [index, setIndex] = useState(0);
   const [travel, setTravel] = useState(0);
+  const [direction, setDirection] = useState(1);
   const stageRef = useRef(null);
 
   /* Keep the index valid even if the children list shrinks. */
@@ -40,8 +41,9 @@ function ItemsHolder({
     return () => window.clearInterval(timerId);
   }, [count, index]);
 
-  const step = (direction) => {
-    setIndex((prev) => prev + direction);
+  const step = (dir) => {
+    setDirection(dir);
+    setIndex((prev) => prev + dir);
   };
 
   /* Distance between the middle of the left slot and the middle of the
@@ -127,6 +129,7 @@ function ItemsHolder({
         <div
           className="items-holder-stage"
           ref={stageRef}
+          data-direction={direction > 0 ? "forward" : "backward"}
           style={{ "--travel": `${travel}px` }}
         >
           {count > 1 && (

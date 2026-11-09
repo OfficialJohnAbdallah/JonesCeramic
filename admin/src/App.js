@@ -7,6 +7,8 @@ import Logger from "./Logger";
 import AdminLayout from "./component/AdminLayout";
 import Dashboard from "./pages/dashboardPage/Dashboard";
 import CreateItem from "./pages/createItemPage/CreateItem";
+import CreateCategory from "./pages/createCategoryPage/CreateCategory";
+import CreateBundle from "./pages/createBundlePage/CreateBundle";
 import Categories from "./pages/categoriesPage/Categories";
 import Bundles from "./pages/bundlesPage/Bundles";
 import SoftDeletedItems from "./pages/softDeletedPage/SoftDeletedItems";
@@ -29,6 +31,8 @@ function App() {
               <Route path="/items/create" element={<CreateItem />} />
               <Route path="/items/soft-deleted" element={<SoftDeletedItems />} />
               <Route path="/categories" element={<Categories />} />
+              <Route path="/categories/create" element={<CreateCategory />} />
+              <Route path="/bundles/create" element={<CreateBundle />} />
               <Route path="/bundles" element={<Bundles />} />
               <Route path="/dashboard" element={<Dashboard />} />
             </Route>
@@ -40,3 +44,4 @@ function App() {
 }
 
 export default App;
+

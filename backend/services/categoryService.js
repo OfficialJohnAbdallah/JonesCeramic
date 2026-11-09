@@ -16,29 +16,35 @@ exports.getCategories = () =>{
     });
 };
 /*########################################### CREATE CATEGORY #################################*/
-exports.createCategory = (newCategory) =>{
-    return new Promise((resolve, reject)=>{
-        const newCategory = [
-            newCategory.name,
-            newCategory.description,
-            newCategory.logo_path
-        ]
-        const query =`
-        INSERT INTO category (name, description, logo_path)
-        VALUES ?
-        `
-        db.query(query, (error, result)=>{
-            if(error){
-                reject(error);
-                result;
-            }
-             resolve({
+exports.createCategory = (category) => {
+    return new Promise((resolve, reject) => {
+
+        const values = [
+            category.name,
+            category.description,
+            category.logo_path
+        ];
+
+        const query = `
+            INSERT INTO category (name, description, logo_path)
+            VALUES (?, ?, ?)
+        `;
+
+        db.query(query, values, (error, result) => {
+            if (error) return reject(error);
+
+            resolve({
                 id: result.insertId,
-                ...newCategory,
-             });
+                name: category.name,
+                description: category.description,
+                logo_path: category.logo_path
+            });
         });
     });
-}
+};
+
+
+
 /*########################################### GET CATEGORY BY PAGENANTION #################################*/
 exports.getCategoryByPag =(page, limit) =>{
     return new Promise((resolve,reject)=>{
@@ -67,17 +73,17 @@ exports.getCategoryByPag =(page, limit) =>{
       });
     });
 };
+
 exports.updateCategoryLogo = (id, logoPath) => {
     return new Promise((resolve, reject) => {
+
         db.query(
             "UPDATE category SET logo_path = ? WHERE id = ?",
             [logoPath, id],
-            (err, result) => {
-                if (err) {
-                    reject(err);
-                } else {
-                    resolve(result);
-                }
+            (error, result) => {
+                if (error) return reject(error);
+
+                resolve(result);
             }
         );
     });

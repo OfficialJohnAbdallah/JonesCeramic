@@ -194,6 +194,45 @@
     opacity: 0;
   }
 }
+
+/* Backward (left arrow) animations: items shift right-to-left */
+
+/* Center item comes from the left (prev slot). */
+.items-holder-stage[data-direction="backward"] .items-holder-slot-center .items-holder-slot-content {
+  animation-name: item-enter-from-left;
+}
+
+/* Next item comes from the center slot, moving to the right. */
+.items-holder-stage[data-direction="backward"] .items-holder-slot-next .items-holder-slot-content {
+  animation-name: item-enter-from-center-backward;
+}
+
+/* Brand-new prev item spawns tiny from the left edge. */
+.items-holder-stage[data-direction="backward"] .items-holder-slot-prev .items-holder-slot-content {
+  animation-name: item-enter-spawn-small-left;
+}
+
+@keyframes item-enter-from-left {
+  from {
+    transform: translateX(-var(--travel, 0px)) scale(var(--scale-center));
+    opacity: 0.55;
+  }
+}
+
+@keyframes item-enter-from-center-backward {
+  from {
+    transform: translateX(-var(--travel, 0px)) scale(var(--scale-center));
+    opacity: 0.55;
+  }
+}
+
+@keyframes item-enter-spawn-small-left {
+  from {
+    transform: translateX(-46px) scale(0.12);
+    opacity: 0;
+  }
+}
+
 /* Soft spotlight pool beneath the centered piece — a calm grounding glow
    instead of theatrical light beams. Lives in the slot (not the scaled
    content) so it stays the same size as the item moves. */
