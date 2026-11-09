@@ -81,20 +81,33 @@ export default function CreateBundle() {
     setError(null);
     setSuccess(null);
     setSubmitting(true);
-    try {
-      const formData = new FormData();
-      formData.append("name", form.name);
-      formData.append("description", form.description);
-      if (logoFile) {
-        formData.append("logo", logoFile);
-      }
-      galleryFiles.forEach((file) => {
-        formData.append("galleryPhotos", file);
-      });
 
-      const res = await api.post("/admin/create-bundle", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
+    const formData = new FormData();
+    formData.append("name", form.name);
+    formData.append("description", form.description);
+    if (logoFile) formData.append("logo", logoFile);
+
+    try {
+      // 1) Create the bundle (backend stores the logo)
+      const res = await api.post("/bundle/createBundle", formData);
+
+      const createdId = res?.data?.bundle?.id;
+      if (createdId == null) {
+        throw new Error("Bundle was created, but its ID was not returned.");
+      }
+
+      // 2) Upload gallery images (same concept as CreateItem)
+      if (galleryFiles.length > 0) {
+        const galleryFormData = new FormData();
+        galleryFormData.append("componentId", String(createdId));
+        galleryFormData.append("component", "bundle");
+
+        galleryFiles.forEach((file) => {
+          galleryFormData.append("images", file);
+        });
+
+        await api.post("/gallery/createGallery/bundle", galleryFormData);
+      }
 
       setSuccess(`Bundle "${res.data.bundle.name}" created successfully.`);
       setForm(EMPTY_FORM);
@@ -102,6 +115,7 @@ export default function CreateBundle() {
       setLogoPreview(null);
       setGalleryFiles([]);
       setGalleryPreviews([]);
+      if (galleryInputRef.current) galleryInputRef.current.value = "";
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create bundle.");
       console.error(err);

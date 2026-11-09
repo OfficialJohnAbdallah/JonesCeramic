@@ -41,7 +41,7 @@ exports.getItemImages = (componentId, component) => {
     });
   });
 };
-/*########################################### Create ITEM GALLERY #################################*/
+/*########################################### Create GALLERY #################################*/
 exports.createGallery = (componentId, component, imageArray) => {
     return new Promise((resolve, reject) => {
 

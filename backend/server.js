@@ -38,7 +38,7 @@ app.use(
 
 app.use(
     "/bundleGallery",
-    express.static(path.join(__dirname, "..", "server", "galleries", "bundleGallery"))
+    express.static(path.join(__dirname, "..", "server", "galleries", "bundleGalleries"))
 );
 
 app.use(express.json());

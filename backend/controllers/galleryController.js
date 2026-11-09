@@ -1,27 +1,33 @@
 const galleryService = require("../services/galleryService");
 
 /*########################################### GET IMAGES BY ID #################################*/
+
 exports.getImages = async (req, res) => {
     try {
         const component = req.params.component;
         const componentId = req.params.componentId;
-        
+
         const images = await galleryService.getItemImages(componentId, component);
-        var imagePath;
-        if(component === "item") imagePath = `itemGalleries/${componentId}`;
-        else if(component === "bundle") imagePath = "bundleGallery";
-       
+
+        let imagePath;
+
+        if (component === "item") {
+            imagePath = "itemGalleries";
+        } else if (component === "bundle") {
+            imagePath = "bundleGallery";
+        }
+
         return res.status(200).json({
-            images: images.pics.map(image => {
+            images: images.pics.map((image) => {
                 let imageUrl = null;
+
                 if (image.item_photo_path) {
-                    // item_photo_path is stored as "itemId/imageName", extract just the image name
-                    const pathParts = image.item_photo_path.split('/');
-                    const imageName = pathParts[pathParts.length - 1];
-                    imageUrl = `${req.protocol}://${req.get("host")}/${imagePath}/${imageName}`;
+                    // Keep the complete path: "12/image-123456.jpg"
+                    imageUrl = `${req.protocol}://${req.get("host")}/${imagePath}/${image.item_photo_path}`;
                 }
+
                 return {
-                    image_url: imageUrl,
+                    image_url: imageUrl
                 };
             }),
             totalImages: images.totalImages
@@ -29,11 +35,13 @@ exports.getImages = async (req, res) => {
 
     } catch (error) {
         console.error(error);
+
         return res.status(500).json({
             message: "Failed to fetch gallery images"
         });
     }
 };
+
 /*########################################### CREATE GALLERY #################################*/
 exports.createGallery = async (req, res) => {
 

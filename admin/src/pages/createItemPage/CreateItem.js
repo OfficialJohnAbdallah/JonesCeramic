@@ -161,7 +161,7 @@ if (galleryFiles.length > 0) {
     galleryFormData.append("images", file);
   });
 
-  await api.post("/gallery/createGallery", galleryFormData);
+  await api.post("/gallery/createGallery/item", galleryFormData);
 }
 
 setSuccess(

@@ -39,3 +39,19 @@ exports.getBundles = () =>{
         });
     });
 };
+
+exports.updateBundleLogo = (id, logoPath) => {
+    return new Promise((resolve, reject) => {
+        db.query(
+            "UPDATE bundle SET logo_path = ? WHERE id = ?",
+            [logoPath, id],
+            (err, result) => {
+                if (err) {
+                    reject(err);
+                } else {
+                    resolve(result);
+                }
+            }
+        );
+    });
+};
