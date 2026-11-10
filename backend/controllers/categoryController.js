@@ -125,3 +125,37 @@ exports.createCategory = async (req, res) => {
         });
     }
 };
+
+exports.deleteCatById = async (req, res) => {
+    try {
+        const catId = parseInt(req.params.catId);
+
+        if (!Number.isInteger(catId) || catId < 1) {
+            return res.status(400).json({
+                message: "A valid category ID is required."
+            });
+        }
+
+        const result = await categoryService.deleteCatById(catId);
+        const logoPath = path.join(
+              __dirname,
+              "../../server/logos/categoryLogos/",
+              String(catId),
+            );
+         await fs.promises.rm(logoPath, {
+              recursive: true,
+              force: true,
+            });
+        return res.status(200).json({
+            message: "Category deleted successfully.",
+            result
+        });
+
+    } catch (error) {
+        console.error("Error deleting category:", error);
+
+        return res.status(500).json({
+            message: "Failed to delete category."
+        });
+    }
+};

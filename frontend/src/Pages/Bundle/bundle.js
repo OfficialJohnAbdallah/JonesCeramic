@@ -4,15 +4,12 @@ import { useParams, Link } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
 import ItemComp from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
-import logo from "../../Images/Logo.webp";
 import "./bundle.css";
+import logo from "../../Images/Logo.webp";
+const SLIDE_MS = 5000;
 
-/* Bundle detail page.
-   - Bundle name + description come from GET /bundle/ (all bundles, then the
-     one matching the route id is picked).
-   - Gallery pictures come from GET /gallery/bundle/:bundleId.
-   - Items to buy separately come from GET /item/bundle/:bundleId.
- */
+const pad = (number) => String(number).padStart(2, "0");
+
 function BundlePage() {
   const { bundleId } = useParams();
   const id = Number(bundleId);
@@ -20,7 +17,8 @@ function BundlePage() {
   const [bundle, setBundle] = useState(null);
   const [gallery, setGallery] = useState([]);
   const [items, setItems] = useState([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [cycle, setCycle] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -32,7 +30,8 @@ function BundlePage() {
     setBundle(null);
     setGallery([]);
     setItems([]);
-    setCurrentIndex(0);
+    setCurrent(0);
+    setCycle((c) => c + 1);
     window.scrollTo(0, 0);
 
     Promise.all([
@@ -57,16 +56,24 @@ function BundlePage() {
         const pictures = (galleryResponse.data.images || [])
           .map((image) => image.image_url)
           .filter(Boolean);
-        setGallery(pictures);
+        setGallery(
+          pictures.length > 0
+            ? pictures
+            : found.logo_url
+            ? [found.logo_url]
+            : []
+        );
 
         setItems(itemsResponse.data || []);
         setLoading(false);
       })
-      .catch((err) => {
+      .catch((requestError) => {
         if (cancelled) return;
-        console.error("Error loading bundle page:", err);
-        setError("We could not load this bundle right now.");
-        setLoading(false);
+        console.error("Error loading bundle:", requestError);
+        setError("We could not load this bundle right now. Please try again.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
       });
 
     return () => {
@@ -74,11 +81,60 @@ function BundlePage() {
     };
   }, [bundleId, id]);
 
-  const currentImage =
-    gallery.length > 0 ? gallery[currentIndex] : bundle?.logo_url || null;
+  const count = gallery.length;
+  const activeIndex = count > 0 ? ((current % count) + count) % count : 0;
+  const picture = count > 0 ? gallery[activeIndex] : null;
 
-  const goTo = (index) => {
-    setCurrentIndex((index + gallery.length) % gallery.length);
+  /* Auto-advance the gallery view every SLIDE_MS. */
+  useEffect(() => {
+    if (count < 2) return undefined;
+
+    const timerId = window.setTimeout(() => {
+      setCurrent((prev) => (prev + 1) % count);
+      setCycle((c) => c + 1);
+    }, SLIDE_MS);
+
+    return () => window.clearTimeout(timerId);
+  }, [cycle, count]);
+
+  /* Left/right arrow keys step through the views. */
+  useEffect(() => {
+    if (count < 2) return undefined;
+
+    const handleKey = (event) => {
+      if (event.key === "ArrowRight") {
+        setCurrent((prev) => (prev + 1) % count);
+        setCycle((c) => c + 1);
+      } else if (event.key === "ArrowLeft") {
+        setCurrent((prev) => (prev - 1 + count) % count);
+        setCycle((c) => c + 1);
+      }
+    };
+
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [count]);
+
+  const goTo = (target) => {
+    if (count < 1) return;
+    setCurrent(((target % count) + count) % count);
+    setCycle((c) => c + 1);
+  };
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = "/Bundles";
+    }
+  };
+
+  /* A picture that fails to load falls back to the bundle logo. */
+  const handleImageError = (event, fallbackSrc) => {
+    const img = event.currentTarget;
+    if (img.dataset.fallback === "1" || !fallbackSrc) return;
+    img.dataset.fallback = "1";
+    img.src = fallbackSrc;
   };
 
   if (loading) {
@@ -103,141 +159,120 @@ function BundlePage() {
     );
   }
 
-
   return (
     <>
       <div className="bundle-page">
-        {/* Enchanted logo centered at the top of the screen */}
-        <div className="bundle-logo-wrap">
-          <div className="bundle-logo">
-            <div className="bundle-logo-halo" aria-hidden="true" />
-            <div className="bundle-logo-ring" aria-hidden="true" />
-            <img
-              src={logo}
-              className="bundle-logo-img"
-              alt="Jones Ceramic logo"
-            />
-            <div className="bundle-logo-shine" aria-hidden="true" />
-            <span className="bundle-spark bundle-spark-1" aria-hidden="true">
-              ✦
-            </span>
-            <span className="bundle-spark bundle-spark-2" aria-hidden="true">
-              ✦
-            </span>
-            <span className="bundle-spark bundle-spark-3" aria-hidden="true">
-              ✦
-            </span>
-          </div>
+        <div className="bundle-topbar">
+          <button type="button" className="bundle-back" onClick={handleBack}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+            <span className="bundle-back-label">Back</span>
+          </button>
+          <Link to="/Bundles" className="bundle-logo" aria-label="Jones Ceramic home">
+            <span className="bundle-logo-halo" aria-hidden="true" />
+            <span className="bundle-logo-ring" aria-hidden="true" />
+            {/* Use the bundle's own logo if available, otherwise the default logo */}
+             <Link to="/" className="item-logo" aria-label="Jones Ceramic home">
+                        <span className="item-logo-halo" aria-hidden="true" />
+                        <span className="item-logo-ring" aria-hidden="true" />
+                        <img className="item-logo-img" src={logo} alt="Jones Ceramic logo" />
+                        <span className="item-logo-shine" aria-hidden="true" />
+                        <span className="item-spark item-spark-1" aria-hidden="true">✦</span>
+                        <span className="item-spark item-spark-2" aria-hidden="true">✦</span>
+                        <span className="item-spark item-spark-3" aria-hidden="true">✦</span>
+                      </Link>
+            <span className="bundle-spark bundle-spark-1" aria-hidden="true">✦</span>
+            <span className="bundle-spark bundle-spark-2" aria-hidden="true">✦</span>
+            <span className="bundle-spark bundle-spark-3" aria-hidden="true">✦</span>
+          </Link>
         </div>
 
-        <Link to="/Bundles" className="bundle-back">
-          ← Back to bundles
-        </Link>
+        {!loading && (error || !bundle) && (
+          <div className="bundle-status-panel">
+            <p className="bundle-status-title">Bundle unavailable</p>
+            <p className="bundle-status-text">
+              {error || "This bundle could not be found."}
+            </p>
+          </div>
+        )}
 
-        <Reveal className="bundle-hero">
-          {/* Name | current gallery picture | description */}
-          <div className="bundle-hero-row">
-            <div className="bundle-name">
-              <h1 className="bundle-name-text">{bundle.name}</h1>
-            </div>
-
-            <div className="bundle-media">
+        {!loading && !error && bundle && (
+          <>
+            <Reveal className="bundle-stage">
+              <div className="bundle-gallery" aria-label="Bundle gallery">
+                {gallery.map((src, viewIndex) => {
+                  const active = viewIndex === activeIndex;
+                  return (
+                    <button
+                      key={`${viewIndex}-${src}`}
+                      type="button"
+                      className={active ? "bundle-thumb bundle-thumb-active" : "bundle-thumb"}
+                      onClick={() => goTo(viewIndex)}
+                      aria-label={`Show view ${viewIndex + 1} of ${count}`}
+                      aria-current={active ? "true" : undefined}
+                    >
+                      <img src={src} alt="" loading={viewIndex === 0 ? "eager" : "lazy"} onError={(event) => handleImageError(event, bundle.logo_url)} />
+                      {active && <span className="bundle-thumb-pulse" aria-hidden="true" />}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="bundle-progress" aria-hidden="true">
+                <span key={cycle} className="bundle-progress-fill" style={{ animationDuration: `${SLIDE_MS}ms` }} />
+              </div>
               <div className="bundle-display">
-                {currentImage ? (
-                  <img
-                    className="bundle-display-img"
-                    src={currentImage}
-                    alt={bundle.name}
-                  />
-                ) : (
-                  <div className="bundle-display-empty">No gallery image</div>
-                )}
-                {gallery.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      className="bundle-arrow bundle-arrow-left"
-                      onClick={() => goTo(currentIndex - 1)}
-                      aria-label="Previous view"
-                    >
-                      <span aria-hidden="true">‹</span>
-                    </button>
-                    <button
-                      type="button"
-                      className="bundle-arrow bundle-arrow-right"
-                      onClick={() => goTo(currentIndex + 1)}
-                      aria-label="Next view"
-                    >
-                      <span aria-hidden="true">›</span>
-                    </button>
-                  </>
-                )}
-                {gallery.length > 0 && (
-                  <span className="bundle-counter">
-                    {String(currentIndex + 1).padStart(2, "0")} /{" "}
-                    {String(gallery.length).padStart(2, "0")}
-                  </span>
-                )}
+                <div className="bundle-display-frame">
+                  {picture ? (
+                    <img key={activeIndex} className="bundle-display-img" src={picture} alt={`${bundle.name} — view ${activeIndex + 1} of ${count}`} onError={(event) => handleImageError(event, bundle.logo_url)} />
+                  ) : (
+                    <div className="bundle-empty-frame">No pictures are available for this bundle yet.</div>
+                  )}
+                  <span className="bundle-display-sheen" aria-hidden="true" />
+                  {count > 1 && (
+                    <>
+                      <button type="button" className="bundle-display-arrow bundle-display-arrow-left" onClick={() => goTo(activeIndex - 1)} aria-label="Previous view">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
+                      </button>
+                      <button type="button" className="bundle-display-arrow bundle-display-arrow-right" onClick={() => goTo(activeIndex + 1)} aria-label="Next view">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                      </button>
+                    </>
+                  )}
+                  {count > 0 && (
+                    <span className="bundle-display-counter">{pad(activeIndex + 1)} / {pad(count)}</span>
+                  )}
+                </div>
               </div>
-
-              {/* List of gallery images beneath the main picture */}
-              <div className="bundle-thumbnails">
-                {gallery.map((image, index) => (
-                  <img
-                    key={index}
-                    src={image}
-                    alt={`${bundle.name} view ${index + 1}`}
-                    className={`bundle-thumb${
-                      index === currentIndex ? " bundle-thumb-active" : ""
-                    }`}
-                    onClick={() => setCurrentIndex(index)}
-                  />
-                ))}
-                {gallery.length === 0 && bundle.logo_url && (
-                  <img
-                    src={bundle.logo_url}
-                    alt={bundle.name}
-                    className="bundle-thumb bundle-thumb-active"
-                  />
-                )}
+              <div className="bundle-info">
+                <p className="bundle-info-eyebrow">The bundle</p>
+                <h1 className="bundle-info-name">{bundle.name}</h1>
+                <span className="bundle-info-rule" aria-hidden="true" />
+                <p className="bundle-info-note">Curated by Georgette Kassih — photographed in the studio, one view at a time.</p>
+                <p className="bundle-info-index">Bundle No. {pad(bundle.id || id)}{count > 0 && (<> · {pad(count)} {count === 1 ? "view" : "views"}</>)}</p>
               </div>
-            </div>
-
-            <div className="bundle-description">
-              <p className="bundle-description-text">
-                {bundle.description || "No description available."}
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Buy separately section */}
-        <Reveal className="bundle-section">
-          <h2 className="bundle-section-title">Buy separately</h2>
-          <div className="bundle-items-grid">
-            {items.length > 0 ? (
-              items.map((item) => (
-                <ItemComp
-                  key={item.id}
-                  src={item.logo_url}
-                  name={item.name}
-                  desc={item.description}
-                  price={item.price}
-                  index={item.id}
-                />
-              ))
-            ) : (
-              <p className="bundle-status">
-                No items in this bundle yet.
-              </p>
-            )}
-          </div>
-        </Reveal>
+            </Reveal>
+            <Reveal className="bundle-about">
+              <p className="bundle-about-eyebrow">Description</p>
+              <p className="bundle-about-lead">{bundle.description || "A curated selection from the current studio rotation."}</p>
+              <p className="bundle-about-text">Part of the current studio rotation — each piece is thrown, trimmed and glazed by hand, so small variations in tone and texture are part of the character. Use the gallery on the left to browse every view; the show advances on its own every few seconds.</p>
+            </Reveal>
+          </>
+        )}
       </div>
+      <Reveal className="bundle-section">
+        <h2 className="bundle-section-title">Buy separately</h2>
+        <div className="bundle-items-grid">
+          {items.length > 0 ? (
+            items.map((item) => (
+              <ItemComp key={item.id} src={item.logo_url} name={item.name} desc={item.description} price={item.price} index={item.id} />
+            ))
+          ) : (
+            <p className="bundle-status">No items in this bundle yet.</p>
+          )}
+        </div>
+      </Reveal>
       <Footer />
     </>
   );
 }
 
 export default BundlePage;
-

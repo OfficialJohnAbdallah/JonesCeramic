@@ -134,12 +134,13 @@ exports.getItemsByPagAndCatId =(page, limit, categoryId) =>{
 exports.createItem = (newItem) => {
   return new Promise((resolve, reject) => {
     const query = `
-            INSERT INTO item (name, description, logo_path, stateId, categoryId, bundleId )
-            VALUES (?,?,?,?,?,?)
+            INSERT INTO item (name, description, price, logo_path, stateId, categoryId, bundleId )
+            VALUES (?,?,?,?,?,?,?)
             `;
     const values = [
       newItem.name,
       newItem.description,
+      newItem.price,
       newItem.logo_path,
       newItem.stateId,
       newItem.categoryId,
@@ -210,15 +211,16 @@ exports.deleteSDIById = (itemId) => {
     });
 };
 /*########################################### HARD DELETE ALL SOFT DELETED ITEM #################################*/
-exports.deleteAllSoftItems = (itemId) =>{
+exports.deleteAllSoftItems = () =>{
     return new Promise((resolve,reject)=>{
       const query = `
-        DELETE FROM item WHERE deletedAt IS NOT NULL
+       SELECT id FROM item WHERE deletedAt IS NOT NULL
       `;
-      db.query(query,[itemId],(error,results)=>{
+      
+      db.query(query,(error,results)=>{
         if(error) return reject(error);
-        if(results.affectedRows === 0) return resolve(false);
-        return resolve(true);
+        const ids = results.map(item => item.id);
+        return resolve(ids);
       });
     });
 };
@@ -250,6 +252,35 @@ exports.updateItemLogo = (id, logoPath) => {
                 } else {
                     resolve(result);
                 }
+            }
+        );
+    });
+};
+exports.searchItems = (search) => {
+    return new Promise((resolve, reject) => {
+
+        const query = `
+            SELECT id, name, description, logo_path
+            FROM item
+            WHERE deletedAt IS NULL
+            AND (
+                name LIKE ?
+                OR description LIKE ?
+            )
+            LIMIT 10
+        `;
+
+        const searchValue = `%${search}%`;
+
+        db.query(
+            query,
+            [searchValue, searchValue],
+            (err, results) => {
+                if (err) {
+                    return reject(err);
+                }
+
+                resolve(results);
             }
         );
     });

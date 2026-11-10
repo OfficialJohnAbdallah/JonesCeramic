@@ -6,4 +6,5 @@ const router = express.Router();
 
 router.get("/",bundleController.getBundles);
 router.post("/createBundle", RestrictedApi, uploadBundleLogo, bundleController.createBundle);
+router.delete("/:bundleId", RestrictedApi, bundleController.deleteBundleById);
 module.exports = router;

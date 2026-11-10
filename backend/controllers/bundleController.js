@@ -89,3 +89,46 @@ exports.createBundle = async (req, res) => {
     });
   }
 };
+
+exports.deleteBundleById = async (req, res) => {
+    try {
+        const bundleId = parseInt(req.params.bundleId);
+
+        if (!Number.isInteger(bundleId) || bundleId < 1) {
+            return res.status(400).json({
+                message: "A valid bundle ID is required."
+            });
+        }
+
+        const result = await bundleService.deleteBundleById(bundleId);
+        const logoPath = path.join(
+              __dirname,
+              "../../server/logos/bundleLogos/",
+              String(bundleId),
+            );
+        const galleryPath = path.join(
+              __dirname,
+              "../../server/galleries/bundleGalleries/",
+              String(bundleId),
+            );
+         await fs.promises.rm(logoPath, {
+              recursive: true,
+              force: true,
+            });
+            await fs.promises.rm(galleryPath, {
+              recursive: true,
+              force: true,
+            });
+        return res.status(200).json({
+            message: "bundle deleted successfully.",
+            result
+        });
+
+    } catch (error) {
+        console.error("Error deleting bundle:", error);
+
+        return res.status(500).json({
+            message: "Failed to delete bundle."
+        });
+    }
+};

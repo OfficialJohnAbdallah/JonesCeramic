@@ -55,3 +55,59 @@ exports.updateBundleLogo = (id, logoPath) => {
         );
     });
 };
+
+exports.deleteBundleById = (bundleId) => {
+    return new Promise((resolve, reject) => {
+
+        const fetchItemsInBundle = `
+            SELECT id FROM item WHERE bundleId = ?
+        `;
+
+        const change = `
+            UPDATE item SET bundleId = NULL WHERE id = ?
+        `;
+
+        const deleteBundleGallery = `
+            DELETE FROM gallery WHERE bundleId = ?
+        `;
+
+        const deleteBundle = `
+            DELETE FROM bundle WHERE id = ?
+        `;
+
+        db.query(fetchItemsInBundle, [bundleId], (err, results) => {
+            if (err) return reject(err);
+
+            let index = 0;
+
+            const updateNextItem = () => {
+
+                if (index >= results.length) {
+
+                    db.query(deleteBundleGallery, [bundleId], (err) => {
+                        if (err) return reject(err);
+
+                        db.query(deleteBundle, [bundleId], (err, result) => {
+                            if (err) return reject(err);
+
+                            resolve(result);
+                        });
+                    });
+
+                    return;
+                }
+
+                const bunId = results[index].id;
+
+                db.query(change, [bunId], (err) => {
+                    if (err) return reject(err);
+
+                    index++;
+                    updateNextItem();
+                });
+            };
+
+            updateNextItem();
+        });
+    });
+};

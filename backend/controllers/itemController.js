@@ -16,12 +16,10 @@ exports.getItemsByBundleId = async (req, res) => {
     );
   } catch (error) {
     console.error(error);
-    res
-      .status(500)
-      .json({
-        error:
-          "#There is something wrong from the ItemController GetItemsByBundleId.#",
-      });
+    res.status(500).json({
+      error:
+        "#There is something wrong from the ItemController GetItemsByBundleId.#",
+    });
   }
 };
 /*########################################### GET ALL ITEMS #################################*/ //Routed
@@ -38,12 +36,9 @@ exports.getItems = async (req, res) => {
     );
   } catch (err) {
     console.error(err);
-    res
-      .status(500)
-      .json({
-        error:
-          "#There is something wrong from the ItemController GetAllItems.#",
-      });
+    res.status(500).json({
+      error: "#There is something wrong from the ItemController GetAllItems.#",
+    });
   }
 };
 /*########################################### GET ITEM BY ID #################################*/ //routed
@@ -58,12 +53,9 @@ exports.getItemById = async (req, res) => {
     });
   } catch (err) {
     console.error(err);
-    res
-      .status(500)
-      .json({
-        error:
-          "#There is something wrong from the ItemController GetItemById.#",
-      });
+    res.status(500).json({
+      error: "#There is something wrong from the ItemController GetItemById.#",
+    });
   }
 };
 /*########################################### GET SOFT DELETED ITEM #################################*/
@@ -99,12 +91,10 @@ exports.getItemByStateId = async (req, res) => {
     );
   } catch (err) {
     console.error(err);
-    res
-      .status(500)
-      .json({
-        error:
-          "#There is something wrong from the ItemController getitmesbystate.#",
-      });
+    res.status(500).json({
+      error:
+        "#There is something wrong from the ItemController getitmesbystate.#",
+    });
   }
 };
 /*########################################### GET NEW ITEM #################################*/
@@ -121,12 +111,9 @@ exports.getNewItems = async (req, res) => {
     );
   } catch (err) {
     console.error(err);
-    res
-      .status(500)
-      .json({
-        error:
-          "#There is something wrong from the ItemController GetNewItems.#",
-      });
+    res.status(500).json({
+      error: "#There is something wrong from the ItemController GetNewItems.#",
+    });
   }
 };
 /*########################################### GET ITEMS BY PAGINATION AND CATEGORY ID #################################*/
@@ -181,6 +168,7 @@ exports.createItem = async (req, res) => {
     const newItem = {
       name: req.body.name,
       description: req.body.description,
+      price: req.body.price,
       logo_path: req.body.logo_name,
       stateId: Number(req.body.stateId),
       categoryId: Number(req.body.categoryId),
@@ -192,7 +180,7 @@ exports.createItem = async (req, res) => {
         message: "Please provide valid item details.",
       });
     }
-  
+
     const item = await itemServices.createItem(newItem);
 
     if (req.file) {
@@ -318,26 +306,59 @@ exports.restoreSoftDeletedItem = async (req, res) => {
     });
   }
 };
+const permanentlyDeleteItem = async (id) => {
+    await itemServices.deleteSDIById(id);
+
+    const logoPath = path.join(
+        __dirname,
+        "../../server/logos/itemLogos",
+        String(id)
+    );
+
+    const galleryPath = path.join(
+        __dirname,
+        "../../server/galleries/itemGalleries",
+        String(id)
+    );
+
+    await fs.promises.rm(logoPath, {
+        recursive: true,
+        force: true
+    });
+
+    await fs.promises.rm(galleryPath, {
+        recursive: true,
+        force: true
+    });
+};
 /*########################################### HARD DELETE ALL SOFT DELETED ITEM #################################*/
 exports.deleteAllSoftItems = async (req, res) => {
-  try {
-    const deleted = await itemServices.deleteAllSoftItems();
-    if (!deleted) {
-      return res.status(404).json({
-        message: "Couldnt delete soft deleted items",
-      });
-    }
-    return res.status(200).json({
-      message: "Items permanently deleted.",
-    });
-  } catch (error) {
-    console.error("Error permanently deleting items:", error);
-    return res.status(500).json({
-      message: "Server error while deleting item.",
-    });
-  }
-};
+    try {
+        const ids = await itemServices.deleteAllSoftItems();
 
+        if (ids.length === 0) {
+            return res.status(404).json({
+                message: "No soft-deleted items found."
+            });
+        }
+
+        for (const id of ids) {
+            await permanentlyDeleteItem(id);
+        }
+
+        return res.status(200).json({
+            message: "Items permanently deleted.",
+            deletedIds: ids
+        });
+
+    } catch (error) {
+        console.error("Error permanently deleting items:", error);
+
+        return res.status(500).json({
+            message: "Server error while deleting items."
+        });
+    }
+};
 /*########################################### HARD DELETE SOFT DELETED ITEM BY ID #################################*/
 exports.deleteSDIById = async (req, res) => {
   try {
@@ -356,6 +377,25 @@ exports.deleteSDIById = async (req, res) => {
         message: "Item not found or not soft-deleted.",
       });
     }
+    const logoPath = path.join(
+      __dirname,
+      "../../server/logos/itemLogos/",
+      String(id),
+    );
+    const gallerPath = path.join(
+      __dirname,
+      "../../server/galleries/itemGalleries/",
+      String(id),
+    );
+    await fs.promises.rm(logoPath, {
+      recursive: true,
+      force: true,
+    });
+
+    await fs.promises.rm(gallerPath, {
+      recursive: true,
+      force: true,
+    });
 
     return res.status(200).json({
       message: "Item permanently deleted.",
@@ -398,4 +438,31 @@ exports.changeItemStateById = async (req, res) => {
       message: "Server error while stating item.",
     });
   }
+};
+
+exports.searchItems = async (req, res) => {
+    try {
+
+        const search = req.query.search;
+
+        if (!search || search.trim().length < 2) {
+            return res.status(400).json({
+                message: "Search must contain at least 2 characters."
+            });
+        }
+
+        const items = await itemServices.searchItems(search.trim());
+
+        return res.status(200).json({
+            items
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        return res.status(500).json({
+            message: "Error searching items."
+        });
+    }
 };
