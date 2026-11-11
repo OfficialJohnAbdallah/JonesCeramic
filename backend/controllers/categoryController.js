@@ -2,6 +2,7 @@ const categoryService  = require("../services/categoryService");
 
 const fs = require("fs");
 const path = require("path");
+const sharp = require("sharp");
 /*########################################### GET CATEGORY #################################*/
 exports.getCategory = async (req, res) =>{
     try{
@@ -53,7 +54,6 @@ exports.getCatByPag = async (req, res) => {
     }
 };
 
-
 exports.createCategory = async (req, res) => {
     let imagePath = null;
 
@@ -75,12 +75,6 @@ exports.createCategory = async (req, res) => {
 
         if (req.file) {
 
-            // Get extension
-            const extension = path.extname(req.file.originalname).toLowerCase();
-
-            // Image name
-            const filename = `logo${extension}`;
-
             // Create folder using category ID
             const folder = path.join(
                 __dirname,
@@ -94,16 +88,29 @@ exports.createCategory = async (req, res) => {
 
             fs.mkdirSync(folder, { recursive: true });
 
-            // Full image path
-            imagePath = path.join(folder, filename);
+            // Save image as WebP
+            imagePath = path.join(folder, "logo.webp");
 
-            // Save image
-            fs.writeFileSync(imagePath, req.file.buffer);
+            await sharp(req.file.buffer)
+                .rotate()
+                .resize({
+                    width: 800,
+                    height: 800,
+                    fit: "inside",
+                    withoutEnlargement: true
+                })
+                .webp({
+                    quality: 80
+                })
+                .toFile(imagePath);
 
             // Relative path for MySQL
-            const logoPath = `${item.id}/${filename}`;
+            const logoPath = `${item.id}/logo.webp`;
 
-            await categoryService.updateCategoryLogo(item.id, logoPath);
+            await categoryService.updateCategoryLogo(
+                item.id,
+                logoPath
+            );
 
             item.logo_path = logoPath;
         }
@@ -117,7 +124,7 @@ exports.createCategory = async (req, res) => {
         console.error("Error creating Category:", error);
 
         if (imagePath && fs.existsSync(imagePath)) {
-            fs.unlinkSync(imagePath);
+            fs.unlinkSync(imagePath);s
         }
 
         return res.status(500).json({
@@ -125,6 +132,7 @@ exports.createCategory = async (req, res) => {
         });
     }
 };
+
 
 exports.deleteCatById = async (req, res) => {
     try {

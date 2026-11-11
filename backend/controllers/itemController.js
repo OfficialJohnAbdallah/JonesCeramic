@@ -1,6 +1,7 @@
 const itemServices = require("../services/itemService");
 const fs = require("fs");
 const path = require("path");
+const sharp = require("sharp");
 /*################################### GET ITEMS USING BUNDLE ID #####################################*/
 exports.getItemsByBundleId = async (req, res) => {
   try {
@@ -161,75 +162,95 @@ exports.getItemsByPagAndCatId = async (req, res) => {
 };
 
 /*########################################### CREATE ITEM #################################*/ 4;
+
+
+
+
 exports.createItem = async (req, res) => {
-  let imagePath = null;
+    let imagePath = null;
 
-  try {
-    const newItem = {
-      name: req.body.name,
-      description: req.body.description,
-      price: req.body.price,
-      logo_path: req.body.logo_name,
-      stateId: Number(req.body.stateId),
-      categoryId: Number(req.body.categoryId),
-      bundleId: req.body.bundleId ? Number(req.body.bundleId) : null,
-    };
+    try {
+        const newItem = {
+            name: req.body.name,
+            description: req.body.description,
+            price: req.body.price,
+            logo_path: req.body.logo_name,
+            stateId: Number(req.body.stateId),
+            categoryId: Number(req.body.categoryId),
+            bundleId: req.body.bundleId
+                ? Number(req.body.bundleId)
+                : null,
+        };
 
-    if (!newItem.name || !newItem.description) {
-      return res.status(400).json({
-        message: "Please provide valid item details.",
-      });
+        if (!newItem.name || !newItem.description) {
+            return res.status(400).json({
+                message: "Please provide valid item details.",
+            });
+        }
+
+        const item = await itemServices.createItem(newItem);
+
+        if (req.file) {
+
+            // Folder named after the item's database ID
+            const folder = path.join(
+                __dirname,
+                "..",
+                "..",
+                "server",
+                "logos",
+                "itemLogos",
+                String(item.id)
+            );
+
+            fs.mkdirSync(folder, { recursive: true });
+
+            // Save image as WebP
+            imagePath = path.join(folder, "logo.webp");
+
+            await sharp(req.file.buffer)
+                .rotate()
+                .resize({
+                    width: 1200,
+                    height: 1200,
+                    fit: "inside",
+                    withoutEnlargement: true
+                })
+                .webp({
+                    quality: 80
+                })
+                .toFile(imagePath);
+
+            // Store relative path in database
+            const logoPath = `${item.id}/logo.webp`;
+
+            await itemServices.updateItemLogo(
+                item.id,
+                logoPath
+            );
+
+            item.logo_path = logoPath;
+        }
+
+        return res.status(201).json({
+            message: "Item created successfully",
+            item,
+        });
+
+    } catch (error) {
+        console.error("Error creating item:", error);
+
+        // Clean up image if a later operation fails
+        if (imagePath && fs.existsSync(imagePath)) {
+            fs.unlinkSync(imagePath);
+        }
+
+        return res.status(500).json({
+            message: "Server error while creating item.",
+        });
     }
-
-    const item = await itemServices.createItem(newItem);
-
-    if (req.file) {
-      const extension = path.extname(req.file.originalname).toLowerCase();
-      const filename = `logo${extension}`;
-
-      // Folder named after the item's database ID
-      const folder = path.join(
-        __dirname,
-        "..",
-        "..",
-        "server",
-        "logos",
-        "itemLogos",
-        String(item.id),
-      );
-
-      fs.mkdirSync(folder, { recursive: true });
-
-      imagePath = path.join(folder, filename);
-
-      // Save image
-      fs.writeFileSync(imagePath, req.file.buffer);
-
-      // Store relative path in database
-      const logoPath = `${item.id}/${filename}`;
-
-      await itemServices.updateItemLogo(item.id, logoPath);
-
-      item.logo_path = logoPath;
-    }
-
-    return res.status(201).json({
-      message: "Item created successfully",
-      item,
-    });
-  } catch (error) {
-    console.error("Error creating item:", error);
-
-    // Clean up image if a later operation fails
-    if (imagePath && fs.existsSync(imagePath)) {
-      fs.unlinkSync(imagePath);
-    }
-
-    return res.status(500).json({
-      message: "Server error while creating item.",
-    });
-  }
 };
+
 /*########################################### SOFT DELETE ITEM #################################*/
 exports.softDeleteItem = async (req, res) => {
   try {

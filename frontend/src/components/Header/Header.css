@@ -115,6 +115,7 @@
 
 .site-header-search {
   flex-shrink: 0;
+  position: relative;
 }
 
 /* Mini header: frosted pill that slides down once the big header is hidden.
@@ -206,6 +207,7 @@
 .site-header-mini-search {
   flex-shrink: 1;
   min-width: 0;
+  position: relative;
 }
 
 @media (max-width: 720px) {

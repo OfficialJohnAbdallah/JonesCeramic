@@ -1,5 +1,7 @@
 const galleryService = require("../services/galleryService");
-
+const path = require("path");
+const fs = require("fs");
+const sharp = require("sharp");
 /*########################################### GET IMAGES BY ID #################################*/
 
 exports.getImages = async (req, res) => {
@@ -43,17 +45,71 @@ exports.getImages = async (req, res) => {
 };
 
 /*########################################### CREATE GALLERY #################################*/
+
+
+
+
 exports.createGallery = async (req, res) => {
+
+    let savedImagePaths = [];
 
     try {
 
         const { componentId, component } = req.body;
 
+        if (!componentId || !["item", "bundle"].includes(component)) {
+            return res.status(400).json({
+                message: "Invalid componentId or component."
+            });
+        }
+
         let imagePaths = [];
 
         if (req.files && req.files.length > 0) {
 
-            imagePaths = req.files.map((file) => file.filename);
+            // Determine gallery folder
+            const galleryFolder = component === "item"
+                ? "itemGalleries"
+                : "bundleGalleries";
+
+            const folder = path.join(
+                __dirname,
+                "..",
+                "..",
+                "server",
+                "galleries",
+                galleryFolder,
+                String(componentId)
+            );
+
+            fs.mkdirSync(folder, { recursive: true });
+
+            // Process every uploaded image
+            for (let i = 0; i < req.files.length; i++) {
+
+                const filename = `image-${Date.now()}-${Math.round(Math.random() * 1E9)}.webp`;
+
+                const imagePath = path.join(folder, filename);
+
+                await sharp(req.files[i].buffer)
+                    .rotate()
+                    .resize({
+                        width: 2000,
+                        height: 2000,
+                        fit: "inside",
+                        withoutEnlargement: true
+                    })
+                    .webp({
+                        quality: 88,
+                        effort: 5
+                    })
+                    .toFile(imagePath);
+
+                savedImagePaths.push(imagePath);
+
+                imagePaths.push(filename);
+            }
+
         } else if (req.body.imagePaths) {
 
             if (Array.isArray(req.body.imagePaths)) {
@@ -69,7 +125,7 @@ exports.createGallery = async (req, res) => {
 
         }
 
-        if (!componentId || imagePaths.length === 0) {
+        if (imagePaths.length === 0) {
             return res.status(400).json({
                 message: "Id and imagePaths are required"
             });
@@ -90,9 +146,17 @@ exports.createGallery = async (req, res) => {
 
         console.error(error);
 
+        // Delete converted images if an operation fails
+        for (const imagePath of savedImagePaths) {
+            if (fs.existsSync(imagePath)) {
+                fs.unlinkSync(imagePath);
+            }
+        }
+
         return res.status(500).json({
             message: "Failed to create gallery"
         });
 
     }
 };
+

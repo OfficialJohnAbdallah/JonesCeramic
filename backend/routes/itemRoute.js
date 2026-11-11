@@ -5,7 +5,7 @@ const itemController = require("../controllers/itemController");
 const { uploadItemLogo } = require("../middleware/uploadItemLogo");
 
 /*#################################### ADMIN SIDE ROUTING ############################ */
-router.put("/changeItem/:itemId/state/:stateId",itemController.changeItemStateById); //working
+router.put("/changeItem/:itemId/state/:stateId", RestrictedApi, itemController.changeItemStateById); //working
 router.get("/",itemController.getItems); //working
 router.get("/fetchSDI", RestrictedApi, itemController.getSoftDI); //working
 router.post("/createItem", RestrictedApi, uploadItemLogo, itemController.createItem); //workong

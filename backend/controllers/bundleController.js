@@ -1,7 +1,7 @@
 const bundleService = require("../services/bundleServices");
 const fs = require("fs");
 const path = require("path")
-
+const sharp = require("sharp");
 exports.getBundles = async (req, res) => {
   try {
     const bundles = await bundleService.getBundles();
@@ -24,70 +24,84 @@ exports.getBundles = async (req, res) => {
 };
 
 
+
 exports.createBundle = async (req, res) => {
-  let imagePath = null;
+    let imagePath = null;
 
-  try {
-    const newBundle = {
-      name: req.body.name,
-      description: req.body.description,
-      logo_path: req.body.logo_name,
-    };
+    try {
+        const newBundle = {
+            name: req.body.name,
+            description: req.body.description,
+            logo_path: req.body.logo_name,
+        };
 
-    if (!newBundle.name || !newBundle.description) {
-      return res.status(400).json({
-        message: "Please provide valid bundle details.",
-      });
+        if (!newBundle.name || !newBundle.description) {
+            return res.status(400).json({
+                message: "Please provide valid bundle details.",
+            });
+        }
+
+        const bundle = await bundleService.createBundle(newBundle);
+
+        if (req.file) {
+
+            // Folder named after the bundle's database ID
+            const folder = path.join(
+                __dirname,
+                "..",
+                "..",
+                "server",
+                "logos",
+                "bundleLogos",
+                String(bundle.id)
+            );
+
+            fs.mkdirSync(folder, { recursive: true });
+
+            // Save image as WebP
+            imagePath = path.join(folder, "logo.webp");
+
+            await sharp(req.file.buffer)
+                .rotate()
+                .resize({
+                    width: 1200,
+                    height: 1200,
+                    fit: "inside",
+                    withoutEnlargement: true
+                })
+                .webp({
+                    quality: 80
+                })
+                .toFile(imagePath);
+
+            // Store relative path in database
+            const logoPath = `${bundle.id}/logo.webp`;
+
+            await bundleService.updateBundleLogo(
+                bundle.id,
+                logoPath
+            );
+
+            bundle.logo_path = logoPath;
+        }
+
+        return res.status(201).json({
+            message: "Bundle created successfully",
+            bundle,
+        });
+
+    } catch (error) {
+        console.error("Error creating bundle:", error);
+
+        // Clean up image if a later operation fails
+        if (imagePath && fs.existsSync(imagePath)) {
+            fs.unlinkSync(imagePath);
+        }
+
+        return res.status(500).json({
+            message: "Server error while creating bundle.",
+        });
     }
-  
-    const bundle = await bundleService.createBundle(newBundle);
-
-    if (req.file) {
-      const extension = path.extname(req.file.originalname).toLowerCase();
-      const filename = `logo${extension}`;
-
-      // Folder named after the item's database ID
-      const folder = path.join(
-        __dirname,
-        "..",
-        "..",
-        "server",
-        "logos",
-        "bundleLogos",
-        String(bundle.id),
-      );
-
-      fs.mkdirSync(folder, { recursive: true });
-
-      imagePath = path.join(folder, filename);
-
-      // Save image
-      fs.writeFileSync(imagePath, req.file.buffer);
-
-      // Store relative path in database
-      const logoPath = `${bundle.id}/${filename}`;
-
-      await bundleService.updateBundleLogo(bundle.id, logoPath);
-
-      bundle.logo_path = logoPath;
-    }
-
-    return res.status(201).json({
-      message: "Bundle created successfully",
-      bundle,
-    });
-  } catch (error) {
-    console.error("Error creating bundle:", error);
-
-    // Clean up image if a later operation fails
-    if (imagePath && fs.existsSync(imagePath)) {
-      fs.unlinkSync(imagePath);
-    }
-
-    return res.status(500).json({
-      message: "Server error while creating bundle.",
-    });
-  }
 };
 
 exports.deleteBundleById = async (req, res) => {

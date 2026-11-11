@@ -7,10 +7,12 @@ const PORT = 5000;
 
 app.use(cors({
     origin: [
+        "http://localhost:3001",
         "http://localhost:3000",
-         "http://localhost:3001",
         "https://jonesceramic.com",
-        "https://www.jonesceramic.com"
+        "https://www.jonesceramic.com",
+         "https://admin.jonesceramic.com",
+          "https://www.admin.jonesceramic.com"
     ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],

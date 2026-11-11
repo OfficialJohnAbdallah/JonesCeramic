@@ -8,13 +8,13 @@ function SideBar() {
                 Home
             </NavLink>
             <NavLink to="/ItemsPage" className="nav-link">
-                Categories  
+                Categories 
             </NavLink>
              <NavLink to="/Bundles" className="nav-link">
-                Bundles  
-            </NavLink>
-        </nav>
-    );
+                 Bundles 
+             </NavLink>
+         </nav>
+     );
 }
 
 export default SideBar;

@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
-import SideBar from "../../components/SideBar/SideBar";
+import SideBar from "../../components/SideBar/Sidebar.js"
 import Item from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";

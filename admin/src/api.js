@@ -1,8 +1,11 @@
 import axios from "axios";
 
 const api = axios.create({
-    baseURL: "http://localhost:5000/jonesCeramic",
+    baseURL: "https://api.jonesceramic.com/jonesCeramic",
     withCredentials: true
 });
-export const IMAGE_BASE_URL = "http://localhost:5000/";
+export const IMAGE_BASE_URL = "https://api.jonesceramic.com/";
+
+
+
 export default api;

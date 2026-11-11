@@ -1,43 +1,30 @@
+
 const multer = require("multer");
-const path = require("path");
-const fs = require("fs");
 
-const storage = multer.diskStorage({
+const storage = multer.memoryStorage();
 
-    destination: (req, file, cb) => {
+const fileFilter = (req, file, cb) => {
+    const allowed = ["jpg", "jpeg", "png", "webp"];
 
-        const { componentId, component } = req.body;
+    const ext = require("path")
+        .extname(file.originalname)
+        .toLowerCase()
+        .replace(".", "");
 
-        if (!componentId || component !== "item") {
-            return cb(new Error("Invalid componentId or component"));
-        }
-
-        const folder = path.join(
-            __dirname,
-            "..",
-            "..",
-            "server",
-            "galleries",
-            "itemGalleries",
-            String(componentId)
-        );
-
-        fs.mkdirSync(folder, { recursive: true });
-
-        cb(null, folder);
-    },
-
-    filename: (req, file, cb) => {
-
-        const extension = path.extname(file.originalname).toLowerCase();
-
-        const filename = `image-${Date.now()}-${Math.round(Math.random() * 1E9)}${extension}`;
-
-        cb(null, filename);
+    if (allowed.includes(ext) && file.mimetype.startsWith("image/")) {
+        cb(null, true);
+    } else {
+        cb(new Error("Only JPG, PNG and WebP images are allowed."), false);
     }
+};
 
+const upload = multer({
+    storage,
+    fileFilter,
+    limits: {
+        fileSize: 5 * 1024 * 1024,
+        files: 20
+    }
 });
-
-const upload = multer({ storage });
 
 module.exports = upload.array("images", 20);

@@ -7,6 +7,6 @@ const router = express.Router();
 
 router.get("/", categoryController.getCategory); // working //in use 
 router.get("/page/:page/limit/:limit",categoryController.getCatByPag); // working //in use 
-router.post("/createCategory", uploadCategoryLogo, RestrictedApi, categoryController.createCategory);
+router.post("/createCategory",RestrictedApi, uploadCategoryLogo, categoryController.createCategory);
 router.delete("/:catId", RestrictedApi, categoryController.deleteCatById);
 module.exports = router;

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
-import SideBar from "../../components/SideBar/SideBar";
+import SideBar from "../../components/SideBar/Sidebar.js"
 import BundleHolder from "../../components/bundleHodler/bundleHolder";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";

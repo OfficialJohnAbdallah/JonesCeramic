@@ -27,6 +27,7 @@ useEffect(() => {
 
     return (
         <>
+
             <header className="site-header">
                 <div className="site-header-inner">
                     {/* Brand lockup: logo, wordmark, tagline */}
@@ -45,7 +46,7 @@ useEffect(() => {
                     </Link>
 
                     <div className="site-header-search">
-                        <Searchbar />
+                        <Searchbar debounceMs={300} />
                     </div>
                 </div>
             </header>
@@ -74,7 +75,7 @@ useEffect(() => {
                     </Link>
 
                     <div className="site-header-mini-search">
-                        <Searchbar />
+                        <Searchbar debounceMs={300} />
                     </div>
                 </div>,
                 document.body
@@ -84,4 +85,3 @@ useEffect(() => {
 }
 
 export default Header;
-

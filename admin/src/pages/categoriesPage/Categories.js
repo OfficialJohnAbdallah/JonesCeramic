@@ -7,6 +7,17 @@ export default function Categories() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const handleDeleteCategory = async (catId) => {
+    if (!window.confirm("Are you sure you want to delete this category?")) return;
+    try {
+      await api.delete(`category/${catId}`);
+      setCategories((prev) => prev.filter((cat) => cat.id !== catId));
+    } catch (err) {
+      alert("Failed to delete category.");
+      console.error(err);
+    }
+  };
+
   useEffect(() => {
     api.get("/category/")
       .then((res) => setCategories(res.data || []))
@@ -43,6 +54,7 @@ export default function Categories() {
                 <th>ID</th>
                 <th>Name</th>
                 <th>Logo</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -58,6 +70,14 @@ export default function Categories() {
                     ) : (
                       <span className="ref__logo ref__logo--none">\u2014</span>
                     )}
+                  </td>
+<td>
+                    <button
+                      className="btn btn--outline btn--sm"
+                      onClick={() => handleDeleteCategory(cat.id)}
+                    >
+                      🗑️ Delete
+                    </button>
                   </td>
                 </tr>
               ))}

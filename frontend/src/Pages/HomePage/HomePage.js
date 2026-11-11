@@ -3,7 +3,7 @@ import API from "../../apiConfig.js";
 
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
-import SideBar from "../../components/SideBar/SideBar";
+import SideBar from "../../components/SideBar/Sidebar.js"
 import SlideShow from "../../components/SlideShow/SlideShow";
 import Item from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
