@@ -23,7 +23,26 @@ function ItemsHolder({
   const [travel, setTravel] = useState(0);
   const [direction, setDirection] = useState(1);
   const stageRef = useRef(null);
+const touchStartX = useRef(0);
 
+const handleTouchStart = (e) => {
+  touchStartX.current = e.touches[0].clientX;
+};
+
+const handleTouchEnd = (e) => {
+  const touchEndX = e.changedTouches[0].clientX;
+  const difference = touchStartX.current - touchEndX;
+
+  if (Math.abs(difference) < 50) return;
+
+  if (difference > 0) {
+    // Swipe left → Next item
+    step(1);
+  } else {
+    // Swipe right → Previous item
+    step(-1);
+  }
+};
   /* Keep the index valid even if the children list shrinks. */
   const current = count > 0 ? ((index % count) + count) % count : 0;
 
@@ -126,12 +145,14 @@ function ItemsHolder({
             : undefined
         }
       >
-        <div
-          className="items-holder-stage"
-          ref={stageRef}
-          data-direction={direction > 0 ? "forward" : "backward"}
-          style={{ "--travel": `${travel}px` }}
-        >
+      <div
+  className="items-holder-stage"
+  ref={stageRef}
+  data-direction={direction > 0 ? "forward" : "backward"}
+  style={{ "--travel": `${travel}px` }}
+  onTouchStart={handleTouchStart}
+  onTouchEnd={handleTouchEnd}
+>
           {count > 1 && (
             <button
               type="button"

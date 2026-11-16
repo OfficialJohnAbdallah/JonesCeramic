@@ -11,8 +11,8 @@ app.use(cors({
         "http://localhost:3000",
         "https://jonesceramic.com",
         "https://www.jonesceramic.com",
-         "https://admin.jonesceramic.com",
-          "https://www.admin.jonesceramic.com"
+        "https://admin.jonesceramic.com",
+        "https://www.admin.jonesceramic.com"
     ],
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
@@ -54,13 +54,14 @@ const galleryRouter  = require("./routes/galleryRoute");
 const categoryRouter = require("./routes/categoryRoute");
 const bundleRoute    = require("./routes/bundleRoute");
 const adminRoute     = require("./routes/adminRoute");
-
+const imageSystem    = require("./routes/imageRoute");
 //routes
 app.use("/jonesCeramic/item",          itemRouter);
 app.use("/jonesCeramic/gallery",       galleryRouter);
 app.use("/jonesCeramic/category",      categoryRouter);
 app.use("/jonesCeramic/bundle",        bundleRoute);
 app.use("/jonesCeramic/admin",         adminRoute);
+app.use("/jonesCeramic/imageSys",      imageSystem);
 
 app.use((req, res) => {
   res.status(404).json({ error: "The route you are using is not real, YOU ARE NOT REAL! WAKE UP AAAAAAAAAAAAAAAAA" });

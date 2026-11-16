@@ -167,3 +167,60 @@ exports.deleteCatById = async (req, res) => {
         });
     }
 };
+
+exports.updateCategory = async (req, res) => {
+    try {
+        const categoryId = Number(req.params.id);
+
+        const { name, description } = req.body;
+
+        if (
+            !categoryId ||
+            !name ||
+            description === undefined
+        ) {
+            return res.status(400).json({
+                message: "Missing required fields"
+            });
+        }
+
+        const result = await categoryService.updateCategory(
+            categoryId,
+            { name, description }
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Category not found or no changes made"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Category updated successfully"
+        });
+
+    } catch (error) {
+        console.error("Update category error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update category"
+        });
+    }
+};
+
+exports.getCatById = async (req, res) => {
+  try {
+    const category = await categoryService.getCatById(req.params.catId);
+    res.json({
+      ...category,
+            logo_url: category.logo_path
+                ? `${req.protocol}://${req.get("host")}/categoryLogos/${category.logo_path}`
+                : null
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({
+      error: "#There is something wrong from the CatController GetCatById.#",
+    });
+  }
+};

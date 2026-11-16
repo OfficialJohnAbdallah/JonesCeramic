@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef  } from "react";
 import API from "../../apiConfig";
 import { useParams, Link } from "react-router-dom";
 import Footer from "../../components/Footer/Footer";
@@ -136,7 +136,26 @@ function BundlePage() {
     img.dataset.fallback = "1";
     img.src = fallbackSrc;
   };
+const touchStartX = useRef(0);
 
+const handleTouchStart = (e) => {
+  touchStartX.current = e.touches[0].clientX;
+};
+
+const handleTouchEnd = (e) => {
+  const touchEndX = e.changedTouches[0].clientX;
+  const difference = touchStartX.current - touchEndX;
+
+  if (Math.abs(difference) < 50) return;
+
+  if (difference > 0) {
+    // Swipe left → Next image
+    goTo(activeIndex + 1);
+  } else {
+    // Swipe right → Previous image
+    goTo(activeIndex - 1);
+  }
+};
   if (loading) {
     return (
       <>
@@ -161,7 +180,7 @@ function BundlePage() {
 
   return (
     <>
-      <div className="bundle-page">
+      <div className="home-page">
         <div className="bundle-topbar">
           <button type="button" className="bundle-back" onClick={handleBack}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
@@ -220,7 +239,11 @@ function BundlePage() {
                 <span key={cycle} className="bundle-progress-fill" style={{ animationDuration: `${SLIDE_MS}ms` }} />
               </div>
               <div className="bundle-display">
-                <div className="bundle-display-frame">
+               <div
+  className="bundle-display-frame"
+  onTouchStart={handleTouchStart}
+  onTouchEnd={handleTouchEnd}
+>
                   {picture ? (
                     <img key={activeIndex} className="bundle-display-img" src={picture} alt={`${bundle.name} — view ${activeIndex + 1} of ${count}`} onError={(event) => handleImageError(event, bundle.logo_url)} />
                   ) : (

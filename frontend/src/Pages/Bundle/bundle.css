@@ -5,16 +5,17 @@
 
 /* ---------------------------------------------------------------- page */
 
-.bundle-page {
-  display: flex;
+.home-page{
+ display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2.25rem;
+  gap: 3rem;
   min-height: 100vh;
-  padding: 1.75rem 1.5rem 3rem;
+  padding: 2.75rem 1.5rem 3rem;
   box-sizing: border-box;
-  background-color: var(--color-background);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E%3C/g%3E%3E/svg%3E");
+ 
+  /* Faint honeycomb watermark tiled over the page background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
@@ -28,7 +29,11 @@
   width: 100%;
   max-width: 1100px;
 }
-
+.items-holder-stage {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
 /* Back pill: slides left and lights up on hover */
 .bundle-back {
   display: inline-flex;
@@ -281,6 +286,9 @@
   .bundle-display-frame {
     height: clamp(300px, 52vh, 460px);
     border-radius: 22px;
+    touch-action: pan-y;
+user-select: none;
+-webkit-user-select: none;
   }
 
   .bundle-display-arrow {

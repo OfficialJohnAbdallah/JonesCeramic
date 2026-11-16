@@ -8,7 +8,7 @@ import CategorieHolder from "../../components/CategorieHolder/CategorieHolder";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
 import "./CategoriePage.css";
-
+import SEO from "../../SEO/SEO.jsx";
 /* The category endpoint returns raw rows (logo_path is only a file name);
    the static mount that serves those files lives at /categoryLogos. Build
    the absolute URL from the API origin so the card can show the picture. */
@@ -39,16 +39,22 @@ function CategoriePage() {
 
   return (
     <>
+      <SEO
+        title="Jones Ceramic | Categories"
+        description="Explore our vast homemade art option."
+        url="/ItemsPage"
+        lang="en"
+      />
       <Header />
       <PageHolder>
-        <div className="items-page">
+        <div className="home-page">
           <SideBar />
 
           <Reveal className="items-page-head">
             <p className="items-page-eyebrow">The full catalog</p>
             <h1 className="items-page-title">Categories</h1>
             <p className="items-page-sub">
-              Tableware, vases and objects from the current studio rotation
+             Explore an endless collection of handmade houseware, each piece brought to life with a brushstroke of pure artistry.
             </p>
           </Reveal>
 

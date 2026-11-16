@@ -73,6 +73,7 @@
   position: relative;
   z-index: 1;
   overflow: hidden;
+  aspect-ratio: 1 / 1;
   border-radius: 0;
   background-color: var(--color-background);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45),
@@ -82,7 +83,7 @@
 .cat-image {
   display: block;
   width: 100%;
-  height: 310px;
+  height: 100%;
   object-fit: cover;
   border: none;
   outline: none;

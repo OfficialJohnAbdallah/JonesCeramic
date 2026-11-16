@@ -13,6 +13,10 @@ function SideBar() {
              <NavLink to="/Bundles" className="nav-link">
                  Bundles 
              </NavLink>
+                <NavLink to="/AboutGeorgette" className="nav-link">
+                 Georgette
+             </NavLink>
+
          </nav>
      );
 }

@@ -1,7 +1,8 @@
 import API from "../../apiConfig.js";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
+import SEO from "../../SEO/SEO.jsx"
+import StructuredData from "../../SEO/StructuredData.jsx"
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/Sidebar.js"
@@ -16,7 +17,7 @@ const PAGE_SIZE = 8;
 
 function CategoryItemsPage() {
   const { categoryId } = useParams();
-
+  const [category, setCategory] = useState(null);
   const [items, setItems] = useState([]);
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -29,6 +30,24 @@ function CategoryItemsPage() {
   useEffect(() => {
     setPage(1);
   }, [categoryId]);
+  /* Fetch category information whenever categoryId changes */
+useEffect(() => {
+  let cancelled = false;
+
+  API.get(`/category/${categoryId}`)
+    .then((res) => {
+      if (cancelled) return;
+      setCategory(res.data);
+    })
+    .catch((err) => {
+      if (cancelled) return;
+      console.error("Error fetching category:", err);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+}, [categoryId]);
 
   /* Fetch the current page of items whenever the category or page changes. */
   useEffect(() => {
@@ -70,14 +89,65 @@ function CategoryItemsPage() {
 
   return (
     <>
+    {!loading && category && !error && (
+    <>
+        <SEO
+            title={`${category.name} | Jones Ceramic`}
+            description={
+                category.description ||
+                `Explore our ${category.name} collection at Jones Ceramic.`
+            }
+            url={`/ItemsPage/${category.id}`}
+            image={category.logo_url}
+            type="website"
+        />
+
+        <StructuredData
+            data={{
+                "@context": "https://schema.org",
+                "@type": "CollectionPage",
+
+                name: category.name,
+                description: category.description,
+
+                url: `https://jonesceramic.com/ItemsPage/${category.id}`,
+
+                image: category.logo_url,
+
+                isPartOf: {
+                    "@type": "WebSite",
+                    name: "Jones Ceramic",
+                    url: "https://jonesceramic.com"
+                },
+
+                mainEntity: {
+                    "@type": "ItemList",
+                    numberOfItems: totalItems,
+
+                    itemListElement: items.map((piece, index) => ({
+                        "@type": "ListItem",
+                        position: (page - 1) * PAGE_SIZE + index + 1,
+
+                        item: {
+                            "@type": "Product",
+                            name: piece.name,
+                            description: piece.description,
+                            image: piece.logo_url
+                        }
+                    }))
+                }
+            }}
+        />
+    </>
+)}
       <Header />
       <PageHolder>
-        <div className="items-page">
+        <div className="home-page">
           <SideBar />
 
           <Reveal className="items-page-head">
             <p className="items-page-eyebrow">Category</p>
-            <h1 className="items-page-title">The pieces</h1>
+             {category?.description && (<h1 className="items-page-title">{category.name}</h1>)}
             <p className="items-page-sub">
               {loading
                 ? "Loading this category…"

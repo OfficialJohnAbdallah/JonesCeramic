@@ -1,9 +1,11 @@
 
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../../api";
 import "./Bundles.css";
 
 export default function Bundles() {
+    const navigate = useNavigate();
     const [bundles, setBundles] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -91,6 +93,12 @@ export default function Bundles() {
                                             onClick={() => handleDeleteBundle(bun.id)}
                                         >
                                             🗑️ Delete
+                                        </button>
+                                        <button
+                                            className="btn btn--outline btn--sm"
+                                            onClick={() => navigate(`/bundles/edit/${bun.id}`)}
+                                        >
+                                            ✏️ Edit
                                         </button>
                                     </td>
                                 </tr>

@@ -1,33 +1,52 @@
-/* SideBar: floating horizontal pill nav, frosted over the page sheet */
+
+/* Floating horizontal pill navigation */
 .sidebar {
   position: sticky;
   top: 84px;
   z-index: 50;
+
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
+  flex-wrap: nowrap;
+
   gap: 0.35rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
   padding: 0.4rem;
+
   background-color: rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
+
   border: 1px solid var(--color-border);
   border-radius: 999px;
   box-shadow: var(--shadow-soft);
+  box-sizing: border-box;
 }
 
-/* Each page nav link */
+/* Navigation links */
 .nav-link {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
   padding: 0.6rem 1.6rem;
   border-radius: 999px;
+
   font-size: 0.95rem;
   font-weight: 600;
   letter-spacing: 0.01em;
+  white-space: nowrap;
+
   color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color var(--duration-hover) ease,
+
+  transition:
+    color var(--duration-hover) ease,
     background-color var(--duration-hover) ease,
     box-shadow var(--duration-hover) ease,
     transform var(--duration-hover) var(--ease-out-soft);
@@ -43,18 +62,101 @@
   transform: translateY(0);
 }
 
-/* Active pill slides its background in */
+/* Active navigation link */
 .nav-link.active {
   color: var(--color-text-light);
-  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-secondary)
+  );
   box-shadow: 0 6px 16px rgba(74, 26, 94, 0.32);
 }
 
 .nav-link.active:hover {
   color: var(--color-text-light);
-  background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary),
+    var(--color-primary)
+  );
 }
 
+/* =================================
+   Tablets and smaller laptops
+================================= */
+@media screen and (max-width: 900px) {
+  .sidebar {
+    top: 85px;
+    gap: 0.25rem;
+    padding: 0.35rem;
+  }
+
+  .nav-link {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* =================================
+   Samsung Galaxy A55 and mobile
+   (approximately 412px CSS width)
+================================= */
+@media screen and (max-width: 600px) {
+  .sidebar {
+    top: 85px;
+    width: calc(100% - 1.5rem);
+    max-width: 460px;
+
+    justify-content: space-between;
+    gap: 0.15rem;
+    padding: 0.3rem;
+  }
+
+  .nav-link {
+    flex: 1 1 0;
+    min-width: 0;
+
+    padding: 0.65rem 0.25rem;
+    font-size: 0.78rem;
+    letter-spacing: 0;
+
+    text-align: center;
+  }
+}
+
+/* =================================
+   Smaller phones
+================================= */
+@media screen and (max-width: 380px) {
+  .sidebar {
+    width: calc(100% - 1rem);
+    gap: 0.1rem;
+    padding: 0.25rem;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0.15rem;
+    font-size: 0.70rem;
+  }
+}
+
+/* =================================
+   Very narrow screens
+================================= */
+@media screen and (max-width: 320px) {
+  .sidebar {
+    border-radius: 18px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    flex: 1 1 40%;
+    padding: 0.55rem 0.2rem;
+  }
+}
+
+/* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   .nav-link {
     transition: none;

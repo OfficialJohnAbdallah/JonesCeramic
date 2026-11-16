@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef  } from "react";
 import API from "../../apiConfig";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
 import logo from "../../Images/Logo.webp";
 import "./ItemPage.css";
-
+import SEO from "../../SEO/SEO";
+import StructuredData from "../../SEO/StructuredData"
 /* Each gallery view holds for 5 seconds before the show moves on — the
    vertical progress bar on the side gallery fills over the same span. */
 const SLIDE_MS = 5000;
@@ -104,6 +105,7 @@ function ItemPage() {
           .filter(Boolean);
           console.log(galleryPictures);
         setItem(loadedItem);
+      
         /* An empty gallery still deserves a picture — the item logo stands in. */
         setPictures(
           galleryPictures.length > 0
@@ -186,8 +188,70 @@ function ItemPage() {
     img.src = fallbackSrc;
   };
 
+  const touchStartX = useRef(0);
+const touchEndX = useRef(0);
+
+const handleTouchStart = (e) => {
+  touchStartX.current = e.touches[0].clientX;
+};
+
+const handleTouchEnd = (e) => {
+  touchEndX.current = e.changedTouches[0].clientX;
+
+  const difference = touchStartX.current - touchEndX.current;
+
+  // Ignore small movements
+  if (Math.abs(difference) < 50) return;
+
+  if (difference > 0) {
+    // Swipe left → Next image
+    goTo(activeIndex + 1);
+  } else {
+    // Swipe right → Previous image
+    goTo(activeIndex - 1);
+  }
+};
+
   return (
     <>
+   {!loading && item && !error && (
+    <>
+        <SEO
+            title={`${item.name} | Jones Ceramic`}
+            description={item.description}
+            url={`/item/${item.id}`}
+            image={item.logo_url}
+            type="product"
+        />
+
+        <StructuredData
+            data={{
+                "@context": "https://schema.org",
+                "@type": "Product",
+
+                name: item.name,
+                description: item.description,
+
+                image: pictures.length > 0
+                    ? pictures
+                    : [item.logo_url],
+
+                brand: {
+                    "@type": "Brand",
+                    name: "Jones Ceramic"
+                },
+
+                offers: {
+                    "@type": "Offer",
+                    url: `https://jonesceramic.com/item/${item.id}`,
+                    priceCurrency: "USD",
+                    price: item.price,
+                    availability: "https://schema.org/InStock"
+                }
+            }}
+        />
+    </>
+)}
       <div className="item-page">
         {/* Top row: back arrow on the left, enchanted logo on the right */}
         <div className="item-topbar">
@@ -285,7 +349,11 @@ function ItemPage() {
 
               {/* Big stage: the current view, zooming in on every switch */}
               <div className="item-display">
-                <div className="item-display-frame">
+                <div
+  className="item-display-frame"
+  onTouchStart={handleTouchStart}
+  onTouchEnd={handleTouchEnd}
+>
                   {picture ? (
                     <img
                       key={activeIndex}

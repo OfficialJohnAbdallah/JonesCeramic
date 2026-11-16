@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import API from "../../apiConfig.js";
-
+import SEO from "../../SEO/SEO.jsx";
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
-import SideBar from "../../components/SideBar/Sidebar.js"
+import SideBar from "../../components/SideBar/Sidebar.js";
 import SlideShow from "../../components/SlideShow/SlideShow";
 import Item from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
@@ -12,7 +12,7 @@ import Footer from "../../components/Footer/Footer";
 import itemsBackground from "../../Images/backgroundTiny.webp";
 import twinkle from "../../Images/TSB.webp";
 import automne from "../../Images/rain.webp";
-import whatsnew from "../../Images/whatsnewcat.gif"
+import whatsnew from "../../Images/whatsnewcat.gif";
 
 import "./HomePage.css";
 
@@ -21,24 +21,21 @@ function HomePage() {
   const [popular, setPop] = useState([]);
   const [newItems, setNewItems] = useState([]);
   useEffect(() => {
-    API
-      .get("/item/getByState/2")
+    API.get("/item/getByState/2")
       .then((response) => {
         setOnSale(response.data);
       })
       .catch((error) => {
         console.error("Error fetching items:", error);
       });
-    API
-      .get("/item/getByState/3")
+    API.get("/item/getByState/3")
       .then((response) => {
         setPop(response.data);
       })
       .catch((error) => {
         console.error("Error fetching items:", error);
       });
-    API
-      .get("/item/newItems")
+    API.get("/item/newItems")
       .then((response) => {
         setNewItems(response.data);
       })
@@ -49,6 +46,13 @@ function HomePage() {
 
   return (
     <>
+      <SEO
+        title="Jones Ceramic | Handmade Ceramic Art"
+        description="Explore handmade and homemade art , porcelain coffee cups and everyday uses items."
+        url="/"
+        lang="en"
+      />
+
       <Header />
 
       <PageHolder>
@@ -56,11 +60,13 @@ function HomePage() {
           <SideBar />
 
           <Reveal className="home-hero">
-            <p className="home-hero-eyebrow">We Deliver all over Lebanon</p>
+            <p className="home-hero-eyebrow">
+              %100 Handmade, Homemade and from the heart by Georgette Kassih
+            </p>
             <h1 className="home-hero-title">
               {" "}
-              Where beauty meets skilled craftsmanship, creating small
-              masterpieces for everyday use and occasions.
+              Where handmade art meets everyday beauty, bringing a unique touch
+              of creativity to every piece.
             </h1>
             <p className="home-hero-sub"></p>
           </Reveal>

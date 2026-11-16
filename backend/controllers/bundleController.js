@@ -146,3 +146,45 @@ exports.deleteBundleById = async (req, res) => {
         });
     }
 };
+
+const bundleService = require("../services/bundleService");
+
+exports.updateBundle = async (req, res) => {
+    try {
+        const bundleId = Number(req.params.id);
+
+        const { name, description } = req.body;
+
+        if (
+            !bundleId ||
+            !name ||
+            description === undefined
+        ) {
+            return res.status(400).json({
+                message: "Missing required fields"
+            });
+        }
+
+        const result = await bundleService.updateBundle(
+            bundleId,
+            { name, description }
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Bundle not found or no changes made"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Bundle updated successfully"
+        });
+
+    } catch (error) {
+        console.error("Update bundle error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update bundle"
+        });
+    }
+};

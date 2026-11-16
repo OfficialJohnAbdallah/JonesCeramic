@@ -111,3 +111,29 @@ exports.deleteBundleById = (bundleId) => {
         });
     });
 };
+
+
+exports.updateBundle = (id, bundle) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            UPDATE bundle
+            SET
+                name = ?,
+                description = ?
+            WHERE id = ?
+        `;
+
+        db.query(
+            query,
+            [
+                bundle.name,
+                bundle.description,
+                id
+            ],
+            (err, result) => {
+                if (err) return reject(err);
+                resolve(result);
+            }
+        );
+    });
+};

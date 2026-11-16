@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../../api";
 import "./Items.css";
 
@@ -8,6 +8,7 @@ import "./Items.css";
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState({});
+  const navigate = useNavigate();
 
   const fetchItems = useCallback(async () => {
     setLoading(true);
@@ -145,6 +146,12 @@ import "./Items.css";
                         </button>
                       </>
                     )}
+                    <button
+                      className="btn btn--outline btn--sm"
+                      onClick={() => navigate(`/items/edit/${item.id}`)}
+                    >
+                      ✏️ Edit
+                    </button>
                   </td>
                 </tr>
               ))}

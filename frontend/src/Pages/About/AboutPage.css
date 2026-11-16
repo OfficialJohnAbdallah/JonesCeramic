@@ -1,0 +1,103 @@
+/* AboutPage: editorial split — georgette portrait on the left, story on the right.
+   Theme: deep aubergine / plum on warm ivory, Fraunces serif, clay accent. */
+
+.about-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 3rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem clamp(1.25rem, 4vw, 2rem);
+  box-sizing: border-box;
+}
+
+/* Left: portrait of Georgette */
+.about-image-wrap {
+  flex: 0 0 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-image {
+  width: 100%;
+  height: 100%;
+  max-width: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: var(--shadow-raised);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+/* Right: the story, set in the display serif */
+.about-text-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.about-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.9;
+  color: var(--color-text);
+  text-align: left;
+}
+
+/* Large curly quotes in the muted clay accent */
+.about-text::before,
+.about-text::after {
+  font-family: var(--font-display);
+  color: var(--color-accent);
+}
+
+.about-text::before {
+  content: "\201C";
+  font-size: 3rem;
+  line-height: 0.7;
+  vertical-align: top;
+  margin-right: 0.15em;
+}
+
+.about-text::after {
+  content: "\201D";
+  font-size: 3rem;
+  line-height: 0.7;
+  vertical-align: bottom;
+  margin-left: 0.15em;
+}
+
+/* Ensure the story text keeps its theme when the PageHolder background is visible */
+.about-text-wrap::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-accent),
+    transparent
+  );
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 720px) {
+  .about-layout {
+    flex-direction: column;
+    padding: 1.5rem 1rem;
+  }
+  .about-image-wrap {
+    flex: none;
+  }
+  .about-image {
+    max-width: 100%;
+    height: auto;
+  }
+  .about-text-wrap::after {
+    margin-top: 1rem;
+  }
+}

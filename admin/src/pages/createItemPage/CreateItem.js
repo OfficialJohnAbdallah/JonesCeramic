@@ -10,7 +10,7 @@ const EMPTY_FORM = {
   description: "",
   price: "",
   stateId: "1",
-  categoryId: "",
+  categoryId: "1",
   bundleId: "",
 };
 
@@ -249,7 +249,7 @@ resetForm();
               value={form.categoryId || ""}
               onChange={handleChange}
             >
-              <option value="">None</option>
+
               {categories.map((c) => (
                 <option key={c.id} value={c.id}>
                   #{c.id} - {c.name || c.title || "Category"}

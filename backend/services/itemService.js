@@ -285,3 +285,36 @@ exports.searchItems = (search) => {
         );
     });
 };
+
+exports.updateItem = (id, item) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            UPDATE item
+            SET
+                name = ?,
+                description = ?,
+                price = ?,
+                stateId = ?,
+                categoryId = ?,
+                bundleId = ?
+            WHERE id = ?
+        `;
+
+        db.query(
+            query,
+            [
+                item.name,
+                item.description,
+                item.price,
+                item.stateId,
+                item.categoryId,
+                item.bundleId,
+                id
+            ],
+            (err, result) => {
+                if (err) return reject(err);
+                resolve(result);
+            }
+        );
+    });
+};

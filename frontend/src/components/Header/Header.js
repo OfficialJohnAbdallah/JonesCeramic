@@ -45,9 +45,7 @@ useEffect(() => {
                         </span>
                     </Link>
 
-                    <div className="site-header-search">
-                        <Searchbar debounceMs={300} />
-                    </div>
+             
                 </div>
             </header>
 

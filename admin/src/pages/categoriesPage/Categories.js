@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import api from "../../api";
 import "./Categories.css";
 
 export default function Categories() {
+  const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -77,6 +79,12 @@ export default function Categories() {
                       onClick={() => handleDeleteCategory(cat.id)}
                     >
                       🗑️ Delete
+                    </button>
+                    <button
+                      className="btn btn--outline btn--sm"
+                      onClick={() => navigate(`/categories/edit/${cat.id}`)}
+                    >
+                      ✏️ Edit
                     </button>
                   </td>
                 </tr>

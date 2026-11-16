@@ -13,6 +13,7 @@ router.put("/SDI/:itemId", RestrictedApi, itemController.softDeleteItem); //work
 router.put("/RSDI/:itemId", RestrictedApi, itemController.restoreSoftDeletedItem) //working
 router.delete("/HDASI", RestrictedApi,itemController.deleteAllSoftItems); //working
 router.delete("/HDSIBI/:itemId", RestrictedApi,itemController.deleteSDIById); //working
+router.put("/update/:id",RestrictedApi, itemController.updateItem);
 
 /*#################################### CLIENT SIDE ROUTING ############################ */
 router.get("/getByState/:stateId",itemController.getItemByStateId); //working //in use 

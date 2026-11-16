@@ -487,3 +487,56 @@ exports.searchItems = async (req, res) => {
         });
     }
 };
+
+exports.updateItem = async (req, res) => {
+    try {
+        const itemId = Number(req.params.id);
+
+        const {
+            name,
+            description,
+            price,
+            stateId,
+            categoryId,
+            bundleId
+        } = req.body;
+
+        if (
+            !itemId ||
+            !name ||
+            price === undefined ||
+            !stateId ||
+            !categoryId
+        ) {
+            return res.status(400).json({
+                message: "Missing required fields"
+            });
+        }
+
+        const result = await itemServices.updateItem(itemId, {
+            name,
+            description,
+            price,
+            stateId,
+            categoryId,
+            bundleId: bundleId || null
+        });
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({
+                message: "Item not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Item updated successfully"
+        });
+
+    } catch (error) {
+        console.error("Update item error:", error);
+
+        return res.status(500).json({
+            message: "Failed to update item"
+        });
+    }
+};

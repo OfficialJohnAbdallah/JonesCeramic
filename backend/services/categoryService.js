@@ -125,3 +125,46 @@ exports.deleteCatById = (catId) => {
         });
     });
 };
+
+
+exports.updateCategory = (id, category) => {
+    return new Promise((resolve, reject) => {
+        const query = `
+            UPDATE category
+            SET
+                name = ?,
+                description = ?
+            WHERE id = ?
+        `;
+
+        db.query(
+            query,
+            [
+                category.name,
+                category.description,
+                id
+            ],
+            (err, result) => {
+                if (err) return reject(err);
+                resolve(result);
+            }
+        );
+    });
+};
+
+
+exports.getCatById = (catId) => {
+  return new Promise((resolve, reject) => {
+    const query = `
+            SELECT * FROM category
+            WHERE id = ?
+        `;
+    db.query(query, [catId], (err, results) => {
+      if (err) {
+        reject(err);
+        return;
+      }
+      resolve(results[0] || null);
+    });
+  });
+};

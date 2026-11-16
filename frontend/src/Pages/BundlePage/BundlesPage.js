@@ -1,6 +1,6 @@
 import API from "../../apiConfig.js";
 import { useEffect, useState } from "react";
-
+import SEO from "../../SEO/SEO.jsx";
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
 import SideBar from "../../components/SideBar/Sidebar.js"
@@ -45,9 +45,15 @@ function BundlesPage() {
 
   return (
     <>
+      <SEO
+        title="Jones Ceramic | Bundles"
+        description="Explore Bundles that combines artistic items from the same family"
+        url="/Bundles"
+        lang="en"
+      />
       <Header />
       <PageHolder>
-        <div className="items-page">
+        <div className="home-page">
           <SideBar />
 
           <Reveal className="items-page-head">
