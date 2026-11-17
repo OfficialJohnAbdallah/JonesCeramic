@@ -8,7 +8,7 @@ import BundleHolder from "../../components/bundleHodler/bundleHolder";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
 import "./BundlesPage.css";
-
+import StructuredData from "../../SEO/StructuredData.jsx";
 /* The bundle endpoint returns raw rows (logo_path is only a file name);
    the static mount that serves those files lives at /bundleLogos. Build
    the absolute URL from the API origin so the card can show the picture. */
@@ -45,12 +45,36 @@ function BundlesPage() {
 
   return (
     <>
+    
       <SEO
         title="Jones Ceramic | Bundles"
         description="Explore Bundles that combines artistic items from the same family"
         url="/Bundles"
         lang="en"
       />
+      <StructuredData
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+
+        name: "Jones Ceramic | Bundles",
+        url: "https://jonesceramic.com/Bundles",
+
+        logo: "https://jonesceramic.com/SEOLogo.webp",
+
+        description:
+            "Explore Bundles that combines artistic items from the same family",
+
+        founder: {
+            "@type": "Person",
+            name: "Georgette Kassih"
+        },
+
+        sameAs: [
+            // Add your official social media URLs here
+        ]
+    }}
+/>
       <Header />
       <PageHolder>
         <div className="home-page">

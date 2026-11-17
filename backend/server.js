@@ -49,12 +49,18 @@ app.use(express.json());
 app.use(cookieParser());
 
 //imports
-const itemRouter     = require("./routes/itemRoute");
-const galleryRouter  = require("./routes/galleryRoute");
-const categoryRouter = require("./routes/categoryRoute");
-const bundleRoute    = require("./routes/bundleRoute");
-const adminRoute     = require("./routes/adminRoute");
-const imageSystem    = require("./routes/imageRoute");
+const itemRouter            = require("./routes/itemRoute");
+const galleryRouter         = require("./routes/galleryRoute");
+const categoryRouter        = require("./routes/categoryRoute");
+const bundleRoute           = require("./routes/bundleRoute");
+const adminRoute            = require("./routes/adminRoute");
+const imageSystem           = require("./routes/imageRoute");
+
+//sitemaps
+const sitemapRoute          = require("./routes/sitemaps/sitemapRoute");
+const productSitemapRoute   = require("./routes/sitemaps/productSitemapRoute");
+const categorySitemapRoute  = require("./routes/sitemaps/categorySitemapRoute");
+const pagesSitemapRoute     = require("./routes/sitemaps/pagesSitemapRoute");
 //routes
 app.use("/jonesCeramic/item",          itemRouter);
 app.use("/jonesCeramic/gallery",       galleryRouter);
@@ -62,6 +68,10 @@ app.use("/jonesCeramic/category",      categoryRouter);
 app.use("/jonesCeramic/bundle",        bundleRoute);
 app.use("/jonesCeramic/admin",         adminRoute);
 app.use("/jonesCeramic/imageSys",      imageSystem);
+app.use("/jonesCeramic",               sitemapRoute);
+app.use("/jonesCeramic",               productSitemapRoute);
+app.use("/jonesCeramic",               categorySitemapRoute);
+app.use("/jonesCeramic",               pagesSitemapRoute)
 
 app.use((req, res) => {
   res.status(404).json({ error: "The route you are using is not real, YOU ARE NOT REAL! WAKE UP AAAAAAAAAAAAAAAAA" });

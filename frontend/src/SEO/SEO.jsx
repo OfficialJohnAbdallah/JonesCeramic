@@ -19,8 +19,10 @@ function SEO({
     const finalLanguage =
         lang || SEOConfig.defaultLanguage;
 
-    const finalImage =
-        image || SEOConfig.defaultImage;
+ const finalImage = new URL(
+  image || SEOConfig.defaultImage,
+  SEOConfig.siteUrl
+).href;
 
     // Convert relative URLs into absolute URLs
     const canonicalUrl = url

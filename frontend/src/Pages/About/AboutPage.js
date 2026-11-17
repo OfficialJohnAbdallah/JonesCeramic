@@ -7,6 +7,7 @@ import SideBar from "../../components/SideBar/Sidebar.js";
 import "./AboutPage.css";
 import image from "../../Images/about_georgette.webp"
 import SEO from "../../SEO/SEO.jsx";
+import StructuredData from "../../SEO/StructuredData.jsx";
 function AboutPage() {    
   return (
     <>
@@ -16,6 +17,29 @@ function AboutPage() {
         url="/AboutGeorgette"
         lang="en"
       />
+       <StructuredData
+      data={{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+
+        name: "Jones Ceramic | Georgette Kassih",
+        url: "https://jonesceramic.com/AboutGeorgette",
+
+        logo: "https://jonesceramic.com/SEOLogo.webp",
+
+        description:
+            "Meet our humble Leader, Georgette Kassih.",
+
+        founder: {
+            "@type": "Person",
+            name: "Georgette Kassih"
+        },
+
+        sameAs: [
+            // Add your official social media URLs here
+        ]
+    }}
+/>
       <Header />
       <PageHolder>
         <div className="home-page">

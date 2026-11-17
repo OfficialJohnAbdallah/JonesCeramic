@@ -8,6 +8,7 @@ import CategorieHolder from "../../components/CategorieHolder/CategorieHolder";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
 import "./CategoriePage.css";
+import StructuredData from "../../SEO/StructuredData.jsx";
 import SEO from "../../SEO/SEO.jsx";
 /* The category endpoint returns raw rows (logo_path is only a file name);
    the static mount that serves those files lives at /categoryLogos. Build
@@ -45,6 +46,29 @@ function CategoriePage() {
         url="/ItemsPage"
         lang="en"
       />
+      <StructuredData
+    data={{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+
+        name: "Jones Ceramic | Categories",
+        url: "https://jonesceramic.com/ItemsPage",
+
+        logo: "https://jonesceramic.com/SEOLogo.webp",
+
+        description:
+            "Explore our vast homemade art option.",
+
+        founder: {
+            "@type": "Person",
+            name: "Georgette Kassih"
+        },
+
+        sameAs: [
+            // Add your official social media URLs here
+        ]
+    }}
+/>
       <Header />
       <PageHolder>
         <div className="home-page">
