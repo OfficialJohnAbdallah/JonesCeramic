@@ -1,0 +1,33 @@
+
+.cart-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: #2c1033;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.cart-button:hover {
+    color: #9b6b9e;
+}
+
+.cart-button-count {
+    position: absolute;
+    top: 0;
+    right: 0;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    background: #2c1033;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+}

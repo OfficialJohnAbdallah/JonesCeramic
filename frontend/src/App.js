@@ -8,7 +8,8 @@ import ItemPage from "./Pages/Item/ItemPage";
 import Bundle from "./Pages/BundlePage/BundlesPage";
 import BundleDetail from "./Pages/Bundle/bundle";
 import ScrollToTop from "./ScrollToTop";
-import AboutPage from "./Pages/About/AboutPage"
+import AboutPage from "./Pages/About/AboutPage";
+import CartPage from "./Pages/CartPage/CartPage";
 function App() {
   return (
     <div className="App">
@@ -23,6 +24,7 @@ function App() {
           <Route path="/Bundles" element={<Bundle />} />
           <Route path="/Bundles/:bundleId" element={<BundleDetail />} />
           <Route path="/AboutGeorgette" element={<AboutPage />} />
+          <Route path="/cart" element={<CartPage />} />
         </Routes>
       </BrowserRouter>
     </div>

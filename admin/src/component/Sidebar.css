@@ -1,101 +1,231 @@
+/* ==========================================================================
+   Sidebar
+   Menu order (from Sidebar.js):
+     1 Dashboard
+     2 Items            3 Add Item          4 Soft-Deleted Items
+     5 Categories       6 Create Category
+     7 Bundles          8 Create Bundle
+   Items 3, 4, 6, 8 are sub-actions of the item before them, so they are
+   indented, and the three groups are separated by hairlines.
+   ========================================================================== */
+
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
-  width: 260px;
-  height: 100vh;
-  background: #1f2937;
-  color: #e5e7eb;
+  z-index: 100;
   display: flex;
   flex-direction: column;
-  z-index: 100;
-  box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: var(--ink);
+  color: #e5e9f2;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+/* Brand */
 .sidebar__brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 18px 20px;
-  border-bottom: 1px solid #374151;
+  padding: 20px 20px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .sidebar__brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-weight: 800;
-  font-size: 18px;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #3857db;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 .sidebar__brand-name {
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: -0.5px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
 }
 
 .sidebar__brand-role {
   display: block;
-  font-size: 11px;
-  font-weight: 600;
-  color: #93c5fd;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-top: 2px;
+  margin-top: 1px;
+  color: #8a98b3;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
+/* Navigation */
 .sidebar__nav {
   display: flex;
   flex-direction: column;
-  padding: 6px 0;
   flex: 1;
+  gap: 2px;
+  padding: 14px 12px;
+  overflow-y: auto;
 }
 
 .sidebar__nav-link {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 20px;
-  color: #cbd5e1;
-  text-decoration: none;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: #a8b3c7;
   font-size: 14px;
   font-weight: 500;
-  cursor: pointer;
-  border-left: 3px solid transparent;
-  transition: all 0.2s ease;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
 }
 
 .sidebar__nav-link:hover {
   background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
-  border-left: 3px solid #3b82f6;
+  color: #fff;
 }
 
 .sidebar__nav-link--active {
-  background: #eff6ff;
-  color: #1d4ed8;
-  border-left: 3px solid #3b82f6;
+  background: rgba(110, 140, 255, 0.17);
+  color: #fff;
+}
+
+.sidebar__nav-link--active .sidebar__nav-icon {
+  color: #a3b7ff;
+}
+
+/* React Router marks a parent active for every nested URL (/items is "active"
+   on /items/create). When a later link is active too, the parent steps back
+   so only the page you are actually on is highlighted. */
+.sidebar__nav-link--active:has(~ .sidebar__nav-link--active) {
+  background: transparent;
+  color: #dfe5f1;
+}
+
+.sidebar__nav-link--active:has(~ .sidebar__nav-link--active) .sidebar__nav-icon {
+  color: inherit;
 }
 
 .sidebar__nav-icon {
-  font-size: 18px;
-  width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 20px;
+  font-size: 17px;
+  line-height: 1;
   text-align: center;
 }
 
+.sidebar__nav-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sub-actions */
+.sidebar__nav-link:nth-child(3),
+.sidebar__nav-link:nth-child(4),
+.sidebar__nav-link:nth-child(6),
+.sidebar__nav-link:nth-child(8) {
+  margin-left: 14px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  font-size: 13.5px;
+}
+
+.sidebar__nav-link:nth-child(3) .sidebar__nav-icon,
+.sidebar__nav-link:nth-child(4) .sidebar__nav-icon,
+.sidebar__nav-link:nth-child(6) .sidebar__nav-icon,
+.sidebar__nav-link:nth-child(8) .sidebar__nav-icon {
+  font-size: 15px;
+}
+
+/* Group separators */
+.sidebar__nav-link:nth-child(2),
+.sidebar__nav-link:nth-child(5),
+.sidebar__nav-link:nth-child(7) {
+  margin-top: 14px;
+}
+
+.sidebar__nav-link:nth-child(2)::before,
+.sidebar__nav-link:nth-child(5)::before,
+.sidebar__nav-link:nth-child(7)::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  left: 12px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* Footer */
 .sidebar__footer {
   padding: 16px 20px;
-  border-top: 1px solid #374151;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 
 .sidebar__footer-text {
-  font-size: 11px;
-  color: #9ca3af;
-  text-transform: uppercase;
-  letter-spacing: 0.8px;
+  margin: 0;
+  color: #7f8ba3;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Narrow screens: the sidebar becomes a horizontally scrolling top bar */
+@media (max-width: 960px) {
+  .sidebar {
+    position: sticky;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 8px 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .sidebar__brand {
+    flex: none;
+    padding: 0 10px 0 4px;
+    border-bottom: 0;
+  }
+
+  .sidebar__brand-role,
+  .sidebar__footer {
+    display: none;
+  }
+
+  .sidebar__nav {
+    flex: none;
+    flex-direction: row;
+    gap: 4px;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .sidebar__nav-link,
+  .sidebar__nav-link:nth-child(n) {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+
+  .sidebar__nav-link:nth-child(n)::before {
+    display: none;
+  }
 }

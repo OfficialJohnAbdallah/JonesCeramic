@@ -252,3 +252,26 @@
   }
 }
 
+/* --------------------------------------------------------- add to cart --- */
+
+.item-add-cart {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.8rem;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.item-add-cart button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}

@@ -1,11 +1,11 @@
 import API from "../../apiConfig.js";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import SEO from "../../SEO/SEO.jsx"
-import StructuredData from "../../SEO/StructuredData.jsx"
+import SEO from "../../SEO/SEO.jsx";
+import StructuredData from "../../SEO/StructuredData.jsx";
 import Header from "../../components/Header/Header";
 import PageHolder from "../../components/PageHolder/PageHolder";
-import SideBar from "../../components/SideBar/Sidebar.js"
+import SideBar from "../../components/SideBar/Sidebar.js";
 import Item from "../../components/Item/ItemComp";
 import Reveal from "../../components/Reveal/Reveal";
 import Footer from "../../components/Footer/Footer";
@@ -13,7 +13,6 @@ import "../Categorie/CategoriePage.css";
 import "./CategoryItemsPage.css";
 
 const PAGE_SIZE = 8;
-
 
 function CategoryItemsPage() {
   const { categoryId } = useParams();
@@ -31,23 +30,23 @@ function CategoryItemsPage() {
     setPage(1);
   }, [categoryId]);
   /* Fetch category information whenever categoryId changes */
-useEffect(() => {
-  let cancelled = false;
+  useEffect(() => {
+    let cancelled = false;
 
-  API.get(`/category/${categoryId}`)
-    .then((res) => {
-      if (cancelled) return;
-      setCategory(res.data);
-    })
-    .catch((err) => {
-      if (cancelled) return;
-      console.error("Error fetching category:", err);
-    });
+    API.get(`/category/${categoryId}`)
+      .then((res) => {
+        if (cancelled) return;
+        setCategory(res.data);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        console.error("Error fetching category:", err);
+      });
 
-  return () => {
-    cancelled = true;
-  };
-}, [categoryId]);
+    return () => {
+      cancelled = true;
+    };
+  }, [categoryId]);
 
   /* Fetch the current page of items whenever the category or page changes. */
   useEffect(() => {
@@ -89,57 +88,57 @@ useEffect(() => {
 
   return (
     <>
-    {!loading && category && !error && (
-    <>
-        <SEO
+      {!loading && category && !error && (
+        <>
+          <SEO
             title={`${category.name} | Jones Ceramic`}
             description={
-                category.description ||
-                `Explore our ${category.name} collection at Jones Ceramic.`
+              category.description ||
+              `Explore our ${category.name} collection at Jones Ceramic.`
             }
             url={`/ItemsPage/${category.id}`}
             image={category.logo_url}
             type="website"
-        />
+          />
 
-        <StructuredData
+          <StructuredData
             data={{
-                "@context": "https://schema.org",
-                "@type": "CollectionPage",
+              "@context": "https://schema.org",
+              "@type": "CollectionPage",
 
-                name: category.name,
-                description: category.description,
+              name: category.name,
+              description: category.description,
 
-                url: `https://jonesceramic.com/ItemsPage/${category.id}`,
+              url: `https://jonesceramic.com/ItemsPage/${category.id}`,
 
-                image: category.logo_url,
+              image: category.logo_url,
 
-                isPartOf: {
-                    "@type": "WebSite",
-                    name: "Jones Ceramic",
-                    url: "https://jonesceramic.com"
-                },
+              isPartOf: {
+                "@type": "WebSite",
+                name: "Jones Ceramic",
+                url: "https://jonesceramic.com",
+              },
 
-                mainEntity: {
-                    "@type": "ItemList",
-                    numberOfItems: totalItems,
+              mainEntity: {
+                "@type": "ItemList",
+                numberOfItems: totalItems,
 
-                    itemListElement: items.map((piece, index) => ({
-                        "@type": "ListItem",
-                        position: (page - 1) * PAGE_SIZE + index + 1,
+                itemListElement: items.map((piece, index) => ({
+                  "@type": "ListItem",
+                  position: (page - 1) * PAGE_SIZE + index + 1,
 
-                        item: {
-                            "@type": "Product",
-                            name: piece.name,
-                            description: piece.description,
-                            image: piece.logo_url
-                        }
-                    }))
-                }
+                  item: {
+                    "@type": "Product",
+                    name: piece.name,
+                    description: piece.description,
+                    image: piece.logo_url,
+                  },
+                })),
+              },
             }}
-        />
-    </>
-)}
+          />
+        </>
+      )}
       <Header />
       <PageHolder>
         <div className="home-page">
@@ -147,7 +146,9 @@ useEffect(() => {
 
           <Reveal className="items-page-head">
             <p className="items-page-eyebrow">Category</p>
-             {category?.description && (<h1 className="items-page-title">{category.name}</h1>)}
+            {category?.description && (
+              <h1 className="items-page-title">{category.name}</h1>
+            )}
             <p className="items-page-sub">
               {loading
                 ? "Loading this category…"
@@ -162,21 +163,21 @@ useEffect(() => {
               <p className="cat-status">No pieces in this category yet.</p>
             )}
 
-            {items.map((piece, index) => (
-              <Reveal
-                key={piece.id ?? index}
-                className="items-page-cell"
-                delay={(index % 4) * 90}
-              >
-                <Item
-                  src={piece.logo_url}
-                  name={piece.name}
-                  desc={piece.description}
-                  price={piece.price}
-                  index={piece.id}
-                />
-              </Reveal>
-            ))}
+         {items.map((piece, index) => (
+    <Reveal
+        key={piece.id ?? index}
+        className="items-page-cell"
+        delay={(index % 4) * 90}
+    >
+        <Item
+            itemId={piece.id}
+            src={piece.logo_url}
+            name={piece.name}
+            desc={piece.description}
+            price={piece.price}
+        />
+    </Reveal>
+))}
           </div>
 
           {/* Prev / next arrows: re-fetch the adjacent page */}

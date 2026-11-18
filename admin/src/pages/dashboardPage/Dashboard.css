@@ -1,191 +1,154 @@
-/* Admin base utilities */
-.page {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.page__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
-}
-.page__header > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.page__title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  color: #0f172a;
-}
-.page__subtitle {
-  margin: 0;
-  font-size: 14px;
-  color: #64748b;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 10px 18px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.2s;
-}
-.btn--primary {
-  background: #1d4ed8;
-  color: #ffffff;
-}
-.btn--primary:hover {
-  background: #1e40af;
-}
-.btn--outline {
-  background: #ffffff;
-  color: #1d4ed8;
-  border-color: #1d4ed8;
-}
-.btn--outline:hover {
-  background: #eff6ff;
-}
-.alert {
-  padding: 12px 16px;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  font-size: 13px;
-  font-weight: 500;
-}
-.alert--error {
-  background: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #991b1b;
-}
-.alert--success {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  color: #166534;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 26px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 11px;
-  background: #e2e8f0;
-  color: #334155;
-  font-size: 11px;
-  font-weight: 700;
-}
+/* ==========================================================================
+   Dashboard
+   Shared pieces (.page/.dashboard container, header, .btn, loaders) are in
+   App.css. Only dashboard-specific styling lives here.
+   ========================================================================== */
 
-/* Dashboard */
-.dashboard {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.dashboard__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 28px;
-}
-.dashboard__title {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  color: #0f172a;
-}
-.dashboard__subtitle {
-  margin: 6px 0 0;
-  color: #64748b;
-  font-size: 14px;
-}
 .dashboard__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 16px;
   margin-bottom: 32px;
 }
+
 .dashboard__card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 20px;
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 16px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
+
 .dashboard__card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-md);
 }
+
 .dashboard__card-body {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
+
 .dashboard__card-icon {
-  font-size: 30px;
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(59, 130, 246, 0.12);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--brand-tint);
+  font-size: 20px;
+  line-height: 1;
 }
-.dashboard__card-info .dashboard__card-value {
-  font-size: 28px;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 4px;
+
+/* The JS gives every card a different rainbow colour inline. A restrained,
+   meaningful set reads far more professionally, so it is overridden here:
+   cobalt = items, green = healthy, amber = needs attention, slate = reference. */
+.dashboard__card:nth-child(1) .dashboard__card-icon {
+  color: #2748c9 !important;
+  background: #edf1fd;
 }
-.dashboard__card-info .dashboard__card-label {
-  margin: 0;
-  font-size: 13px;
-  color: #64748b;
+.dashboard__card:nth-child(2) .dashboard__card-icon {
+  color: #12714a !important;
+  background: #e8f6ef;
+}
+.dashboard__card:nth-child(3) .dashboard__card-icon {
+  color: #a15c07 !important;
+  background: #fef3e0;
+}
+.dashboard__card:nth-child(n + 4) .dashboard__card-icon {
+  color: #46526b !important;
+  background: #eef1f6;
+}
+
+.dashboard__card-value {
+  margin: 0 0 2px;
+  font-size: 30px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
+
+.dashboard__card-label {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* "View →" link, top-right of the card.
+   WORKAROUND: Dashboard.js writes `View \u2192` as JSX text, which React
+   prints literally. The text is hidden and the label is redrawn here.
+   Once the JS uses a real "→" (or {"\u2192"}) this still renders correctly. */
 .dashboard__card-link {
-  margin-left: 10px;
-  color: #3b82f6;
-  font-weight: 700;
-  font-size: 13px;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 0;
+  line-height: 1;
   text-decoration: none;
 }
-.dashboard__card-link:hover {
+
+.dashboard__card-link::after {
+  content: "View \2192";
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dashboard__card-link:hover::after {
+  color: var(--brand-hover);
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
+
+/* Quick actions */
+.dashboard__quick {
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
 .dashboard__section-title {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0 0 16px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
 }
+
 .dashboard__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
-.dashboard__loader,
-.dashboard__error {
-  padding: 40px;
-  text-align: center;
-  color: #64748b;
+
+/* WORKAROUND (same cause as above): these two buttons print raw \u escapes.
+   Text hidden, labels redrawn with real characters, which the icon font then
+   turns into icons. */
+.dashboard__actions .btn {
+  font-size: 0;
 }
-.dashboard__error {
-  color: #dc2626;
+
+.dashboard__actions .btn::before {
+  font-size: 14px;
+}
+
+.dashboard__actions .btn--primary::before {
+  content: "\2795  Add New Item";
+}
+
+.dashboard__actions .btn--outline::before {
+  content: "\1F5D1  Soft-Deleted Items";
 }

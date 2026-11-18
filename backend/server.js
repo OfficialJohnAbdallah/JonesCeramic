@@ -55,7 +55,7 @@ const categoryRouter        = require("./routes/categoryRoute");
 const bundleRoute           = require("./routes/bundleRoute");
 const adminRoute            = require("./routes/adminRoute");
 const imageSystem           = require("./routes/imageRoute");
-
+const cartRoute             = require("./routes/cartRoutes");
 //sitemaps
 const sitemapRoute          = require("./routes/sitemaps/sitemapRoute");
 const productSitemapRoute   = require("./routes/sitemaps/productSitemapRoute");
@@ -68,6 +68,7 @@ app.use("/jonesCeramic/category",      categoryRouter);
 app.use("/jonesCeramic/bundle",        bundleRoute);
 app.use("/jonesCeramic/admin",         adminRoute);
 app.use("/jonesCeramic/imageSys",      imageSystem);
+app.use("/jonesCeramic/cart",          cartRoute);
 app.use("/jonesCeramic",               sitemapRoute);
 app.use("/jonesCeramic",               productSitemapRoute);
 app.use("/jonesCeramic",               categorySitemapRoute);

@@ -13,7 +13,6 @@ import itemsBackground from "../../Images/backgroundTiny.webp";
 import twinkle from "../../Images/TSB.webp";
 import automne from "../../Images/rain.webp";
 import whatsnew from "../../Images/whatsnewcat.gif";
-
 import "./HomePage.css";
 
 function HomePage() {
@@ -101,13 +100,11 @@ function HomePage() {
             </p>
 
             <h1 className="home-hero-title">
-              Handmade Ceramics, Porcelain Tableware and Artistic Home Decor
+            Discover handmade Art by Jones Ceramic in Lebanon. 
             </h1>
 
             <p className="home-hero-sub">
-              Discover unique handmade ceramic cups, tableware, decorative vases
-              and artistic home accessories, carefully crafted by Georgette
-              Kassih in Lebanon.
+            Painting on home items such as coffee pots, cups, vases, mugs, whine glass, plates. 
             </p>
           </Reveal>
 
@@ -121,12 +118,12 @@ function HomePage() {
               >
                 {onSale.map((piece, index) => (
                   <Item
-                    key={piece.id}
-                    src={piece.logo_url}
-                    name={piece.name}
-                    desc={piece.desc}
-                    price={piece.price}
-                    index={piece.id}
+                       key={piece.id}
+    src={piece.logo_url}
+    name={piece.name}
+    desc={piece.desc}
+    price={piece.price}
+    itemId={piece.id}
                   />
                 ))}
               </SlideShow>
@@ -142,12 +139,12 @@ function HomePage() {
             >
               {popular.map((piece, index) => (
                 <Item
-                  key={piece.id}
-                  src={piece.logo_url}
-                  name={piece.name}
-                  desc={piece.desc}
-                  price={piece.price}
-                  index={piece.id}
+                     key={piece.id}
+    src={piece.logo_url}
+    name={piece.name}
+    desc={piece.desc}
+    price={piece.price}
+    itemId={piece.id}
                 />
               ))}
             </SlideShow>
@@ -162,12 +159,12 @@ function HomePage() {
             >
               {newItems.map((piece, index) => (
                 <Item
-                  key={piece.id}
-                  src={piece.logo_url}
-                  name={piece.name}
-                  desc={piece.desc}
-                  price={piece.price}
-                  index={piece.id}
+                     key={piece.id}
+    src={piece.logo_url}
+    name={piece.name}
+    desc={piece.desc}
+    price={piece.price}
+    itemId={piece.id}
                 />
               ))}
             </SlideShow>

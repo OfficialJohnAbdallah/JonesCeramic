@@ -7,6 +7,8 @@ import logo from "../../Images/Logo.webp";
 import "./ItemPage.css";
 import SEO from "../../SEO/SEO";
 import StructuredData from "../../SEO/StructuredData"
+import AddToCartButton from "../../components//AddToCartButton/AddToCartButton"
+import CartButton from "../../components/Cart/CartButton/CartButton";
 /* Each gallery view holds for 5 seconds before the show moves on — the
    vertical progress bar on the side gallery fills over the same span. */
 const SLIDE_MS = 5000;
@@ -281,6 +283,7 @@ const handleTouchEnd = (e) => {
             <span className="item-spark item-spark-2" aria-hidden="true">✦</span>
             <span className="item-spark item-spark-3" aria-hidden="true">✦</span>
           </Link>
+          <CartButton/>
         </div>
 
         {/* Both APIs are still in flight */}
@@ -444,6 +447,7 @@ const handleTouchEnd = (e) => {
                     </>
                   )}
                 </p>
+                    <AddToCartButton itemId={item.id} />
               </div>
             </Reveal>
 
