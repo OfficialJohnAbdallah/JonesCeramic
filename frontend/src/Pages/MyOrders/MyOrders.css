@@ -1,0 +1,204 @@
+
+.my-orders-page,
+.order-details-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  min-height: 100vh;
+  padding: 2.75rem 1.5rem 3rem;
+  box-sizing: border-box;
+  background-color: var(--color-background);
+  /* Faint honeycomb watermark tiled over the page background */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.my-orders-heading,
+.order-details-heading {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.my-orders-heading > p,
+.order-details-heading > p {
+    letter-spacing: 0.15em;
+    font-size: 0.75rem;
+    color: var(--color-text);
+    opacity: 0.65;
+}
+
+.my-orders-heading h1,
+.order-details-heading h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin: 1rem 0;
+}
+
+.my-orders-heading > span,
+.order-details-heading > span {
+    opacity: 0.7;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.order-card {
+    padding: 1.5rem;
+    border: 1px solid rgba(120, 100, 120, 0.2);
+    border-radius: 12px;
+    background: var(--color-background);
+}
+
+.order-card-top,
+.order-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+}
+
+.order-card-top > div > span,
+.order-card-details > div > span {
+    font-size: 0.75rem;
+    opacity: 0.6;
+    display: block;
+}
+
+.order-card-top h2 {
+    margin: 0.4rem 0;
+}
+
+.order-status {
+    padding: 0.45rem 0.8rem;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    background: rgba(170, 140, 80, 0.12);
+}
+
+.status-processing {
+    color: #a47a27;
+}
+
+.status-preparing {
+    color: #a47a27;
+}
+
+.status-shipped {
+    color: #3475a5;
+}
+
+.status-delivered {
+    color: #36815b;
+}
+
+.status-cancelled {
+    color: #b64c4c;
+}
+
+.order-card-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.order-card-details strong {
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.order-card-bottom {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(120, 100, 120, 0.2);
+    font-size: 0.85rem;
+}
+
+.order-card-bottom a,
+.orders-empty a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.orders-empty,
+.orders-message {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.orders-empty p {
+    opacity: 0.7;
+}
+
+@media (max-width: 600px) {
+    .my-orders-page,
+    .order-details-page {
+        padding: 2rem 1rem 3rem;
+    }
+
+    .order-card {
+        padding: 1rem;
+    }
+
+    .order-card-details {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .order-card-top,
+    .order-card-bottom {
+        align-items: flex-start;
+    }
+
+    .order-card-bottom {
+        flex-direction: column;
+    }
+}
+
+.orders-empty {
+    max-width: 550px;
+    margin: 2rem auto;
+    padding: 3.5rem 2rem;
+    text-align: center;
+    border: 1px solid rgba(120, 100, 120, 0.2);
+    border-radius: 14px;
+}
+
+.orders-empty-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 1.5rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(120, 100, 120, 0.3);
+    border-radius: 50%;
+    font-family: serif;
+    font-size: 1.2rem;
+}
+
+.orders-empty-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    opacity: 0.6;
+}
+
+.orders-empty h2 {
+    margin: 1rem 0;
+}
+
+.orders-empty p:not(.orders-empty-eyebrow) {
+    line-height: 1.7;
+    opacity: 0.7;
+}
+
+.orders-empty a {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.85rem 1.5rem;
+    background: #2c1033;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}

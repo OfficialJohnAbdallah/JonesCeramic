@@ -2,7 +2,7 @@
 import axios from "axios";
 
 const API = axios.create({
-    baseURL: "http://localhost:5000/jonesCeramic",
+    baseURL: "https://api.jonesceramic.com/jonesCeramic",
     withCredentials: true,
     headers: {
         "Content-Type": "application/json"

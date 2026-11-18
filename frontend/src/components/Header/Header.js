@@ -2,10 +2,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { createPortal } from "react-dom";
+
 import CartButton from "../Cart/CartButton/CartButton";
 import logo from "../../Images/Logo.webp";
 import Searchbar from "../SearchBar/Searchbar";
-
 
 import "./Header.css";
 
@@ -32,10 +32,15 @@ function Header() {
 
     return (
         <>
+            {/* NORMAL HEADER */}
             <header className="site-header">
                 <div className="site-header-inner">
 
-                    <Link to="/" className="site-header-brand" aria-label="Jones Ceramic home">
+                    <Link
+                        to="/"
+                        className="site-header-brand"
+                        aria-label="Jones Ceramic home"
+                    >
                         <span className="site-header-logo-wrap">
                             <img
                                 className="site-header-logo"
@@ -55,17 +60,12 @@ function Header() {
                         </span>
                     </Link>
 
-                    <div className="site-header-actions">
-   <div className="site-header-actions">
-    <div className="site-header-cart-circle">
-        <CartButton />
-    </div>
-</div>
-</div>
+                   
 
                 </div>
             </header>
 
+            {/* MINI HEADER */}
             {createPortal(
                 <div
                     className={
@@ -97,7 +97,18 @@ function Header() {
                         <Searchbar debounceMs={300} />
                     </div>
 
-                    <CartButton />
+                    <div className="site-header-mini-actions">
+                       
+                        <Link
+                            to="/my-orders"
+                            className="header-track-order"
+                        >
+                            Track Order
+                        </Link>
+
+                        <CartButton />
+
+                    </div>
 
                 </div>,
                 document.body

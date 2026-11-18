@@ -56,6 +56,7 @@ const bundleRoute           = require("./routes/bundleRoute");
 const adminRoute            = require("./routes/adminRoute");
 const imageSystem           = require("./routes/imageRoute");
 const cartRoute             = require("./routes/cartRoutes");
+const orderRoute            = require("./routes/orderRoute");
 //sitemaps
 const sitemapRoute          = require("./routes/sitemaps/sitemapRoute");
 const productSitemapRoute   = require("./routes/sitemaps/productSitemapRoute");
@@ -73,6 +74,7 @@ app.use("/jonesCeramic",               sitemapRoute);
 app.use("/jonesCeramic",               productSitemapRoute);
 app.use("/jonesCeramic",               categorySitemapRoute);
 app.use("/jonesCeramic",               pagesSitemapRoute)
+app.use("/jonesCeramic/order",         orderRoute);
 
 app.use((req, res) => {
   res.status(404).json({ error: "The route you are using is not real, YOU ARE NOT REAL! WAKE UP AAAAAAAAAAAAAAAAA" });
