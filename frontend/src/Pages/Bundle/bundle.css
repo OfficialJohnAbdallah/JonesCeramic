@@ -1,24 +1,23 @@
-/* Bundle detail page: matches ItemPage design system.
-   Top bar with back + enchanted logo, then a grid stage:
-   vertical gallery rail | progress bar | big display | info column,
-   description below, "Buy separately" section at the bottom. */
-
-/* ---------------------------------------------------------------- page */
-
-.home-page{
- display: flex;
+/* Bundle detail page: honeycomb theme, gallery rail + vertical countdown,
+   big display stage, name column on the right, description on the bottom. */
+.bundle-page, .home-page {
+  display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3rem;
+  gap: 2.25rem;
   min-height: 100vh;
-  padding: 2.75rem 1.5rem 3rem;
+  padding: 1.75rem 1.5rem 3rem;
   box-sizing: border-box;
- 
-  /* Faint honeycomb watermark tiled over the page background */
+  background-color: var(--color-background);
+  /* Same faint honeycomb watermark as the HomePage */
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='90' viewBox='0 0 51.96 90'%3E%3Cg fill='none' stroke='%234a1a5e' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M0,-30L25.98,-15L25.98,15L0,30L-25.98,15L-25.98,-15Z'/%3E%3Cpath d='M51.96,-30L77.94,-15L77.94,15L51.96,30L25.98,15L25.98,-15Z'/%3E%3Cpath d='M25.98,15L51.96,30L51.96,60L25.98,75L0,60L0,30Z'/%3E%3Cpath d='M0,60L25.98,75L25.98,105L0,120L-25.98,105L-25.98,75Z'/%3E%3Cpath d='M51.96,60L77.94,75L77.94,105L51.96,120L25.98,105L25.98,75Z'/%3E%3C/g%3E%3C/svg%3E");
   background-repeat: repeat;
 }
-
+.bundle-display-frame {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
 /* ---------------------------------------------------------------- top bar */
 
 .bundle-topbar {
@@ -29,11 +28,7 @@
   width: 100%;
   max-width: 1100px;
 }
-.items-holder-stage {
-  touch-action: pan-y;
-  user-select: none;
-  -webkit-user-select: none;
-}
+
 /* Back pill: slides left and lights up on hover */
 .bundle-back {
   display: inline-flex;
@@ -77,7 +72,8 @@
   outline-offset: 2px;
 }
 
-/* Enchanted logo: breathing halo, rotating ring, shine sweep, twinkling sparks */
+/* Enchanted logo: breathing halo, slowly rotating dashed ring, a shine
+   that sweeps across every few seconds, and three twinkling sparks. */
 .bundle-logo {
   position: relative;
   display: flex;
@@ -121,456 +117,356 @@
   width: 100%;
   height: 100%;
   padding: 10%;
+  box-sizing: border-box;
+  object-fit: contain;
   border-radius: 50%;
-  object-fit: cover;
-  box-shadow: var(--shadow-soft);
+  background-color: var(--color-surface);
+  box-shadow: 0 8px 26px rgba(20, 6, 26, 0.35);
+  animation: bundle-logo-float 5s ease-in-out infinite;
 }
 
+/* Shine sweep clipped to the logo plate */
+.bundle-logo-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  animation: bundle-logo-shine 4.5s ease-in-out infinite;
+}
+
+/* Little twinkling sparks around the logo */
 .bundle-spark {
   position: absolute;
-  z-index: 0;
-  font-size: 0.6rem;
-  color: rgba(176, 104, 90, 0.6);
+  z-index: 3;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--color-accent);
   pointer-events: none;
+  text-shadow: 0 0 8px rgba(176, 104, 90, 0.8);
+  animation: bundle-spark-twinkle 2.6s ease-in-out infinite;
 }
 
 .bundle-spark-1 {
-  top: -6px;
-  right: 4px;
-  animation: bundle-spark-twinkle 3s ease-in-out infinite alternate;
+  top: -4px;
+  right: 6px;
 }
 
 .bundle-spark-2 {
-  bottom: -6px;
-  left: 4px;
-  animation: bundle-spark-twinkle 4s ease-in-out infinite alternate-reverse;
+  bottom: 2px;
+  left: -6px;
+  font-size: 10px;
+  animation-delay: 0.9s;
 }
 
 .bundle-spark-3 {
-  top: 20px;
-  left: -6px;
-  animation: bundle-spark-twinkle 5s ease-in-out infinite alternate;
+  top: 14px;
+  left: -10px;
+  font-size: 8px;
+  animation-delay: 1.7s;
 }
 
 @keyframes bundle-halo-spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes bundle-halo-breathe {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.15); }
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
 }
 
 @keyframes bundle-ring-spin {
-  to { transform: rotate(-360deg); }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes bundle-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes bundle-logo-shine {
+  0%,
+  55% {
+    background-position: 160% 0;
+  }
+  85%,
+  100% {
+    background-position: -60% 0;
+  }
 }
 
 @keyframes bundle-spark-twinkle {
-  0% { opacity: 0.4; transform: scale(0.8); }
-  100% { opacity: 1; transform: scale(1.2); }
-}
-
-
-
-/* ---------------------------------------------------------------- responsive */
-
-@media (max-width: 1080px) {
-  .bundle-stage {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "display"
-      "gallery"
-      "progress"
-      "info";
-    grid-template-rows: auto 1fr auto auto;
-    gap: 0.8rem;
-    padding: 1.25rem;
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6) rotate(0deg);
   }
-
-  .bundle-gallery {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    max-height: none;
-    padding: 0;
-    gap: 0.25rem;
-  }
-
-  .bundle-thumb {
-    flex: 0 0 110px;
-    height: 110px;
-  }
-
-  .bundle-progress {
-    min-height: max(120px, 5vh);
-    width: 4px;
-  }
-
-  .bundle-display {
-    order: -1;
-  }
-
-  .bundle-info {
-    flex-direction: row;
-    align-items: center;
-    gap: 1.5rem;
-    padding-right: 0;
-  }
-
-  .bundle-info-name {
-    font-size: 1.6rem;
-  }
-
-  .bundle-info-rule {
-    width: 32px;
-    height: 3px;
-  }
-
-  .bundle-about {
-    padding: 1.5rem 1.5rem 0;
-  }
-}
-
-@media (max-width: 680px) {
-  .bundle-page {
-    gap: 1.5rem;
-    padding: 1.25rem 1rem 2.5rem;
-  }
-
-  .bundle-topbar {
-    gap: 0.8rem;
-  }
-
-  .bundle-back {
-    padding: 0.4rem 0.8rem 0.4rem 0.7rem;
-    font-size: 0.75rem;
-  }
-
-  .bundle-logo {
-    width: 68px;
-    height: 68px;
-  }
-
-  .bundle-stage {
-    grid-template-columns: 8px minmax(0, 1fr);
-    grid-template-areas:
-      "gallery display"
-      "progress display"
-      "info display";
-    gap: 0.6rem;
-    padding: 1rem 0.75rem 2rem;
-  }
-
-  .bundle-gallery {
-    flex-direction: row;
-    max-height: none;
-    padding-right: 0;
-    gap: 0.2rem;
-  }
-
-  .bundle-thumb {
-    flex: 0 0 84px;
-    height: 84px;
-  }
-
-  .bundle-progress {
-    min-height: 240px;
-    width: 100%;
-    order: -1;
-  }
-
-  .bundle-display {
-    order: -1;
-  }
-
-  .bundle-display-frame {
-    height: clamp(300px, 52vh, 460px);
-    border-radius: 22px;
-    touch-action: pan-y;
-user-select: none;
--webkit-user-select: none;
-  }
-
-  .bundle-display-arrow {
-    width: 38px;
-    height: 38px;
-  }
-
-  .bundle-display-arrow-left { left: 8px; }
-  .bundle-display-arrow-right { right: 8px; }
-
-  .bundle-info {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 0.5rem;
-    padding-right: 0;
-    max-width: none;
-  }
-
-  .bundle-info-name {
-    font-size: 1.5rem;
-  }
-
-  .bundle-info-note {
-    font-size: 0.82rem;
-  }
-
-  .bundle-about {
-    padding: 1.25rem 1.25rem 0;
-  }
-
-  .bundle-about-lead {
-    font-size: 1.3rem;
-  }
-
-  .bundle-section {
-    padding-bottom: 1.5rem;
-  }
-
-  .bundle-items-grid {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 0.8rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bundle-logo-halo,
-  .bundle-logo-ring,
-  .bundle-logo-img,
-  .bundle-spark,
-  .bundle-display-img,
-  .bundle-display-sheen,
-  .bundle-thumb-pulse,
-  .bundle-info-name {
-    animation: none;
-    transition: none;
-  }
-
-  .bundle-display-img {
+  50% {
     opacity: 1;
-    transform: none;
-  }
-
-  .bundle-progress-fill {
-    animation: none;
-    transform: scaleY(1);
+    transform: scale(1.15) rotate(20deg);
   }
 }
 
-
-/* Soft status panel for errors */
-.bundle-status-panel {
-  width: 100%;
-  max-width: 1100px;
-  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 3vw, 2.4rem);
-  box-sizing: border-box;
-  text-align: center;
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  box-shadow: var(--shadow-soft);
-}
-
-.bundle-status-title {
-  margin: 0 0 0.5rem;
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  font-weight: 500;
-  color: var(--color-text);
-}
-
-.bundle-status-text {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1.02rem;
-  line-height: 1.7;
-  color: var(--color-text-secondary);
-}
-
-/* Status messages */
-.bundle-status {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--color-text-secondary);
-  text-align: center;
-}
-
-.bundle-status-error {
-  color: var(--color-danger);
-}
-
-/* ---------------------------------------------------------------- stage grid */
+/* ------------------------------------------------------------------ stage */
+/* [ gallery rail ] [ vertical progress ] [ big display ] [ name column ] */
 
 .bundle-stage {
-  position: relative;
-  width: 100%;
-  max-width: 1100px;
   display: grid;
-  grid-template-columns: 124px 10px minmax(0, 1fr);
-  grid-template-areas:
-    "gallery progress display";
-  gap: 0.7rem;
+  grid-template-columns: 132px 10px minmax(0, 1fr) clamp(200px, 22vw, 260px);
+  grid-template-areas: "gallery progress display name";
+  align-items: stretch;
+  gap: clamp(1rem, 2vw, 1.75rem);
   width: 100%;
   max-width: 1100px;
-  padding: clamp(1.5rem, 3vw, 2.4rem);
-  box-sizing: border-box;
-  background-color: rgba(255, 255, 255, 0.88);
-  border: 1px solid var(--color-border);
-  border-radius: 24px;
-  box-shadow: var(--shadow-soft);
 }
 
-/* Vertical gallery rail on the left */
+/* Vertical gallery rail — scrolls when the views exceed the stage height */
 .bundle-gallery {
   grid-area: gallery;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  height: clamp(360px, 56vh, 620px);
   padding-right: 0.25rem;
   overflow-y: auto;
-  max-height: 520px;
+  overflow-x: hidden;
 }
 
 .bundle-thumb {
   position: relative;
+  flex: 0 0 auto;
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 8px;
+  aspect-ratio: 4 / 5;
+  padding: 0;
   overflow: hidden;
+  background-color: var(--color-surface);
   border: 2px solid transparent;
+  border-radius: 14px;
   cursor: pointer;
-  background: #ffffff;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: var(--shadow-soft);
+  opacity: 0.68;
+  transition: opacity var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-out-soft),
+    border-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease;
 }
 
 .bundle-thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  background-color: var(--color-background);
 }
 
 .bundle-thumb:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-border-strong);
+  opacity: 1;
+  transform: translateX(5px);
 }
 
+.bundle-thumb:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Current view: full opacity, plum ring, lifted off the rail */
 .bundle-thumb-active {
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-soft);
+  opacity: 1;
+  border-color: var(--color-secondary);
+  transform: translateX(6px);
+  box-shadow: 0 0 0 3px rgba(107, 45, 126, 0.16), var(--shadow-plum);
 }
 
+.bundle-thumb-active:hover {
+  transform: translateX(6px);
+}
+
+/* Soft pulse washing over the active thumbnail */
 .bundle-thumb-pulse {
   position: absolute;
   inset: 0;
-  border-radius: 8px;
-  border: 2px solid var(--color-primary);
-  animation: bundle-thumb-pulse 2s ease-in-out infinite;
   pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    rgba(107, 45, 126, 0.35) 0%,
+    rgba(176, 104, 90, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: bundle-thumb-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes bundle-thumb-pulse {
-  0%, 100% { opacity: 0.6; }
-  50% { opacity: 1; }
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
 }
 
-/* Vertical countdown bar */
+/* Vertical countdown bar between the rail and the display */
 .bundle-progress {
   grid-area: progress;
   position: relative;
-  width: 8px;
-  min-height: 520px;
-  background: rgba(0, 0, 0, 0.06);
-  border-radius: 999px;
+  align-self: stretch;
+  width: 100%;
+  min-height: clamp(360px, 56vh, 620px);
   overflow: hidden;
+  background-color: var(--color-border);
+  border-radius: 999px;
 }
 
 .bundle-progress-fill {
   position: absolute;
   inset: 0;
-  width: 100%;
   transform-origin: top center;
   transform: scaleY(0);
-  background: linear-gradient(to bottom, var(--color-primary), var(--color-secondary));
-  animation: bundle-progress-fill linear forwards;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary) 0%,
+    var(--color-secondary) 55%,
+    var(--color-accent) 100%
+  );
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(107, 45, 126, 0.55);
+  animation-name: bundle-progress-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  will-change: transform;
+}
+
+.bundle-progress-fill-paused {
+  animation-play-state: paused;
 }
 
 @keyframes bundle-progress-fill {
-  to { transform: scaleY(1); }
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
 }
 
-/* Big display stage */
+/* ---------------------------------------------------------- display stage */
+
 .bundle-display {
   grid-area: display;
-  position: relative;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  min-width: 0;
 }
 
 .bundle-display-frame {
-  position: relative;
+   position: relative;
   width: 100%;
-  height: clamp(400px, 60vh, 560px);
-  border-radius: 24px;
+  aspect-ratio: 1 / 1;
+  height: auto;
   overflow: hidden;
-  background-color: #ffffff;
-  box-shadow: var(--shadow-soft);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow-raised);
+  isolation: isolate;
 }
 
-
+/* The current view zooms + fades in on every switch (remounted via key) */
 .bundle-display-img {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  background-color: var(--color-background);
+  animation: bundle-display-in 0.75s var(--ease-out-soft) both;
 }
 
-.bundle-empty-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  padding: 1.5rem;
-  box-sizing: border-box;
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--color-text-secondary);
-  text-align: center;
+@keyframes bundle-display-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
+/* Slow magical sheen drifting over the frame */
 .bundle-display-sheen {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
-  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 68%
+  );
+  background-size: 280% 100%;
+  background-position: 170% 0;
+  animation: bundle-display-sheen 7s ease-in-out infinite;
 }
 
+@keyframes bundle-display-sheen {
+  0%,
+  60% {
+    background-position: 170% 0;
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    background-position: -70% 0;
+    opacity: 0;
+  }
+}
+
+/* Prev / next controls — same white plate + plum border as the home show */
 .bundle-display-arrow {
   position: absolute;
   top: 50%;
+  z-index: 2;
   transform: translateY(-50%);
-  width: 48px;
-  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   box-sizing: border-box;
-  background-color: var(--color-surface);
+  background-color: rgba(255, 255, 255, 0.92);
   border: 2px solid var(--color-primary);
   border-radius: 50%;
   color: var(--color-text);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease,
     background-color 0.2s ease, color 0.2s ease;
-  z-index: 2;
 }
 
 .bundle-display-arrow:hover {
@@ -588,34 +484,48 @@ user-select: none;
   outline-offset: 2px;
 }
 
-.bundle-display-arrow-left { left: 8px; }
-.bundle-display-arrow-right { right: 8px; }
-
-/* Current / total counter on the big picture */
-.bundle-display-counter {
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.8);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.2rem 0.7rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  pointer-events: none;
+.bundle-display-arrow-left {
+  left: 14px;
 }
 
+.bundle-display-arrow-right {
+  right: 14px;
+}
 
-/* Bundle name column — sits to the right of the display image */
+/* 01 / 05 counter pill */
+.bundle-display-counter {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  padding: 0.3rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.bundle-display-counter-sep {
+  color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------- name column */
+
 .bundle-info {
-  grid-area: display;
+  grid-area: name;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 0.35rem;
-  max-width: 520px;
-  padding-right: 1.5rem;
+  gap: 0.9rem;
+  align-self: center;
+  min-width: 0;
 }
 
 .bundle-info-eyebrow {
@@ -627,33 +537,693 @@ user-select: none;
   color: var(--color-accent);
 }
 
+/* Slowly flowing gradient keeps the serif name feeling alive */
 .bundle-info-name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--color-text);
-  text-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--color-primary);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .bundle-info-name {
+    background-image: linear-gradient(
+      115deg,
+      var(--color-primary) 0%,
+      var(--color-secondary) 32%,
+      var(--color-accent) 58%,
+      var(--color-primary) 100%
+    );
+    background-size: 240% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: bundle-name-flow 9s linear infinite;
+  }
+}
+
+@keyframes bundle-name-flow {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 240% 50%;
+  }
 }
 
 .bundle-info-rule {
-  width: 48px;
+  width: 64px;
   height: 3px;
   border-radius: 999px;
-  background: linear-gradient(to right, var(--color-primary), var(--color-secondary));
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
 }
 
 .bundle-info-note {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--color-text-secondary);
 }
 
 .bundle-info-index {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------------------------- description */
+
+.bundle-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bundle-about-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.bundle-about-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
   font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.bundle-about-text {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------- responsive */
+
+/* Name column drops below the stage */
+@media (max-width: 1080px) {
+  .bundle-stage {
+    grid-template-columns: 124px 10px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery progress display"
+      "name name name";
+  }
+
+  .bundle-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bundle-info-rule {
+    display: none;
+  }
+
+  .bundle-info-name {
+    flex: 1 1 100%;
+  }
+}
+
+/* Gallery becomes a horizontal strip above the stage */
+@media (max-width: 680px) {
+  .bundle-page, .home-page {
+    gap: 1.75rem;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .bundle-stage {
+    grid-template-columns: 8px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery gallery"
+      "progress display"
+      "name name";
+    gap: 0.9rem;
+  }
+
+  .bundle-gallery {
+    flex-direction: row;
+    height: auto;
+    max-height: none;
+    padding-right: 0;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .bundle-thumb {
+    flex: 0 0 84px;
+    aspect-ratio: 1;
+  }
+
+  .bundle-thumb:hover,
+  .bundle-thumb-active,
+  .bundle-thumb-active:hover {
+    transform: translateY(-4px);
+  }
+
+  .bundle-progress {
+    min-height: 240px;
+  }
+
+  .bundle-display-frame {
+    height: clamp(300px, 52vh, 460px);
+    border-radius: 22px;
+  }
+
+  .bundle-display-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .bundle-display-arrow-left {
+    left: 8px;
+  }
+
+  .bundle-display-arrow-right {
+    right: 8px;
+  }
+
+  .bundle-logo {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+/* -------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .bundle-logo-halo,
+  .bundle-logo-ring,
+  .bundle-logo-img,
+  .bundle-logo-shine,
+  .bundle-spark,
+  .bundle-display-img,
+  .bundle-display-sheen,
+  .bundle-thumb-pulse,
+  .bundle-info-name {
+    animation: none;
+  }
+
+  .bundle-display-img {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Keep the countdown visible but static, like the home show's dots */
+  .bundle-progress-fill {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .bundle-back,
+  .bundle-thumb,
+  .bundle-display-arrow {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------- bundle content */
+
+/* Description panel */
+.bundle-about {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 1100px;
+  padding: clamp(1.5rem, 3vw, 2.4rem);
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bundle-about-eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.bundle-about-lead {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-text);
+}
+
+.bundle-about-text {
+  margin: 0;
+  max-width: 75ch;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--color-text-secondary);
+}
+
+/* Buy-separately section */
+.bundle-section {
+  width: 100%;
+  max-width: 1100px;
+  padding-bottom: 2rem;
+}
+
+.bundle-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Loading and error states */
+.bundle-status-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 720px;
+  padding: 3rem 2rem;
+  box-sizing: border-box;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.88);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.bundle-status-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.bundle-status-text {
+  margin: 0;
+  max-width: 55ch;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+/* ------------------------------------------------------------- responsive */
+
+@media (max-width: 1080px) {
+  .bundle-stage {
+    grid-template-columns: 124px 10px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery progress display"
+      "info info info";
+  }
+
+  .bundle-info {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.75rem 1.25rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .bundle-info-rule {
+    display: none;
+  }
+
+  .bundle-info-name {
+    flex: 1 1 100%;
+  }
+}
+
+@media (max-width: 680px) {
+  .bundle-page,
+  .home-page {
+    gap: 1.75rem;
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .bundle-topbar {
+    gap: 1rem;
+  }
+
+  .bundle-stage {
+    grid-template-columns: 8px minmax(0, 1fr);
+    grid-template-areas:
+      "gallery gallery"
+      "progress display"
+      "info info";
+    gap: 0.9rem;
+  }
+
+  .bundle-gallery {
+    flex-direction: row;
+    height: auto;
+    max-height: none;
+    padding-right: 0;
+    padding-bottom: 0.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .bundle-thumb {
+    flex: 0 0 84px;
+    width: 84px;
+    aspect-ratio: 1;
+  }
+
+  .bundle-thumb:hover,
+  .bundle-thumb-active,
+  .bundle-thumb-active:hover {
+    transform: translateY(-4px);
+  }
+
+  .bundle-progress {
+    display: block;
+    min-height: 240px;
+  }
+
+  .bundle-display-frame {
+    height: clamp(300px, 52vh, 460px);
+    aspect-ratio: auto;
+    border-radius: 22px;
+  }
+
+  .bundle-display-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .bundle-display-arrow-left {
+    left: 8px;
+  }
+
+  .bundle-display-arrow-right {
+    right: 8px;
+  }
+
+  .bundle-logo {
+    width: 68px;
+    height: 68px;
+  }
+
+  .bundle-about {
+    padding: 1.25rem;
+  }
+
+  .bundle-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+/* -------------------------------------------------------- reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .bundle-logo-halo,
+  .bundle-logo-ring,
+  .bundle-logo-img,
+  .bundle-logo-shine,
+  .bundle-spark,
+  .bundle-display-img,
+  .bundle-display-sheen,
+  .bundle-thumb-pulse,
+  .bundle-info-name {
+    animation: none;
+  }
+
+  .bundle-display-img {
+    opacity: 1;
+    transform: none;
+  }
+
+  .bundle-progress-fill {
+    animation: none;
+    transform: scaleY(1);
+  }
+
+  .bundle-back,
+  .bundle-thumb,
+  .bundle-display-arrow {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------- phone layout fixes */
+/* Keep the gallery and image full-width on phones. The desktop vertical
+   progress rail is hidden to avoid squeezing the main image. */
+@media (max-width: 680px) {
+  .bundle-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 1rem 0.75rem 2rem;
+    gap: 1.25rem;
+    overflow-x: hidden;
+  }
+
+  .bundle-topbar {
+    width: 100%;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .bundle-back {
+    padding: 0.45rem 0.7rem;
+    gap: 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .bundle-logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .bundle-logo-halo { inset: -5px; }
+  .bundle-logo-ring { inset: -3px; }
+
+  .bundle-stage {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "display"
+      "gallery"
+      "info";
+    gap: 0.85rem;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border-radius: 18px;
+  }
+
+  .bundle-display {
+    width: 100%;
+    min-width: 0;
+    grid-area: display;
+  }
+
+  .bundle-display-frame {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+  }
+
+  .bundle-display-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bundle-display-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .bundle-display-arrow-left { left: 6px; }
+  .bundle-display-arrow-right { right: 6px; }
+
+  .bundle-display-counter {
+    right: 8px;
+    bottom: 8px;
+    padding: 0.2rem 0.55rem;
+    font-size: 0.68rem;
+  }
+
+  .bundle-gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    gap: 0.5rem;
+    padding: 0.2rem 0 0.5rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .bundle-thumb {
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    aspect-ratio: 1 / 1;
+    border-radius: 9px;
+  }
+
+  .bundle-thumb:hover,
+  .bundle-thumb-active,
+  .bundle-thumb-active:hover {
+    transform: translateY(-3px);
+  }
+
+  .bundle-progress {
+    display: none;
+  }
+
+  .bundle-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    gap: 0.45rem;
+    padding: 0.75rem 0.1rem 0.25rem;
+    border-top: 1px solid var(--color-border);
+    box-sizing: border-box;
+  }
+
+  .bundle-info-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+  }
+
+  .bundle-info-name {
+    flex: none;
+    width: 100%;
+    font-size: clamp(1.35rem, 6vw, 1.65rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .bundle-info-rule {
+    display: block;
+    width: 32px;
+    height: 2px;
+  }
+
+  .bundle-info-note {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .bundle-info-index {
+    font-size: 0.75rem;
+  }
+
+  .bundle-about {
+    padding: 1rem;
+    border-radius: 16px;
+  }
+
+  .bundle-about-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+  }
+
+  .bundle-about-lead {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  .bundle-about-text {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+  }
+
+  .bundle-section {
+    padding-bottom: 1rem;
+  }
+
+  .bundle-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .bundle-status-panel {
+    padding: 2rem 1rem;
+    border-radius: 16px;
+  }
+
+  .bundle-status-title { font-size: 1.3rem; }
+  .bundle-status-text { font-size: 0.9rem; }
+}
+
+@media (max-width: 380px) {
+  .bundle-page {
+    padding-right: 0.55rem;
+    padding-left: 0.55rem;
+  }
+
+  .bundle-stage {
+    padding: 0.55rem;
+    gap: 0.7rem;
+  }
+
+  .bundle-back {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.62rem;
+  }
+
+  .bundle-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .bundle-thumb {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+
+  .bundle-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
 }

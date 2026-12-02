@@ -1,4 +1,5 @@
 const adminService = require("../services/adminService");
+const orderService = require("../services/orderService");
 const jwt = require("jsonwebtoken");
 exports.createAdmin = async (req, res) => {
     try {
@@ -78,4 +79,58 @@ exports.getMe = (req, res) => {
         authenticated: true,
         user: req.user
     });
+};
+
+
+// ORDER MANAGEMENT
+exports.getOrders = async (req, res) => {
+    try {
+        const orders = await orderService.getAllOrders();
+        return res.status(200).json({ orders });
+    } catch (err) {
+        console.error("Admin get orders error:", err);
+        return res.status(500).json({ message: "Unable to retrieve orders." });
+    }
+};
+
+exports.getOrderDetails = async (req, res) => {
+    const orderId = Number(req.params.id);
+    if (!Number.isSafeInteger(orderId) || orderId <= 0) {
+        return res.status(400).json({ message: "Invalid order ID." });
+    }
+
+    try {
+        const order = await orderService.getAdminOrder(orderId);
+        if (!order) return res.status(404).json({ message: "Order not found." });
+        return res.status(200).json({ order });
+    } catch (err) {
+        console.error("Admin get order details error:", err);
+        return res.status(500).json({ message: "Unable to retrieve order details." });
+    }
+};
+
+exports.updateOrderStatus = async (req, res) => {
+    const orderId = Number(req.params.id);
+    const { status } = req.body;
+
+    if (!Number.isSafeInteger(orderId) || orderId <= 0) {
+        return res.status(400).json({ message: "Invalid order ID." });
+    }
+
+    try {
+        const order = await orderService.updateOrderStatus(orderId, status);
+        return res.status(200).json({
+            message: "Order status updated successfully.",
+            order
+        });
+    } catch (err) {
+        if (err.message === "INVALID_ORDER_STATUS") {
+            return res.status(400).json({ message: "Invalid order status." });
+        }
+        if (err.message === "ORDER_NOT_FOUND") {
+            return res.status(404).json({ message: "Order not found." });
+        }
+        console.error("Admin update order status error:", err);
+        return res.status(500).json({ message: "Unable to update order status." });
+    }
 };

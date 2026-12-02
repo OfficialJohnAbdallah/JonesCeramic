@@ -2,20 +2,22 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api";
 import "./Categories.css";
+import { useConfirmation } from "../../components/ConfirmationProvider";
 
 export default function Categories() {
+  const { confirm, notify } = useConfirmation();
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const handleDeleteCategory = async (catId) => {
-    if (!window.confirm("Are you sure you want to delete this category?")) return;
+    if (!(await confirm("Are you sure you want to delete this category?", "Delete category"))) return;
     try {
       await api.delete(`category/${catId}`);
       setCategories((prev) => prev.filter((cat) => cat.id !== catId));
     } catch (err) {
-      alert("Failed to delete category.");
+      notify("Failed to delete category.", "Delete failed");
       console.error(err);
     }
   };
@@ -78,13 +80,13 @@ export default function Categories() {
                       className="btn btn--outline btn--sm"
                       onClick={() => handleDeleteCategory(cat.id)}
                     >
-                      🗑️ Delete
+                      Delete
                     </button>
                     <button
                       className="btn btn--outline btn--sm"
                       onClick={() => navigate(`/categories/edit/${cat.id}`)}
                     >
-                      ✏️ Edit
+                      Edit
                     </button>
                   </td>
                 </tr>

@@ -1,154 +1,390 @@
-/* ==========================================================================
-   Dashboard
-   Shared pieces (.page/.dashboard container, header, .btn, loaders) are in
-   App.css. Only dashboard-specific styling lives here.
-   ========================================================================== */
+/* Admin base utilities */
+.page {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+.page__header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.page__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.page__subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.btn--primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+.btn--primary:hover {
+  background: #1e40af;
+}
+.btn--outline {
+  background: #ffffff;
+  color: #1d4ed8;
+  border-color: #1d4ed8;
+}
+.btn--outline:hover {
+  background: #eff6ff;
+}
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.alert--error {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+.alert--success {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 11px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 700;
+}
 
+/* Dashboard */
+.dashboard {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.dashboard__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.dashboard__title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #0f172a;
+}
+.dashboard__subtitle {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
 .dashboard__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 16px;
   margin-bottom: 32px;
 }
-
 .dashboard__card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-
 .dashboard__card:hover {
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
-
 .dashboard__card-body {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
 }
-
 .dashboard__card-icon {
+  font-size: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: var(--brand-tint);
-  font-size: 20px;
-  line-height: 1;
+  background: rgba(59, 130, 246, 0.12);
 }
-
-/* The JS gives every card a different rainbow colour inline. A restrained,
-   meaningful set reads far more professionally, so it is overridden here:
-   cobalt = items, green = healthy, amber = needs attention, slate = reference. */
-.dashboard__card:nth-child(1) .dashboard__card-icon {
-  color: #2748c9 !important;
-  background: #edf1fd;
+.dashboard__card-info .dashboard__card-value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 4px;
 }
-.dashboard__card:nth-child(2) .dashboard__card-icon {
-  color: #12714a !important;
-  background: #e8f6ef;
-}
-.dashboard__card:nth-child(3) .dashboard__card-icon {
-  color: #a15c07 !important;
-  background: #fef3e0;
-}
-.dashboard__card:nth-child(n + 4) .dashboard__card-icon {
-  color: #46526b !important;
-  background: #eef1f6;
-}
-
-.dashboard__card-value {
-  margin: 0 0 2px;
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: var(--text);
-}
-
-.dashboard__card-label {
+.dashboard__card-info .dashboard__card-label {
   margin: 0;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
 }
-
-/* "View →" link, top-right of the card.
-   WORKAROUND: Dashboard.js writes `View \u2192` as JSX text, which React
-   prints literally. The text is hidden and the label is redrawn here.
-   Once the JS uses a real "→" (or {"\u2192"}) this still renders correctly. */
 .dashboard__card-link {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  font-size: 0;
-  line-height: 1;
+  margin-left: 10px;
+  color: #3b82f6;
+  font-weight: 700;
+  font-size: 13px;
   text-decoration: none;
 }
-
-.dashboard__card-link::after {
-  content: "View \2192";
-  color: var(--brand);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.dashboard__card-link:hover::after {
-  color: var(--brand-hover);
+.dashboard__card-link:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
-
-/* Quick actions */
-.dashboard__quick {
-  padding: 22px 24px 24px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
 .dashboard__section-title {
-  margin: 0 0 14px;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 16px;
 }
-
 .dashboard__actions {
   display: flex;
-  flex-wrap: wrap;
   gap: 12px;
 }
-
-/* WORKAROUND (same cause as above): these two buttons print raw \u escapes.
-   Text hidden, labels redrawn with real characters, which the icon font then
-   turns into icons. */
-.dashboard__actions .btn {
-  font-size: 0;
+.dashboard__loader,
+.dashboard__error {
+  padding: 40px;
+  text-align: center;
+  color: #64748b;
+}
+.dashboard__error {
+  color: #dc2626;
 }
 
-.dashboard__actions .btn::before {
-  font-size: 14px;
+/* Backup management — Jones Ceramic admin */
+.backup-manager {
+  margin-top: 34px;
+  padding: 25px;
+  border: 1px solid #e5dce5;
+  border-radius: 4px;
+  background: #fffdf9;
+  box-shadow: 0 8px 28px rgba(44, 16, 51, 0.035);
 }
-
-.dashboard__actions .btn--primary::before {
-  content: "\2795  Add New Item";
+.backup-manager__heading,
+.backup-list-heading,
+.backup-row,
+.backup-create__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
+.backup-manager__eyebrow {
+  margin: 0 0 7px;
+  color: #947c96;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.backup-manager__heading h2,
+.backup-list-heading h3 {
+  margin: 0;
+  color: #2c1033;
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+}
+.backup-manager__heading h2 { font-size: 27px; }
+.backup-manager__description,
+.backup-list-heading p {
+  margin: 6px 0 0;
+  color: #817781;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.backup-manager__count {
+  flex: 0 0 auto;
+  padding: 7px 11px;
+  border: 1px solid #e5dce5;
+  border-radius: 3px;
+  color: #4a2850;
+  background: #f5f0f5;
+  font-size: 11px;
+  font-weight: 700;
+}
+.backup-create {
+  margin: 23px 0 25px;
+  padding: 18px;
+  border: 1px solid #eee7df;
+  background: #faf7f1;
+}
+.backup-create label {
+  display: block;
+  margin-bottom: 8px;
+  color: #4a3b4d;
+  font-size: 12px;
+  font-weight: 700;
+}
+.backup-create__controls input {
+  min-width: 0;
+  min-height: 42px;
+  flex: 1;
+  padding: 0 12px;
+  border: 1px solid #ddd4ca;
+  border-radius: 3px;
+  color: #332b34;
+  background: #fffdf9;
+  font: inherit;
+  font-size: 13px;
+}
+.backup-create__controls .btn { min-height: 42px; white-space: nowrap; }
+.backup-create__hint {
+  margin: 7px 0 0;
+  color: #8b8189;
+  font-size: 10px;
+}
+.backup-manager__message {
+  margin: 0 0 18px;
+  padding: 11px 13px;
+  border: 1px solid;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.backup-manager__message--error {
+  border-color: #e6caca;
+  color: #8b3434;
+  background: #fbf1ef;
+}
+.backup-list-heading {
+  padding-bottom: 13px;
+  border-bottom: 1px solid #eee7df;
+}
+.backup-list-heading h3 { font-size: 20px; }
+.backup-refresh {
+  min-height: 35px;
+  padding: 0 12px;
+  border: 1px solid #d8cbd9;
+  border-radius: 3px;
+  color: #4a2850;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.backup-refresh:hover:not(:disabled) { background: #f3edf3; }
+.backup-refresh:disabled,
+.backup-action:disabled,
+.backup-create button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+.backup-list { display: flex; flex-direction: column; }
+.backup-row {
+  min-width: 0;
+  padding: 16px 2px;
+  border-bottom: 1px solid #f0ebe5;
+}
+.backup-row:last-child { border-bottom: 0; }
+.backup-row__details {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+.backup-row__file-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid #e5dce5;
+  border-radius: 50%;
+  color: #4a2850;
+  background: #f5f0f5;
+  font-size: 11px;
+  font-weight: 800;
+}
+.backup-row__text { min-width: 0; }
+.backup-row__text h4 {
+  overflow-wrap: anywhere;
+  margin: 0 0 5px;
+  color: #35283a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.backup-row__text time {
+  color: #8b8189;
+  font-size: 11px;
+}
+.backup-row__actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.backup-action {
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid;
+  border-radius: 3px;
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .15s ease, opacity .15s ease;
+}
+.backup-action--restore { border-color: #cfc0d2; color: #4a2850; }
+.backup-action--restore:hover:not(:disabled) { background: #f3edf3; }
+.backup-action--delete { border-color: #e4c9c5; color: #984b45; }
+.backup-action--delete:hover:not(:disabled) { background: #fbefed; }
+.backup-empty {
+  display: flex;
+  min-height: 105px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #887e87;
+  text-align: center;
+  font-size: 12px;
+}
+.backup-empty strong { color: #4a3b4d; font-size: 13px; }
 
-.dashboard__actions .btn--outline::before {
-  content: "\1F5D1  Soft-Deleted Items";
+@media (max-width: 600px) {
+  .backup-manager { margin-top: 25px; padding: 16px 13px; }
+  .backup-manager__heading { align-items: flex-start; }
+  .backup-manager__heading h2 { font-size: 23px; }
+  .backup-manager__description { max-width: 250px; }
+  .backup-create { padding: 13px; }
+  .backup-create__controls { align-items: stretch; flex-direction: column; }
+  .backup-create__controls .btn { width: 100%; }
+  .backup-row { align-items: flex-start; flex-direction: column; }
+  .backup-row__details { width: 100%; }
+  .backup-row__actions { width: 100%; }
+  .backup-action { flex: 1; }
+  .backup-list-heading { align-items: flex-end; }
 }

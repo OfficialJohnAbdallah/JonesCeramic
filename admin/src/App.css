@@ -1,779 +1,132 @@
-/* ==========================================================================
-   App shell + shared components
-   Every component that more than one page uses lives HERE, once.
-   (Previously the same .btn / .form__* / .alert / table rules were
-   copy-pasted into ten page stylesheets and silently overrode each other.)
-   ========================================================================== */
-
-/* --------------------------------------------------------------------------
-   Shell
-   -------------------------------------------------------------------------- */
 .admin-app {
   display: flex;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
+  color: var(--jc-ink);
+  background: var(--jc-cream);
 }
-
-.admin-app__main {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-}
-
 .admin-app__body {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-  margin-left: var(--sidebar-w);
-}
-
-/* Page container. width:100% matters: inside a column flexbox, `margin: auto`
-   would otherwise shrink-wrap the page to its content. */
-.page,
-.dashboard {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 36px 40px 56px;
-}
-
-/* Form pages read better narrower, so the header's right-hand button sits
-   above the form edge rather than floating far away. */
-.page:has(form):not(:has(.create-category__grid)) {
-  max-width: 880px;
-}
-
-/* --------------------------------------------------------------------------
-   Page header
-   -------------------------------------------------------------------------- */
-.page__header,
-.dashboard__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 28px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.page__header > div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-
-.dashboard__header {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
-}
-
-.page__title,
-.dashboard__title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.015em;
-  color: var(--text);
-}
-
-.page__subtitle,
-.dashboard__subtitle {
-  margin: 0;
-  max-width: 62ch;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-/* --------------------------------------------------------------------------
-   Buttons
-   -------------------------------------------------------------------------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 16px;
-  border: 1px solid transparent;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s,
-    box-shadow 0.15s;
-}
-
-.btn--primary {
-  background: var(--brand);
-  color: #fff;
-  box-shadow: 0 1px 2px rgba(23, 40, 110, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.btn--primary:hover:not(:disabled) {
-  background: var(--brand-hover);
-}
-
-.btn--outline {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn--outline:hover:not(:disabled) {
-  background: var(--surface-alt);
-  border-color: #b6bdcb;
-}
-
-.btn--danger {
-  background: var(--surface);
-  color: var(--danger);
-  border-color: var(--danger-line);
-  box-shadow: var(--shadow-sm);
-}
-
-.btn--danger:hover:not(:disabled) {
-  background: var(--danger-tint);
-  border-color: #eda9a2;
-}
-
-.btn--sm {
-  height: 32px;
-  padding: 0 12px;
-  border-radius: 7px;
-  font-size: 13px;
-}
-
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  box-shadow: none;
-}
-
-.btn--danger:disabled {
-  background: var(--surface-alt);
-  color: var(--text-subtle);
-  border-color: var(--line);
-  opacity: 1;
-}
-
-/* A header-level destructive action should not be shrunk to table-row size. */
-.page__header > .btn--sm {
-  height: 38px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-
-/* --------------------------------------------------------------------------
-   Alerts, badges, inline code
-   -------------------------------------------------------------------------- */
-.alert {
-  margin-bottom: 20px;
-  padding: 12px 16px;
-  border: 1px solid transparent;
-  border-left-width: 4px;
-  border-radius: var(--radius);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.45;
-}
-
-.alert--error {
-  background: var(--danger-tint);
-  border-color: var(--danger-line);
-  border-left-color: var(--danger);
-  color: #7a271a;
-}
-
-.alert--success {
-  background: var(--success-tint);
-  border-color: var(--success-line);
-  border-left-color: var(--success);
-  color: #0b5133;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 24px;
-  padding: 0 9px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-/* --------------------------------------------------------------------------
-   Loading / empty / error states
-   -------------------------------------------------------------------------- */
-.page__loader,
-.page__error,
-.dashboard__loader,
-.dashboard__error,
-.admin-app > div:not(.login-page) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-height: 280px;
-  padding: 40px 20px;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-/* "Checking authentication…" is a bare <div> straight under .admin-app. */
-.admin-app > div:not(.login-page) {
   flex: 1;
   min-height: 100vh;
+  margin-left: 264px;
+  padding: 38px clamp(22px, 4vw, 64px) 56px;
+}
+.admin-app__main { flex: 1; width: 100%; min-width: 0; }
+.page, .dashboard { width: 100%; max-width: 1480px; margin: 0 auto; padding: 0; }
+.page__header, .dashboard__header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 24px; margin: 0 0 30px; padding: 0 0 22px;
+  border-bottom: 1px solid var(--jc-line);
+}
+.page__header > div { display: flex; flex-direction: column; gap: 8px; }
+.page__title, .dashboard__title {
+  margin: 0; color: var(--jc-plum); font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 3vw, 43px); font-weight: 500; line-height: 1.08;
+  letter-spacing: -.8px;
+}
+.page__subtitle, .dashboard__subtitle { margin: 0; color: var(--jc-muted); font-size: 13px; line-height: 1.7; }
+.page__header::before, .dashboard__header::before {
+  content: 'JONES CERAMIC  /  ADMINISTRATION'; display: block; position: absolute;
+  transform: translateY(-29px); color: var(--jc-clay); font-size: 9px;
+  font-weight: 700; letter-spacing: 1.8px;
+}
+.page__header, .dashboard__header { position: relative; padding-top: 20px; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 17px; border: 1px solid transparent;
+  border-radius: 4px; text-decoration: none; font-size: 12px; font-weight: 700;
+  letter-spacing: .15px; transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary { color: #fff; background: var(--jc-plum); border-color: var(--jc-plum); }
+.btn--primary:hover { color: #fff; background: var(--jc-plum-soft); border-color: var(--jc-plum-soft); }
+.btn--outline { color: var(--jc-plum); background: transparent; border-color: #d8cbd9; }
+.btn--outline:hover { background: #f1eaf1; border-color: #b9a5bc; }
+.btn--sm { min-height: 33px; padding: 0 11px; font-size: 11px; }
+
+.page__empty, .page__empty-text { color: var(--jc-muted); }
+.page__empty { min-height: 260px; display: grid; place-items: center; border: 1px dashed #d9cfc5; background: rgba(255,253,249,.55); }
+.page__hint { margin-top: 22px; padding: 15px 18px; border: 1px solid var(--jc-line); border-radius: 4px; background: #f1ece5; color: #6e6570; font-size: 12px; line-height: 1.7; }
+.page__hint code { padding: 2px 5px; border-radius: 3px; color: var(--jc-plum); background: #e8dfe9; }
+.page__loader, .page__error, .dashboard__loader, .dashboard__error { padding: 70px 20px; text-align: center; color: var(--jc-muted); }
+.page__error, .dashboard__error { color: var(--jc-danger); }
+
+.items__table-wrap, .ref__table-wrap {
+  overflow-x: auto; border: 1px solid var(--jc-line); border-radius: 5px;
+  background: var(--jc-paper); box-shadow: 0 8px 28px rgba(44,16,51,.035);
+}
+.items__table, .ref__table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.items__table th, .items__table td, .ref__table th, .ref__table td {
+  padding: 15px 17px; text-align: left; vertical-align: middle; border-bottom: 1px solid #f0ebe5;
+}
+.items__table th, .ref__table th {
+  color: #807580; background: #f7f3ed; font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 1.15px; white-space: nowrap;
+}
+.items__table tbody tr:last-child td, .ref__table tbody tr:last-child td { border-bottom: 0; }
+.items__table tbody tr:hover, .ref__table tbody tr:hover { background: #fbf8f3; }
+.items__table-id, .ref__table-id { color: #9a8e99; font-variant-numeric: tabular-nums; }
+.items__table-name, .ref__table-name { color: var(--jc-plum); font-weight: 700; }
+.items__logo, .ref__logo { width: 46px; height: 46px; object-fit: cover; border: 1px solid var(--jc-line); border-radius: 3px; background: #f4efe8; }
+.items__logo--none, .ref__logo--none { display: inline-grid; place-items: center; color: #a79ba5; }
+.badge { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border: 1px solid #e3d9e5; border-radius: 3px; color: var(--jc-plum); background: #f2edf3; font-size: 10px; font-weight: 700; }
+.items__state-select, select, input, textarea {
+  min-height: 40px; padding: 9px 11px; border: 1px solid #ddd4ca; border-radius: 3px;
+  color: var(--jc-ink); background: var(--jc-paper); outline: none;
+}
+.items__state-select { min-height: 33px; padding: 5px 8px; font-size: 11px; }
+input:focus, select:focus, textarea:focus { border-color: #8c6a91; box-shadow: 0 0 0 3px rgba(74,40,80,.09); }
+.items__table-actions { white-space: nowrap; }
+.items__table-actions .btn { margin: 2px 3px; }
+.items__saving { color: var(--jc-muted); font-size: 11px; }
+
+/* Shared form surfaces */
+[class*="__form"], .create-item__form, .create-category__form, .create-bundle__form,
+.edit-item__form, .edit-category__form, .edit-bundle__form, .gallery-editor {
+  color: var(--jc-ink);
+}
+label, .form__label, [class*="__label"] { color: #554b57; font-size: 11px; font-weight: 700; letter-spacing: .25px; }
+input, select, textarea { width: 100%; font-size: 13px; }
+input::placeholder, textarea::placeholder { color: #aaa0a8; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 900px) {
+  .admin-app__body { margin-left: 220px; padding: 30px 22px 42px; }
+}
+@media (max-width: 680px) {
+  .admin-app { display: block; }
+  .admin-app__body { margin-left: 0; padding: 88px 16px 32px; }
+  .page__header, .dashboard__header { align-items: flex-start; flex-direction: column; gap: 16px; margin-bottom: 22px; }
+  .page__header::before, .dashboard__header::before { transform: translateY(-26px); }
+  .items__table th, .items__table td, .ref__table th, .ref__table td { padding: 12px 11px; }
+  .btn { min-height: 40px; }
 }
 
-.page__loader::before,
-.dashboard__loader::before,
-.admin-app > div:not(.login-page)::before {
-  content: "";
-  flex: none;
-  width: 18px;
-  height: 18px;
-  border: 2px solid var(--line-strong);
-  border-top-color: var(--brand);
-  border-radius: 50%;
-  animation: jc-spin 0.8s linear infinite;
+/* Dashboard refinement */
+.dashboard__grid { gap: 16px; }
+.dashboard__card { border: 1px solid var(--jc-line) !important; border-radius: 4px !important; background: var(--jc-paper) !important; box-shadow: 0 8px 28px rgba(44,16,51,.035) !important; }
+.dashboard__card:hover { border-color: #d4c3d5 !important; box-shadow: var(--jc-shadow) !important; }
+.dashboard__card-icon { width: 48px !important; height: 48px !important; border: 1px solid #e5dce5; border-radius: 50% !important; background: #f2edf3 !important; font-family: 'Inter', sans-serif; font-size: 11px !important; font-weight: 700; letter-spacing: .4px; }
+.dashboard__card-info .dashboard__card-value { color: var(--jc-plum) !important; font-family: 'Fraunces', serif; font-size: 32px !important; font-weight: 500 !important; }
+.dashboard__card-info .dashboard__card-label { color: var(--jc-muted) !important; font-size: 9px !important; letter-spacing: 1.1px !important; }
+.dashboard__card-link { color: var(--jc-plum) !important; font-size: 11px !important; }
+.dashboard__section-title { color: var(--jc-plum) !important; font-family: 'Fraunces', serif; font-size: 22px !important; font-weight: 500 !important; }
+.dashboard__quick { margin-top: 34px; padding-top: 25px; border-top: 1px solid var(--jc-line); }
+.dashboard__actions { flex-wrap: wrap; }
+
+/* Consistent styling for the existing create/edit page components */
+.form__input, .form-input, .create-item__input, .create-category__input, .create-bundle__input,
+[class*="__input"], [class*="__textarea"], [class*="__select"] {
+  border-color: #ddd4ca !important; border-radius: 3px !important; background: var(--jc-paper) !important;
 }
-
-.page__error,
-.dashboard__error {
-  color: var(--danger);
-  font-weight: 500;
+.form__input:focus, [class*="__input"]:focus, [class*="__textarea"]:focus, [class*="__select"]:focus {
+  border-color: #8c6a91 !important; box-shadow: 0 0 0 3px rgba(74,40,80,.08) !important;
 }
-
-.page__error::before,
-.dashboard__error::before {
-  display: none;
+[class*="__card"], [class*="__panel"], [class*="__form"] {
+  border-radius: 4px;
 }
-
-.page__empty {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 240px;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.page__empty-text {
-  margin: 0;
-}
-
-/* Tiny spinner for "saving" markers inside table rows. The JS renders either
-   "…" or a literal "\u2026"; font-size:0 hides both and draws a spinner. */
-.items__saving {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--line-strong);
-  border-top-color: var(--brand);
-  border-radius: 50%;
-  font-size: 0;
-  vertical-align: middle;
-  animation: jc-spin 0.8s linear infinite;
-}
-
-/* --------------------------------------------------------------------------
-   Tables  (Items, Categories, Bundles, Soft-deleted)
-   -------------------------------------------------------------------------- */
-.items__table-wrap,
-.ref__table-wrap,
-.sdi__table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.items__table,
-.ref__table,
-.sdi__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
-
-.items__table th,
-.items__table td,
-.ref__table th,
-.ref__table td,
-.sdi__table th,
-.sdi__table td {
-  padding: 13px 16px;
-  text-align: left;
-  vertical-align: middle;
-  border-bottom: 1px solid var(--line);
-}
-
-.items__table th,
-.ref__table th,
-.sdi__table th {
-  background: var(--surface-alt);
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.items__table tbody tr:last-child td,
-.ref__table tbody tr:last-child td,
-.sdi__table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.items__table tbody tr:hover td,
-.ref__table tbody tr:hover td,
-.sdi__table tbody tr:hover td {
-  background: #fafbfd;
-}
-
-.items__table-id,
-.ref__table-id,
-.sdi__table-id {
-  width: 72px;
-  color: var(--text-muted);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
-.items__table-name,
-.ref__table-name,
-.sdi__table-name {
-  color: var(--text);
-  font-weight: 600;
-}
-
-/* Action columns: keep them real table cells (the old display:flex on a <td>
-   broke row borders), right-aligned, buttons spaced evenly. */
-.items__table-actions,
-.sdi__table-actions,
-.ref__table-wrap .ref__table th:last-child,
-.ref__table-wrap .ref__table td:last-child {
-  text-align: right;
-  white-space: nowrap;
-}
-
-.items__table-actions > *,
-.sdi__table-actions > *,
-.ref__table-wrap .ref__table td:last-child > * {
-  vertical-align: middle;
-}
-
-.items__table-actions > * + *,
-.sdi__table-actions > * + *,
-.ref__table-wrap .ref__table td:last-child > * + * {
-  margin-left: 8px;
-}
-
-/* Thumbnails */
-.items__logo,
-.ref__logo {
-  display: block;
-  width: 40px;
-  height: 40px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface-alt);
-  object-fit: cover;
-}
-
-.items__logo--none,
-.ref__logo--none {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-subtle);
-  /* The JS emits either "—" or a literal "\u2014" here; hide the text and
-     draw a clean dash so both look identical. */
-  font-size: 0;
-}
-
-.items__logo--none::before,
-.ref__logo--none::before {
-  content: "\2014";
-  font-size: 14px;
-}
-
-/* Compact row-level controls */
-.items__state-select {
-  height: 32px;
-  padding: 0 30px 0 10px;
-  border: 1px solid var(--line-strong);
-  border-radius: 7px;
-  background-color: var(--surface);
-  background-image: var(--chevron);
-  background-repeat: no-repeat;
-  background-position: right 9px center;
-  background-size: 14px;
-  box-shadow: var(--shadow-sm);
-  font-size: 13px;
-  color: var(--text);
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.items__state-select:hover:not(:disabled) {
-  border-color: #b6bdcb;
-}
-
-.items__state-select:focus {
-  outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-ring);
-}
-
-.items__state-select:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
-/* --------------------------------------------------------------------------
-   Forms
-   -------------------------------------------------------------------------- */
-.create-item__form,
-.edit-item__form,
-.create-category__form,
-.edit-category__form,
-.create-bundle__form,
-.edit-bundle__form {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding: 28px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-}
-
-.category-form {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-}
-
-.form__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 24px;
-}
-
-.form__field {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-  margin: 0;
-}
-
-.form__field--full {
-  grid-column: 1 / -1;
-}
-
-.form__label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.form__required {
-  color: var(--danger);
-  font-size: 13px;
-}
-
-.form__input,
-.form__textarea {
-  width: 100%;
-  min-height: 40px;
-  padding: 9px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  font-size: 14px;
-  line-height: 1.4;
-  color: var(--text);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.form__input::placeholder,
-.form__textarea::placeholder {
-  color: var(--text-subtle);
-}
-
-.form__input:hover,
-.form__textarea:hover {
-  border-color: #b6bdcb;
-}
-
-.form__input:focus,
-.form__textarea:focus {
-  outline: none;
-  border-color: var(--brand);
-  box-shadow: 0 0 0 3px var(--brand-ring);
-}
-
-.form__textarea {
-  min-height: 104px;
-  resize: vertical;
-}
-
-select.form__input {
-  padding-right: 38px;
-  background-image: var(--chevron);
-  background-repeat: no-repeat;
-  background-position: right 12px center;
-  background-size: 16px;
-  cursor: pointer;
-  appearance: none;
-  -webkit-appearance: none;
-}
-
-.form__input[type="file"] {
-  padding: 6px;
-  cursor: pointer;
-  color: var(--text-muted);
-  font-size: 13px;
-}
-
-.form__input[type="file"]::file-selector-button {
-  margin-right: 12px;
-  padding: 6px 12px;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface-alt);
-  font: inherit;
-  font-weight: 600;
-  color: var(--text);
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-
-.form__input[type="file"]::file-selector-button:hover {
-  background: #eef1f6;
-}
-
-.form__helper {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-.logo-preview {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 140px;
-  height: 140px;
-  margin-top: 4px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-alt);
-}
-
-.logo-preview img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.form__actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 2px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-/* --------------------------------------------------------------------------
-   Image upload (Create Item / Create Bundle dropzone + previews)
-   The edit pages use the same look via GalleryEditor.css.
-   -------------------------------------------------------------------------- */
-.gallery-dropzone {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 28px 20px;
-  border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--surface-alt);
-  transition: border-color 0.15s, background-color 0.15s;
-}
-
-.gallery-dropzone::before {
-  content: "";
-  width: 30px;
-  height: 30px;
-  background: var(--text-subtle);
-  -webkit-mask: var(--icon-upload) center / contain no-repeat;
-  mask: var(--icon-upload) center / contain no-repeat;
-}
-
-.gallery-dropzone--active {
-  border-color: var(--brand);
-  background: var(--brand-tint);
-}
-
-.gallery-dropzone__text {
-  margin: 0;
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.gallery-dropzone__browse {
-  cursor: pointer;
-}
-
-.gallery-preview-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.gallery-preview-item {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--surface-alt);
-}
-
-.gallery-preview-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.gallery-preview-item__remove {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(17, 26, 44, 0.72);
-  color: #fff;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-
-.gallery-preview-item__remove:hover {
-  background: var(--danger);
-}
-
-:root {
-  --icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15.5V4M12 4 7.5 8.5M12 4l4.5 4.5'/%3E%3Cpath d='M4.5 14.5v3.2A2.3 2.3 0 0 0 6.8 20h10.4a2.3 2.3 0 0 0 2.3-2.3v-3.2'/%3E%3C/svg%3E");
-}
-
-/* --------------------------------------------------------------------------
-   Developer-facing copy, hidden
-   The pages print API routes, request-body dumps and "demo" notes that are
-   useful while building but not for a finished admin. Hidden by CSS only —
-   delete this block to bring any of them back.
-   -------------------------------------------------------------------------- */
-.page__hint,
-.create-item__note,
-.login__note,
-.page__subtitle:has(code),
-.form__helper:has(code) {
-  display: none;
-}
-
-/* --------------------------------------------------------------------------
-   Responsive
-   -------------------------------------------------------------------------- */
-@media (max-width: 960px) {
-  .admin-app {
-    flex-direction: column;
-  }
-
-  .admin-app__body {
-    margin-left: 0;
-    min-height: 0;
-  }
-
-  .admin-app > div:not(.login-page) {
-    min-height: 60vh;
-  }
-
-  .page,
-  .dashboard {
-    padding: 24px 20px 40px;
-  }
-}
-
-@media (max-width: 640px) {
-  .page,
-  .dashboard {
-    padding: 20px 14px 36px;
-  }
-
-  .page__header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .page__header > .btn {
-    align-self: flex-start;
-  }
-
-  .form__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .create-item__form,
-  .edit-item__form,
-  .create-category__form,
-  .edit-category__form,
-  .create-bundle__form,
-  .edit-bundle__form {
-    padding: 18px;
-  }
-
-  .form__actions {
-    flex-wrap: wrap;
-  }
-}
+[class*="__required"] { color: var(--jc-clay) !important; }
+[class*="__error"], .alert--error { color: var(--jc-danger); }
+[class*="__success"], .alert--success { color: var(--jc-success); }

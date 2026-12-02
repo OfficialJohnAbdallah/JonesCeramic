@@ -1,3 +1,4 @@
+import { useConfirmation } from "../../components/ConfirmationProvider";
 
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -5,6 +6,7 @@ import api from "../../api";
 import "./Bundles.css";
 
 export default function Bundles() {
+    const { confirm, notify } = useConfirmation();
     const navigate = useNavigate();
     const [bundles, setBundles] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -21,13 +23,13 @@ export default function Bundles() {
     }, []);
 
     const handleDeleteBundle = async (bundleId) => {
-        if (!window.confirm("Are you sure you want to delete this bundle?")) return;
+        if (!(await confirm("Are you sure you want to delete this bundle?", "Delete bundle"))) return;
 
         try {
             await api.delete(`/bundle/${bundleId}`);
             setBundles((prev) => prev.filter((bun) => bun.id !== bundleId));
         } catch (err) {
-            alert("Failed to delete bundle.");
+            notify("Failed to delete bundle.", "Delete failed");
             console.error(err);
         }
     };
@@ -92,13 +94,13 @@ export default function Bundles() {
                                             className="btn btn--outline btn--sm"
                                             onClick={() => handleDeleteBundle(bun.id)}
                                         >
-                                            🗑️ Delete
+                                            Delete
                                         </button>
                                         <button
                                             className="btn btn--outline btn--sm"
                                             onClick={() => navigate(`/bundles/edit/${bun.id}`)}
                                         >
-                                            ✏️ Edit
+                                            Edit
                                         </button>
                                     </td>
                                 </tr>

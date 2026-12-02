@@ -1,0 +1,46 @@
+
+.confirmation-overlay {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center;
+  padding: 20px; background: rgba(18, 10, 21, .68); backdrop-filter: blur(5px);
+}
+.confirmation-dialog {
+  width: min(100%, 440px); padding: 30px; color: #302735; background: #fffdf9;
+  border: 1px solid #e6dce5; border-top: 4px solid #2c1033; border-radius: 7px;
+  box-shadow: 0 24px 80px rgba(0,0,0,.3); animation: confirmation-enter .16s ease-out;
+}
+.confirmation-dialog__eyebrow { color: #987c91; font-size: 9px; font-weight: 800; letter-spacing: 1.6px; }
+.confirmation-dialog h2 { margin: 12px 0 9px; color: #2c1033; font: 500 25px/1.2 'Fraunces', Georgia, serif; }
+.confirmation-dialog p { margin: 0; color: #655b66; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.confirmation-dialog__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 26px; }
+.confirmation-dialog__actions button { min-height: 42px; padding: 0 17px; border-radius: 4px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.confirmation-dialog__cancel { color: #493b4c; border: 1px solid #d8cbd9; background: transparent; }
+.confirmation-dialog__confirm { color: #fff; border: 1px solid #2c1033; background: #2c1033; }
+.confirmation-dialog__confirm:hover { background: #493763; }
+@keyframes confirmation-enter { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@media(max-width:480px) { .confirmation-dialog { padding: 24px 20px; } .confirmation-dialog h2 { font-size: 22px; } .confirmation-dialog__actions { flex-direction: column-reverse; } .confirmation-dialog__actions button { width: 100%; } }
+
+.confirmation-progress {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 15px;
+  color: #493b4c;
+  background: #f5f0f5;
+  border: 1px solid #e6dce5;
+  border-radius: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.confirmation-progress__spinner {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  border: 3px solid #d9cbdc;
+  border-top-color: #2c1033;
+  border-radius: 50%;
+  animation: confirmation-spin .75s linear infinite;
+}
+@keyframes confirmation-spin {
+  to { transform: rotate(360deg); }
+}

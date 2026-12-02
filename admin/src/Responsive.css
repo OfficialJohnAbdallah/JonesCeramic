@@ -1,0 +1,463 @@
+/* Responsive layout refinements — tested against narrow Android-sized viewports. */
+.admin-app,
+.admin-app__main,
+.admin-app__body,
+.page,
+.dashboard,
+.orders {
+  min-width: 0;
+}
+
+img,
+video,
+canvas,
+svg {
+  max-width: 100%;
+}
+
+/* Keep wide data tables usable without forcing the whole page to overflow. */
+.items__table-wrap,
+.ref__table-wrap,
+.orders__table-wrap,
+.categories__table-wrap,
+.bundles__table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 680px) {
+  html,
+  body,
+  #root,
+  .admin-app {
+    width: 100%;
+    min-width: 320px;
+    overflow-x: clip;
+  }
+
+  /* Two-row mobile masthead: brand first, readable horizontally-scrollable nav below. */
+  .sidebar {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    height: calc(108px + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    background: var(--jc-plum);
+    box-shadow: 0 5px 18px rgba(33, 11, 39, .14);
+  }
+
+  .sidebar__brand {
+    flex: 0 0 57px;
+    min-height: 57px;
+    gap: 10px;
+    padding: 7px 16px;
+    border: 0;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+
+  .sidebar__brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+    font-size: 14px;
+  }
+
+  .sidebar__brand-name {
+    font-size: 16px;
+    line-height: 1.1;
+  }
+
+  .sidebar__brand-role {
+    margin-top: 3px;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .sidebar__nav {
+    display: flex;
+    flex: 0 0 51px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 12px 7px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sidebar__nav::-webkit-scrollbar { display: none; }
+  .sidebar__nav::before { display: none; }
+
+  .sidebar__nav-link {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 10px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 3px;
+    color: #e7dce6;
+    font-size: 11px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .sidebar__nav-link--active {
+    color: var(--jc-plum);
+    background: #f3ece3;
+    border-color: #f3ece3;
+  }
+
+  .sidebar__nav-icon {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 21px;
+    font-size: 8px;
+  }
+
+  .sidebar__nav-label { display: inline; }
+  .sidebar__footer { display: none; }
+
+  .admin-app { display: block; min-height: 100dvh; }
+  .admin-app__main { width: 100%; }
+  .admin-app__body {
+    width: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: calc(108px + env(safe-area-inset-top, 0px) + 22px) 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .page,
+  .dashboard,
+  .orders {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .page__header,
+  .dashboard__header,
+  .orders__header {
+    display: flex;
+    align-items: flex-start !important;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 20px !important;
+    padding: 18px 0 17px !important;
+  }
+
+  .page__header::before,
+  .dashboard__header::before {
+    position: static;
+    display: block;
+    transform: none;
+    order: -1;
+    margin-bottom: 1px;
+    font-size: 8px;
+    letter-spacing: 1.35px;
+  }
+
+  .page__title,
+  .dashboard__title,
+  .orders__header h1 {
+    max-width: 100%;
+    font-size: clamp(29px, 8vw, 36px) !important;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+  }
+
+  .page__subtitle,
+  .dashboard__subtitle,
+  .orders__header p {
+    max-width: 100%;
+    font-size: 12px !important;
+    line-height: 1.6;
+  }
+
+  .page__header > .btn,
+  .page__header > a,
+  .dashboard__header > .btn,
+  .dashboard__header > a,
+  .orders__refresh {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .dashboard__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .dashboard__card {
+    min-width: 0;
+    padding: 13px 11px !important;
+    gap: 9px !important;
+  }
+
+  .dashboard__card-body { min-width: 0; gap: 9px !important; }
+  .dashboard__card-icon { width: 34px !important; height: 34px !important; flex: 0 0 34px; }
+  .dashboard__card-info { min-width: 0; }
+  .dashboard__card-info .dashboard__card-value { font-size: 25px !important; }
+  .dashboard__card-info .dashboard__card-label { font-size: 8px !important; letter-spacing: .55px !important; line-height: 1.35; }
+  .dashboard__card-link { display: none; }
+  .dashboard__section-title { font-size: 20px !important; }
+  .dashboard__actions { gap: 8px; }
+  .dashboard__actions .btn { flex: 1 1 145px; }
+
+  .btn,
+  button,
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  .btn { min-height: 44px; }
+  input,
+  select,
+  textarea,
+  .items__state-select,
+  .orders__toolbar input,
+  .orders__toolbar select {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+
+  .items__table-wrap,
+  .ref__table-wrap,
+  .orders__table-wrap {
+    width: 100%;
+    border-radius: 3px;
+  }
+
+  .items__table,
+  .ref__table,
+  .orders__table {
+    font-size: 11px;
+  }
+
+  .items__table th,
+  .items__table td,
+  .ref__table th,
+  .ref__table td,
+  .orders__table th,
+  .orders__table td {
+    padding: 11px 10px !important;
+  }
+
+  .items__table-actions { min-width: 116px; }
+  .items__table-actions .btn { margin: 2px 0; }
+
+  .orders__summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+    margin-bottom: 16px;
+  }
+
+  .orders__summary div { min-width: 0; padding: 13px !important; gap: 6px !important; }
+  .orders__summary span { font-size: 9px !important; line-height: 1.35; }
+  .orders__summary strong { font-size: 25px !important; }
+  .orders__toolbar { display: flex; flex-direction: column; gap: 9px !important; }
+  .orders__toolbar input { min-width: 0; width: 100%; }
+  .orders__detail-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 10px !important; }
+  .orders__panel { min-width: 0; padding: 15px !important; }
+  .orders__panel dl { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+  .orders__panel dd { margin: 0 0 9px !important; overflow-wrap: anywhere; }
+  .orders__status-editor { align-items: stretch; flex-direction: column; }
+  .orders__status-editor select,
+  .orders__status-editor button { width: 100%; min-height: 44px; }
+  .orders__product { align-items: flex-start; gap: 10px; }
+  .orders__product-info { min-width: 0; overflow-wrap: anywhere; }
+
+  [class*="__form"],
+  [class*="__content"],
+  .gallery-editor {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  [class*="__form"] { grid-template-columns: minmax(0, 1fr) !important; }
+  [class*="__input"],
+  [class*="__textarea"],
+  [class*="__select"] { width: 100%; min-width: 0; }
+
+  .login-page { min-height: 100dvh; padding: 24px 18px; }
+  .login-page::before { inset: 9px; }
+  .login__card { max-width: 430px; padding: 34px 23px 28px; }
+}
+
+@media (max-width: 380px) {
+  .admin-app__body { padding-right: 12px; padding-left: 12px; }
+  .sidebar__brand { padding-right: 12px; padding-left: 12px; }
+  .sidebar__nav { padding-right: 9px; padding-left: 9px; }
+  .sidebar__nav-link { gap: 5px; padding-right: 8px; padding-left: 8px; font-size: 10px; }
+  .dashboard__grid { gap: 8px !important; }
+  .dashboard__card { padding: 11px 9px !important; }
+}
+
+
+
+/* Mobile data cards: every table field remains visible without horizontal scrolling.
+   Sidebar rules above are intentionally left untouched. */
+@media (max-width: 680px) {
+  .items__table-wrap,
+  .ref__table-wrap,
+  .orders__table-wrap,
+  .sdi__table-wrap,
+  .categories__table-wrap,
+  .bundles__table-wrap {
+    overflow: visible !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .items__table,
+  .ref__table,
+  .orders__table,
+  .sdi__table {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+    border: 0;
+    background: transparent;
+  }
+
+  .items__table thead,
+  .ref__table thead,
+  .orders__table thead,
+  .sdi__table thead { display: none; }
+
+  .items__table tbody,
+  .ref__table tbody,
+  .orders__table tbody,
+  .sdi__table tbody { display: grid; gap: 12px; }
+
+  .items__table tr,
+  .ref__table tr,
+  .orders__table tr,
+  .sdi__table tr {
+    display: block;
+    min-width: 0;
+    padding: 8px 13px;
+    border: 1px solid #e7dfe6;
+    border-radius: 5px;
+    background: #fffdf9;
+    box-shadow: 0 5px 18px rgba(44,16,51,.045);
+  }
+
+  .items__table td,
+  .ref__table td,
+  .orders__table td,
+  .sdi__table td {
+    display: grid;
+    grid-template-columns: minmax(86px, 34%) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 9px 0 !important;
+    border-bottom: 1px solid #f0ebe5;
+    text-align: right;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .items__table td:last-child,
+  .ref__table td:last-child,
+  .orders__table td:last-child,
+  .sdi__table td:last-child { border-bottom: 0; }
+
+  .items__table td::before,
+  .ref__table td::before,
+  .orders__table td::before,
+  .sdi__table td::before {
+    color: #817482;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .65px;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  /* Items */
+  .items__table td:nth-child(1)::before { content: "ID"; }
+  .items__table td:nth-child(2)::before { content: "Name"; }
+  .items__table td:nth-child(3)::before { content: "Category"; }
+  .items__table td:nth-child(4)::before { content: "Bundle"; }
+  .items__table td:nth-child(5)::before { content: "State"; }
+  .items__table td:nth-child(6)::before { content: "Image"; }
+  .items__table td:nth-child(7)::before { content: "Actions"; }
+
+  /* Categories and bundles share the reference table. */
+  .ref__table td:nth-child(1)::before { content: "ID"; }
+  .ref__table td:nth-child(2)::before { content: "Name"; }
+  .ref__table td:nth-child(3)::before { content: "Image"; }
+  .ref__table td:nth-child(4)::before { content: "Actions"; }
+
+  /* Orders */
+  .orders__table td:nth-child(1)::before { content: "Order"; }
+  .orders__table td:nth-child(2)::before { content: "Customer"; }
+  .orders__table td:nth-child(3)::before { content: "Phone"; }
+  .orders__table td:nth-child(4)::before { content: "Items"; }
+  .orders__table td:nth-child(5)::before { content: "Total"; }
+  .orders__table td:nth-child(6)::before { content: "Placed"; }
+  .orders__table td:nth-child(7)::before { content: "Status"; }
+  .orders__table td:nth-child(8)::before { content: "Update status"; }
+  .orders__table td:nth-child(9)::before { content: "Details"; }
+
+  /* Soft-deleted items */
+  .sdi__table td:nth-child(1)::before { content: "ID"; }
+  .sdi__table td:nth-child(2)::before { content: "Name"; }
+  .sdi__table td:nth-child(3)::before { content: "State"; }
+  .sdi__table td:nth-child(4)::before { content: "Category"; }
+  .sdi__table td:nth-child(5)::before { content: "Bundle"; }
+  .sdi__table td:nth-child(6)::before { content: "Actions"; }
+
+  .items__table-actions,
+  .sdi__table-actions { white-space: normal !important; }
+  .items__table-actions .btn,
+  .sdi__table-actions .btn,
+  .ref__table td:last-child .btn { margin: 3px 0; }
+
+  .orders__table td:nth-child(8) select { width: 100%; min-width: 0; }
+  .orders__table td:nth-child(9) { justify-items: end; }
+  .items__table img,
+  .ref__table img { justify-self: end; }
+
+  .backup-row {
+    align-items: stretch !important;
+    flex-direction: column;
+    gap: 13px !important;
+  }
+  .backup-row__details { min-width: 0; }
+  .backup-row__text { min-width: 0; overflow-wrap: anywhere; }
+  .backup-row__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .backup-row__actions button { min-height: 42px; }
+}
+
+@media (max-width: 380px) {
+  .items__table tr,
+  .ref__table tr,
+  .orders__table tr,
+  .sdi__table tr { padding-right: 10px; padding-left: 10px; }
+  .items__table td,
+  .ref__table td,
+  .orders__table td,
+  .sdi__table td { grid-template-columns: minmax(72px, 31%) minmax(0, 1fr); gap: 7px; }
+}

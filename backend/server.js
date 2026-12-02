@@ -3,8 +3,7 @@ const cors = require("cors")
 const path = require("path");
 const cookieParser = require("cookie-parser"); 
 const app = express();
-const PORT = 5000;
-
+require("dotenv").config();
 app.use(cors({
     origin: [
         "http://localhost:3001",
@@ -49,19 +48,21 @@ app.use(express.json());
 app.use(cookieParser());
 
 //imports
-const itemRouter            = require("./routes/itemRoute");
-const galleryRouter         = require("./routes/galleryRoute");
-const categoryRouter        = require("./routes/categoryRoute");
-const bundleRoute           = require("./routes/bundleRoute");
-const adminRoute            = require("./routes/adminRoute");
-const imageSystem           = require("./routes/imageRoute");
-const cartRoute             = require("./routes/cartRoutes");
-const orderRoute            = require("./routes/orderRoute");
+const itemRouter                       = require("./routes/itemRoute");
+const galleryRouter                    = require("./routes/galleryRoute");
+const categoryRouter                   = require("./routes/categoryRoute");
+const bundleRoute                      = require("./routes/bundleRoute");
+const adminRoute                       = require("./routes/adminRoute");
+const imageSystem                      = require("./routes/imageRoute");
+const cartRoute                        = require("./routes/cartRoutes");
+const orderRoute                       = require("./routes/orderRoute");
+const backupRoute                      = require("./routes/backupRoute");
 //sitemaps
-const sitemapRoute          = require("./routes/sitemaps/sitemapRoute");
-const productSitemapRoute   = require("./routes/sitemaps/productSitemapRoute");
-const categorySitemapRoute  = require("./routes/sitemaps/categorySitemapRoute");
-const pagesSitemapRoute     = require("./routes/sitemaps/pagesSitemapRoute");
+const sitemapRoute                     = require("./routes/sitemaps/sitemapRoute");
+const productSitemapRoute              = require("./routes/sitemaps/productSitemapRoute");
+const categorySitemapRoute             = require("./routes/sitemaps/categorySitemapRoute");
+const pagesSitemapRoute                = require("./routes/sitemaps/pagesSitemapRoute");
+const bundleSitemapsRoute              = require("./routes/sitemaps/bundleSitemapRoute");
 //routes
 app.use("/jonesCeramic/item",          itemRouter);
 app.use("/jonesCeramic/gallery",       galleryRouter);
@@ -73,8 +74,10 @@ app.use("/jonesCeramic/cart",          cartRoute);
 app.use("/jonesCeramic",               sitemapRoute);
 app.use("/jonesCeramic",               productSitemapRoute);
 app.use("/jonesCeramic",               categorySitemapRoute);
-app.use("/jonesCeramic",               pagesSitemapRoute)
+app.use("/jonesCeramic",               pagesSitemapRoute);
+app.use("/jonesCeramic",               bundleSitemapsRoute);
 app.use("/jonesCeramic/order",         orderRoute);
+app.use("/jonesCeramic/backup",        backupRoute);
 
 app.use((req, res) => {
   res.status(404).json({ error: "The route you are using is not real, YOU ARE NOT REAL! WAKE UP AAAAAAAAAAAAAAAAA" });
@@ -83,6 +86,6 @@ app.use((err, req, res, next) => {
   console.error(err.stack);
   res.status(500).json({ error: "Yo something is up check error ... " });
 });
-app.listen(PORT,"0.0.0.0", () => {
-  console.log(`Running on http://localhost:${PORT} G, take care.`);
+app.listen(process.env.PORT,"0.0.0.0", () => {
+  console.log(`Backend up and running lad.`);
 });

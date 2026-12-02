@@ -18,6 +18,9 @@ router.get("/sitemap.xml", (req, res) => {
     <sitemap>
         <loc>https://jonesceramic.com/category-sitemap.xml</loc>
     </sitemap>
+      <sitemap>
+        <loc>https://jonesceramic.com/bundle-sitemap.xml</loc>
+    </sitemap>
 
 </sitemapindex>`;
 

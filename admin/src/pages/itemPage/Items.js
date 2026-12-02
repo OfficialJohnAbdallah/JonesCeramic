@@ -2,8 +2,10 @@ import { useState, useEffect, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import api from "../../api";
 import "./Items.css";
+import { useConfirmation } from "../../components/ConfirmationProvider";
 
  function Items() {
+  const { confirm, notify } = useConfirmation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -38,7 +40,7 @@ import "./Items.css";
         )
       );
     } catch (err) {
-      alert("Failed to change item state.");
+      notify("Failed to change item state.", "Update failed");
       console.error(err);
     } finally {
       setSaving((prev) => {
@@ -50,13 +52,13 @@ import "./Items.css";
   };
 
   const handleSoftDelete = async (item) => {
-    if (!window.confirm(`Soft-delete item "${item.name}"?`)) return;
+    if (!(await confirm(`Move "${item.name}" to soft-deleted items?`, "Delete item"))) return;
     setSaving((prev) => ({ ...prev, [item.id]: true }));
     try {
       await api.put(`/item/SDI/${item.id}`);
       setItems((prev) => prev.filter((i) => i.id !== item.id));
     } catch (err) {
-      alert("Failed to soft-delete item.");
+      notify("Failed to soft-delete item.", "Delete failed");
       console.error(err);
     } finally {
       setSaving((prev) => {
@@ -80,7 +82,7 @@ import "./Items.css";
           </p>
         </div>
         <Link to="/items/create" className="btn btn--primary">
-          ➕ Add Item
+          Add Item
         </Link>
       </div>
 
@@ -142,7 +144,7 @@ import "./Items.css";
                           className="btn btn--outline btn--sm"
                           onClick={() => handleSoftDelete(item)}
                         >
-                          🗑️ Soft-Delete
+                          Soft-Delete
                         </button>
                       </>
                     )}
@@ -150,7 +152,7 @@ import "./Items.css";
                       className="btn btn--outline btn--sm"
                       onClick={() => navigate(`/items/edit/${item.id}`)}
                     >
-                      ✏️ Edit
+                      Edit
                     </button>
                   </td>
                 </tr>

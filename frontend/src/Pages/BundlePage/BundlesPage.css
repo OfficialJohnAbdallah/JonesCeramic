@@ -68,7 +68,8 @@
 
 .items-page-cell .bundle-image,
 .items-page-cell .bundle-image-fallback {
-  height: 220px;
+  aspect-ratio: 1 / 1;
+  height: auto;
 }
 
 @media (max-width: 720px) {
@@ -84,7 +85,8 @@
 
   .items-page-cell .bundle-image,
   .items-page-cell .bundle-image-fallback {
-    height: 160px;
+    aspect-ratio: 1 / 1;
+    height: auto;
   }
 }
 

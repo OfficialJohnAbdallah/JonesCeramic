@@ -87,7 +87,7 @@
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load item.");
         console.error("Error loading item:", err);
-      } finally { 
+      } finally {
         setLoading(false);
       }
     }, [itemId, deriveGalleryPath]);

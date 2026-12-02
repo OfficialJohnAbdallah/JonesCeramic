@@ -1,0 +1,58 @@
+/* Jones Ceramic visual system — overrides legacy page-level styling. */
+.page, .dashboard { color: var(--jc-ink); }
+.page__title, .dashboard__title { color: var(--jc-plum) !important; font-family: 'Fraunces', serif !important; font-weight: 500 !important; }
+.page__subtitle, .dashboard__subtitle { color: var(--jc-muted) !important; }
+.btn { border-radius: 3px !important; font-family: 'Inter', sans-serif !important; }
+.btn--primary { color: #fff !important; background: var(--jc-plum) !important; border-color: var(--jc-plum) !important; }
+.btn--primary:hover { background: var(--jc-plum-soft) !important; border-color: var(--jc-plum-soft) !important; }
+.btn--outline { color: var(--jc-plum) !important; background: transparent !important; border-color: #d8cbd9 !important; }
+.btn--outline:hover { background: #f1eaf1 !important; }
+.page__hint { border-color: var(--jc-line) !important; background: #f1ece5 !important; color: #6e6570 !important; }
+.items__table-wrap, .ref__table-wrap { border-color: var(--jc-line) !important; border-radius: 4px !important; background: var(--jc-paper) !important; }
+.items__table th, .items__table td, .ref__table th, .ref__table td { border-color: #f0ebe5 !important; }
+.items__table th, .ref__table th { color: #807580 !important; background: #f7f3ed !important; }
+.items__table tbody tr:hover, .ref__table tbody tr:hover { background: #fbf8f3 !important; }
+.badge { color: var(--jc-plum) !important; background: #f2edf3 !important; border: 1px solid #e3d9e5 !important; }
+input, select, textarea { border-color: #ddd4ca !important; border-radius: 3px !important; background: var(--jc-paper) !important; }
+input:focus, select:focus, textarea:focus { border-color: #8c6a91 !important; box-shadow: 0 0 0 3px rgba(74,40,80,.08) !important; }
+.dashboard__card { border-color: var(--jc-line) !important; border-radius: 4px !important; background: var(--jc-paper) !important; box-shadow: 0 8px 28px rgba(44,16,51,.035) !important; }
+.dashboard__card-icon { border: 1px solid #e5dce5 !important; border-radius: 50% !important; background: #f2edf3 !important; font-size: 11px !important; font-weight: 700; }
+.dashboard__card-info .dashboard__card-value { color: var(--jc-plum) !important; font-family: 'Fraunces', serif !important; font-weight: 500 !important; }
+.dashboard__card-info .dashboard__card-label { color: var(--jc-muted) !important; }
+.dashboard__section-title { color: var(--jc-plum) !important; font-family: 'Fraunces', serif !important; font-weight: 500 !important; }
+.page { max-width: 1480px !important; padding: 0 !important; margin: 0 auto !important; }
+.dashboard { max-width: 1480px !important; padding: 0 !important; margin: 0 auto !important; }
+.page__header, .dashboard__header { padding-top: 20px !important; padding-bottom: 22px !important; border-bottom: 1px solid var(--jc-line) !important; }
+.page__title, .dashboard__title { font-size: clamp(32px, 3vw, 43px) !important; }
+.page__subtitle, .dashboard__subtitle { font-size: 13px !important; }
+.page__empty { border: 1px dashed #d9cfc5 !important; background: rgba(255,253,249,.55) !important; }
+/* Orders management */
+.orders { max-width: 1480px !important; padding: 0 !important; color: var(--jc-ink) !important; }
+.orders__header { align-items: flex-end !important; margin: 0 0 28px !important; padding: 20px 0 22px !important; border-bottom: 1px solid var(--jc-line); }
+.orders__header h1 { color: var(--jc-plum) !important; font-family: 'Fraunces', serif !important; font-size: clamp(32px, 3vw, 43px) !important; font-weight: 500 !important; }
+.orders__header p { color: var(--jc-muted) !important; font-size: 13px !important; }
+.orders__refresh, .orders__status-editor button { min-height: 40px; padding: 0 16px !important; border: 1px solid var(--jc-plum) !important; border-radius: 3px !important; color: #fff !important; background: var(--jc-plum) !important; font-size: 11px; font-weight: 700; }
+.orders__summary { gap: 14px !important; }
+.orders__summary div, .orders__panel { border: 1px solid var(--jc-line) !important; border-radius: 4px !important; background: var(--jc-paper) !important; box-shadow: 0 8px 28px rgba(44,16,51,.035); }
+.orders__summary span { color: var(--jc-muted) !important; font-size: 10px !important; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; }
+.orders__summary strong { color: var(--jc-plum) !important; font-family: 'Fraunces', serif; font-size: 29px !important; font-weight: 500; }
+.orders__toolbar { gap: 10px !important; }
+.orders__toolbar input, .orders__toolbar select, .orders__status-select, .orders__status-editor select { min-height: 40px; border: 1px solid #ddd4ca !important; border-radius: 3px !important; background: var(--jc-paper) !important; color: var(--jc-ink) !important; }
+.orders__table-wrap { border: 1px solid var(--jc-line) !important; border-radius: 4px !important; background: var(--jc-paper) !important; }
+.orders__table { color: var(--jc-ink) !important; }
+.orders__table th, .orders__table td { border-color: #f0ebe5 !important; }
+.orders__table th { color: #807580 !important; background: #f7f3ed !important; font-size: 9px !important; letter-spacing: 1px !important; }
+.orders__table tbody tr:hover { background: #fbf8f3 !important; }
+.orders__id, .orders__total { color: var(--jc-plum) !important; }
+.orders__status { border-radius: 3px !important; }
+.orders__status--processing { color: #705d87 !important; background: #eee8f3 !important; }
+.orders__status--preparing { color: #8b603e !important; background: #f4e9dc !important; }
+.orders__status--delivered { color: #486d54 !important; background: #e7efe7 !important; }
+.orders__status--cancelled { color: #944e4e !important; background: #f5e7e4 !important; }
+.orders__details-link, .orders__back { color: var(--jc-plum) !important; }
+.orders__panel h2 { color: var(--jc-plum); font-family: 'Fraunces', serif; font-size: 20px !important; font-weight: 500; }
+.orders__panel dt, .orders__count, .orders__muted { color: var(--jc-muted) !important; }
+.orders__panel dd a { color: var(--jc-plum) !important; }
+.orders__product img, .orders__product-placeholder { border-radius: 3px !important; border: 1px solid var(--jc-line); }
+.orders__history time { color: var(--jc-muted) !important; }
+@media (max-width: 680px) { .orders { padding: 0 !important; } .orders__header { align-items: flex-start !important; flex-direction: column; } .orders__summary { grid-template-columns: repeat(2,minmax(0,1fr)) !important; } }

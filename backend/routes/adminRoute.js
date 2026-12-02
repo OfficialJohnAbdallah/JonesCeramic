@@ -12,4 +12,9 @@ router.delete("/logout", RestrictedApi, adminController.logout);
 
 router.get("/me", RestrictedApi, adminController.getMe);
 
+// Protected order-management endpoints.
+router.get("/orders", RestrictedApi, adminController.getOrders);
+router.get("/orders/:id", RestrictedApi, adminController.getOrderDetails);
+router.patch("/orders/:id/status", RestrictedApi, adminController.updateOrderStatus);
+
 module.exports = router;

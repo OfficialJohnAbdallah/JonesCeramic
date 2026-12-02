@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import api from "../../api";
 import "./SoftDeletedItems.css";
+import { useConfirmation } from "../../components/ConfirmationProvider";
 
 export default function SoftDeletedItems() {
+  const { confirm, notify } = useConfirmation();
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -20,12 +22,14 @@ export default function SoftDeletedItems() {
   }, []);
 
   const handleRestore = async (item) => {
+    if (!(await confirm(`Restore "${item.name}" and make it active in the store again?`, "Restore item"))) return;
     setSaving((prev) => ({ ...prev, [item.id]: true }));
     try {
       await api.put(`/item/RSDI/${item.id}`);
       setItems((prev) => prev.filter((i) => i.id !== item.id));
+      await notify(`"${item.name}" was restored successfully.`, "Restore complete");
     } catch (err) {
-      alert("Failed to restore item.");
+      notify("Failed to restore item.", "Restore failed");
       console.error(err);
     } finally {
       setSaving((prev) => {
@@ -37,13 +41,13 @@ export default function SoftDeletedItems() {
   };
 
   const handleHardDelete = async (item) => {
-    if (!window.confirm(`Permanently delete item "${item.name}"?`)) return;
+    if (!(await confirm(`Permanently delete item "${item.name}"? This cannot be undone.`, "Permanently delete item"))) return;
     setSaving((prev) => ({ ...prev, [item.id]: true }));
     try {
       await api.delete(`/item/HDSIBI/${item.id}`);
       setItems((prev) => prev.filter((i) => i.id !== item.id));
     } catch (err) {
-      alert("Failed to permanently delete item.");
+      notify("Failed to permanently delete item.", "Delete failed");
       console.error(err);
     } finally {
       setSaving((prev) => {
@@ -55,18 +59,13 @@ export default function SoftDeletedItems() {
   };
 
   const handleHardDeleteAll = async () => {
-    if (
-      !window.confirm(
-        "Permanently delete ALL soft-deleted items? This cannot be undone."
-      )
-    )
-      return;
+    if (!(await confirm("Permanently delete ALL soft-deleted items? This cannot be undone.", "Delete all items"))) return;
     setSaving({ all: true });
     try {
       await api.delete("/item/HDASI");
       setItems([]);
     } catch (err) {
-      alert("Failed to delete all soft-deleted items.");
+      notify("Failed to delete all soft-deleted items.", "Delete failed");
       console.error(err);
     } finally {
       setSaving({});

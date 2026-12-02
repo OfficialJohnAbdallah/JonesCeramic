@@ -429,7 +429,106 @@ const orderService = {
         } finally {
             connection.release();
         }
+    },
+
+    // ADMIN: retrieve all orders, including customer and item-count summaries.
+    getAllOrders: async () => {
+        return await query(
+            db,
+            `SELECT
+                o.id AS orderId,
+                o.customer_name,
+                o.phone,
+                o.address,
+                o.subtotal,
+                o.delivery_fee,
+                o.total,
+                o.status,
+                o.created_at,
+                o.updated_at,
+                COUNT(oi.id) AS item_count
+             FROM orders o
+             LEFT JOIN order_items oi ON oi.order_id = o.id
+             GROUP BY o.id
+             ORDER BY o.created_at DESC`
+        );
+    },
+
+    // ADMIN: retrieve an order without requiring the customer's private session.
+    getAdminOrder: async (orderId) => {
+        const orders = await query(
+            db,
+            `SELECT *
+             FROM orders
+             WHERE id = ?
+             LIMIT 1`,
+            [orderId]
+        );
+
+        if (orders.length === 0) return null;
+
+        const items = await query(
+            db,
+            `SELECT
+                oi.id,
+                oi.item_id,
+                oi.item_name,
+                oi.unit_price,
+                oi.quantity,
+                oi.total_price,
+                i.logo_path
+             FROM order_items oi
+             LEFT JOIN item i ON i.id = oi.item_id
+             WHERE oi.order_id = ?
+             ORDER BY oi.id ASC`,
+            [orderId]
+        );
+
+        const history = await query(
+            db,
+            `SELECT status, changed_at
+             FROM order_status_history
+             WHERE order_id = ?
+             ORDER BY changed_at ASC, id ASC`,
+            [orderId]
+        );
+
+        return { ...orders[0], items, history };
+    },
+
+    // ADMIN: update order status. The database trigger records status history.
+    updateOrderStatus: async (orderId, status) => {
+        const allowedStatuses = [
+            "processing",
+            "preparing",
+            "delivered",
+            "cancelled"
+        ];
+
+        if (!allowedStatuses.includes(status)) {
+            throw new Error("INVALID_ORDER_STATUS");
+        }
+
+        const result = await query(
+            db,
+            `UPDATE orders
+             SET status = ?
+             WHERE id = ?`,
+            [status, orderId]
+        );
+
+        if (result.affectedRows === 0) {
+            const exists = await query(
+                db,
+                "SELECT id FROM orders WHERE id = ? LIMIT 1",
+                [orderId]
+            );
+            if (exists.length === 0) throw new Error("ORDER_NOT_FOUND");
+        }
+
+        return await orderService.getAdminOrder(orderId);
     }
+
 };
 
 module.exports = orderService;

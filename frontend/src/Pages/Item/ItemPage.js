@@ -9,13 +9,11 @@ import SEO from "../../SEO/SEO";
 import StructuredData from "../../SEO/StructuredData"
 import AddToCartButton from "../../components//AddToCartButton/AddToCartButton"
 import CartButton from "../../components/Cart/CartButton/CartButton";
-/* Each gallery view holds for 5 seconds before the show moves on — the
-   vertical progress bar on the side gallery fills over the same span. */
+
 const SLIDE_MS = 5000;
 
 const pad = (number) => String(number).padStart(2, "0");
 
-/* Loading / error panels are styled inline so only this file changes. */
 const STATUS_PANEL = {
   width: "100%",
   maxWidth: "1100px",
@@ -63,21 +61,13 @@ function ItemPage() {
 
   const index = Number(pieceIndex);
 
-  /* Info comes from GET /item/:itemId and the pictures from
-     GET /itemGallery/getGallery/:itemId — the route param doubles as the
-     item id the backend expects. */
   const [item, setItem] = useState(null);
   const [pictures, setPictures] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const [current, setCurrent] = useState(0);
-  /* Bumped whenever a fresh countdown should start (advance, manual pick,
-     resume after a hover pause) — also keys the progress-bar animation. */
   const [cycle, setCycle] = useState(0);
-
-  /* Fetch both endpoints together whenever the piece route changes, and
-     reset the slideshow for the new piece. */
   useEffect(() => {
     let cancelled = false;
 
@@ -108,7 +98,6 @@ function ItemPage() {
           console.log(galleryPictures);
         setItem(loadedItem);
       
-        /* An empty gallery still deserves a picture — the item logo stands in. */
         setPictures(
           galleryPictures.length > 0
             ? galleryPictures
@@ -132,12 +121,11 @@ function ItemPage() {
   }, [pieceIndex]);
 
   const count = pictures.length;
-  /* Kept inside [0, count) even if the picture list shrinks between loads. */
+
   const activeIndex = count > 0 ? ((current % count) + count) % count : 0;
   const picture = count > 0 ? pictures[activeIndex] : null;
 
-  /* Auto-advance. The timer only runs while there is more than one view, so
-     the frozen progress bar and the countdown always agree. */
+ 
   useEffect(() => {
     if (count < 2) return undefined;
 
@@ -149,7 +137,7 @@ function ItemPage() {
     return () => window.clearTimeout(timerId);
   }, [cycle, count]);
 
-  /* Left/right arrow keys step through the views. */
+
   useEffect(() => {
     if (count < 2) return undefined;
 
@@ -181,8 +169,6 @@ function ItemPage() {
     }
   };
 
-  /* A picture that fails to load falls back to the item logo instead of
-     leaving a broken frame. */
   const handleImageError = (event, fallbackSrc) => {
     const img = event.currentTarget;
     if (img.dataset.fallback === "1" || !fallbackSrc) return;
